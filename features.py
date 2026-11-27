@@ -1,0 +1,181 @@
+"""Build one row per match (played + upcoming) with only pre-match information. Output: data/features.csv"""
+import datetime as dt
+import numpy as np, pandas as pd
+from scipy.optimize import brentq
+from config import *
+
+STATS = ["pts", "gf", "ga", "sh", "sot", "sha", "sota", "corn", "foul", "yel", "red", "cs",
+         "xg", "xga", "fin", "dfn", "fh_gf", "fh_ga", "sh_gf", "sh_ga", "perf"]
+WINDOWS = (3, 5, 10)
+RAW = {"mid", "date", "season", "team", "opp", "home", "gf", "ga", "sh", "sot", "sha", "sota", "corn", "foul", "yel", "red",
+       "pts", "cs", "gd", "elo", "opp_elo", "fh_gf", "fh_ga", "sh_gf", "sh_ga", "xg", "xga", "fin", "dfn", "perf"}
+
+def load():
+    m = pd.read_csv(DATA / "matches.csv", parse_dates=["Date"])
+    fx = pd.read_csv(DATA / "fixtures.csv", parse_dates=["Date"])
+    fx = fx[fx.Date >= pd.Timestamp(dt.date.today())]
+    fx = fx[~fx.set_index(["Date", "HomeTeam", "AwayTeam"]).index.isin(m.set_index(["Date", "HomeTeam", "AwayTeam"]).index)]
+    up = DATA / "upcoming.csv"  # hand/CLI-supplied fixtures
+    if up.exists():  # same match in both files: keep the first non-null value per column (fixtures.csv carries odds)
+        fx = pd.concat([fx, pd.read_csv(up, parse_dates=["Date"])]).groupby(["Date", "HomeTeam", "AwayTeam"], as_index=False).first()
+    fx["Season"] = np.where(fx.Date.dt.month >= 7, fx.Date.dt.year, fx.Date.dt.year - 1)
+    df = pd.concat([m, fx]).sort_values(["Date", "HomeTeam"], kind="stable").reset_index(drop=True)
+    for c in df.columns.difference(["Date", "Time", "HomeTeam", "AwayTeam", "FTR", "Referee"]):
+        df[c] = pd.to_numeric(df[c], errors="coerce")
+    df["played"] = df.FTHG.notna()
+    return df
+
+def add_elo(df):
+    elo, seen, he, ae = {}, {}, [], []
+    for r in df.itertuples():
+        for t in (r.HomeTeam, r.AwayTeam):
+            if t not in elo: elo[t] = 1450.0                       # promoted/new side
+            elif seen[t] != r.Season: elo[t] = 1500 + 0.8 * (elo[t] - 1500)  # off-season regression
+            seen[t] = r.Season
+        h, a = elo[r.HomeTeam], elo[r.AwayTeam]; he.append(h); ae.append(a)
+        if r.played:
+            exp = 1 / (1 + 10 ** (-(h + 65 - a) / 400))
+            s = 1.0 if r.FTHG > r.FTAG else 0.5 if r.FTHG == r.FTAG else 0.0
+            gd = abs(r.FTHG - r.FTAG); k = 20 * (1 if gd <= 1 else 1.5 if gd == 2 else (11 + gd) / 8)
+            elo[r.HomeTeam] += k * (s - exp); elo[r.AwayTeam] -= k * (s - exp)
+    df["h_elo"], df["a_elo"] = he, ae
+    return df, elo
+
+def add_pi(df):
+    """Pi-ratings (Constantinou & Fenton 2013): separate home/away goal-difference ratings."""
+    R, out = {}, []
+    for r in df.itertuples():
+        h = R.setdefault(r.HomeTeam, [0.0, 0.0]); a = R.setdefault(r.AwayTeam, [0.0, 0.0])
+        out.append((h[0], h[1], a[0], a[1]))
+        if r.played:
+            err = (r.FTHG - r.FTAG) - (h[0] - a[1])
+            d = 0.035 * np.sign(err) * 3 * np.log10(1 + abs(err))
+            h[0] += d; h[1] += 0.7 * d; a[1] -= d; a[0] -= 0.7 * d
+    o = np.array(out)
+    df["h_pi"], df["a_pi"] = o[:, 0], o[:, 3]
+    df["d_pi"] = o[:, 0] - o[:, 3]
+    df["d_pi_all"] = (o[:, 0] + o[:, 1]) / 2 - (o[:, 2] + o[:, 3]) / 2
+
+def long_table(df):
+    def side(h, a, home):
+        g, o = ("FTHG", "FTAG") if home else ("FTAG", "FTHG")
+        hg, hga = ("HTHG", "HTAG") if home else ("HTAG", "HTHG")
+        sh, sa, sot, sota, co, fo, ye, re = (("HS", "AS", "HST", "AST", "HC", "HF", "HY", "HR") if home
+                                             else ("AS", "HS", "AST", "HST", "AC", "AF", "AY", "AR"))
+        return pd.DataFrame(dict(mid=df.index, date=df.Date, season=df.Season, team=df[h], opp=df[a], home=int(home),
+                                 gf=df[g], ga=df[o], sh=df[sh], sot=df[sot], sha=df[sa], sota=df[sota],
+                                 corn=df[co], foul=df[fo], yel=df[ye], red=df[re], fh_gf=df[hg], fh_ga=df[hga],
+                                 elo=df["h_elo" if home else "a_elo"], opp_elo=df["a_elo" if home else "h_elo"]))
+    L = pd.concat([side("HomeTeam", "AwayTeam", True), side("AwayTeam", "HomeTeam", False)])
+    L = L.sort_values(["team", "date", "mid"]).reset_index(drop=True)
+    nan = L.gf.isna()
+    L["pts"] = np.where(nan, np.nan, np.where(L.gf > L.ga, 3, np.where(L.gf == L.ga, 1, 0)))
+    L["cs"] = np.where(L.ga.isna(), np.nan, (L.ga == 0).astype(float))
+    L["gd"] = L.gf - L.ga
+    # shot-based xG proxy (free per-match xG is not available): ~30% of SoT, ~3% of other shots score
+    L["xg"] = 0.30 * L.sot + 0.03 * (L.sh - L.sot); L["xga"] = 0.30 * L.sota + 0.03 * (L.sha - L.sota)
+    L["fin"], L["dfn"] = L.gf - L.xg, L.xga - L.ga          # finishing / defensive over-performance (luck proxy)
+    L["sh_gf"], L["sh_ga"] = L.gf - L.fh_gf, L.ga - L.fh_ga  # second-half goals (fitness / subs / mentality)
+    s_exp = 1 / (1 + 10 ** (-(L.elo - L.opp_elo + np.where(L.home == 1, 65, -65)) / 400))
+    L["perf"] = np.where(nan, np.nan, np.where(L.gf > L.ga, 1, np.where(L.gf == L.ga, .5, 0)) - s_exp)  # result vs Elo expectation
+    return L
+
+def team_features(L):
+    prev = lambda g, c, w: g[c].transform(lambda s: s.shift(1).rolling(w, min_periods=1).mean())
+    g = L.groupby("team")
+    for c in STATS:
+        for w in WINDOWS: L[f"{c}_{w}"] = prev(g, c, w)
+    for c in ("pts", "gf", "ga", "perf"):                           # recency-weighted form
+        L[f"{c}_ewm"] = g[c].transform(lambda s: s.shift(1).ewm(halflife=3, min_periods=1).mean())
+    L["dom_5"] = L.sh_5 / (L.sh_5 + L.sha_5); L["acc_5"] = L.sot_5 / L.sh_5; L["conv_10"] = L.gf_10 / L.sh_10
+    gv = L.groupby(["team", "home"])                                 # venue-specific form
+    for c in ("pts", "gf", "ga"): L[f"v_{c}_5"] = prev(gv, c, 5)
+    gh = L.groupby(["team", "opp"])                                  # head-to-head
+    L["h2h_pts"], L["h2h_gd"] = prev(gh, "pts", 5), prev(gh, "gd", 5)
+    L["h2h_n"] = gh.cumcount().clip(upper=10)
+    L["rest"] = g.date.diff().dt.days.clip(upper=14)
+    d = L.date.values.astype("datetime64[D]").astype(int)
+    for days in (7, 14, 30):                                          # fixture congestion (league games only)
+        cnt = np.zeros(len(L))
+        for _, idx in g.indices.items():
+            x = d[idx]; cnt[idx] = np.searchsorted(x, x, "left") - np.searchsorted(x, x - days, "left")
+        L[f"games_{days}d"] = cnt
+    gs = L.groupby(["team", "season"])
+    L["ppg_season"] = gs.pts.transform(lambda s: s.shift(1).expanding().mean())
+    L["md"] = gs.cumcount()
+    return L
+
+def shin(o):
+    """Shin (1993) de-vig: removes bookmaker margin assuming insider trading; handles favourite-longshot bias."""
+    pi = 1 / np.asarray(o, float); b = pi.sum()
+    f = lambda z: ((np.sqrt(z * z + 4 * (1 - z) * pi * pi / b) - z) / (2 * (1 - z))).sum() - 1
+    try: z = brentq(f, 1e-9, 0.4)
+    except ValueError: return pi / b
+    p = (np.sqrt(z * z + 4 * (1 - z) * pi * pi / b) - z) / (2 * (1 - z))
+    return p / p.sum()
+
+def haversine(a, b):
+    la1, lo1, la2, lo2 = map(np.radians, (*a, *b))
+    return 6371 * 2 * np.arcsin(np.sqrt(np.sin((la2 - la1) / 2) ** 2 + np.cos(la1) * np.cos(la2) * np.sin((lo2 - lo1) / 2) ** 2))
+
+def add_market(df):
+    sharp, soft = df[["PSH", "PSD", "PSA"]].values, df[["B365H", "B365D", "B365A"]].values
+    use = np.where(np.isnan(sharp).any(1, keepdims=True), soft, sharp)   # Pinnacle (sharpest) else Bet365
+    P = np.array([shin(r) if not np.isnan(r).any() else [np.nan] * 3 for r in use])
+    df["p_h"], df["p_d"], df["p_a"] = P.T
+    df["overround"] = (1 / use).sum(1)
+    prop = (1 / soft) / (1 / soft).sum(1, keepdims=True)
+    df["sharp_gap_h"] = prop[:, 0] - df.p_h                      # soft-book vs sharp-book disagreement
+    df["odds_spread_h"], df["odds_spread_a"] = df.MaxH / df.AvgH - 1, df.MaxA / df.AvgA - 1   # bookmaker disagreement
+    df["p_over25"] = (1 / df["B365>2.5"]) / (1 / df["B365>2.5"] + 1 / df["B365<2.5"])       # market's expected total goals
+    df["ah"] = df.AHh                                            # Asian handicap line
+
+def add_context(df):
+    df["month"], df["dow"] = df.Date.dt.month, df.Date.dt.dayofweek
+    df["hour"] = pd.to_numeric(df.Time.str.slice(0, 2), errors="coerce")
+    df["xmas"] = (((df.month == 12) & (df.Date.dt.day >= 20)) | ((df.month == 1) & (df.Date.dt.day <= 2))).astype(int)
+    w = np.zeros(len(df))  # distraction from big game launches: linear decay, weighted by release importance
+    for date, _, wt in GAME_RELEASES:
+        age = (df.Date - pd.Timestamp(date)).dt.days.values
+        w = np.maximum(w, np.where((age >= 0) & (age <= GAME_WINDOW_DAYS), wt * (1 - age / GAME_WINDOW_DAYS), 0))
+    df["game_w"] = w
+    add_market(df)
+    km = [haversine(STADIUMS[h], STADIUMS[a]) if h in STADIUMS and a in STADIUMS else np.nan for h, a in zip(df.HomeTeam, df.AwayTeam)]
+    df["travel_km"] = km; df["derby"] = (df.travel_km < 60).astype(int)
+    df["_hw"] = np.where(df.played, (df.FTHG > df.FTAG).astype(float), np.nan)
+    df["_cards"] = df.HY + df.AY + 2 * (df.HR + df.AR); df["_fouls"] = df.HF + df.AF
+    gr = df.groupby("Referee")
+    for c, n in (("_hw", "ref_homewin"), ("_cards", "ref_cards"), ("_fouls", "ref_fouls")):
+        df[n] = gr[c].transform(lambda s: s.shift(1).expanding(min_periods=10).mean())
+    wp = DATA / "weather.csv"
+    if wp.exists():
+        df = df.merge(pd.read_csv(wp, parse_dates=["Date"]), on=["Date", "HomeTeam"], how="left")
+    else: df[["temp", "rain", "wind"]] = np.nan
+    mu = (df.HomeTeam == TEAM) | (df.AwayTeam == TEAM)
+    df["mu"], df["mu_home"] = mu.astype(int), (df.HomeTeam == TEAM).astype(int)
+    starts = pd.DataFrame(MU_MANAGERS, columns=["start", "mgr", "interim"]).assign(start=lambda x: pd.to_datetime(x.start))
+    mg = pd.merge_asof(df[["Date"]].reset_index().sort_values("Date"), starts, left_on="Date", right_on="start").set_index("index")
+    df["mu_mgr"] = mg.mgr.reindex(df.index).where(mu)
+    df["mu_mgr_days"] = (df.Date - mg.start.reindex(df.index)).dt.days.where(mu)
+    df["mu_interim"] = mg.interim.reindex(df.index).where(mu)
+    return df
+
+def build():
+    df = load(); df, elo = add_elo(df); add_pi(df)
+    L = team_features(long_table(df))
+    fcols = [c for c in L.columns if c not in RAW]
+    for side, flag in (("h", 1), ("a", 0)):
+        df = df.join(L[L.home == flag].set_index("mid")[fcols].add_prefix(f"{side}_"))
+    new = {f"d_{c}": df[f"h_{c}"] - df[f"a_{c}"] for c in fcols}
+    df = pd.concat([df, pd.DataFrame(new)], axis=1)
+    df["d_elo"] = df.h_elo - df.a_elo
+    df = add_context(df)
+    df["y"] = np.select([df.FTHG > df.FTAG, df.FTHG == df.FTAG, df.FTHG < df.FTAG], [0, 1, 2], np.nan)
+    df = df.drop(columns=[c for c in df if c.startswith("_")]).copy()
+    df.to_csv(DATA / "features.csv", index=False)
+    pd.Series(elo).sort_values(ascending=False).to_csv(DATA / "elo_now.csv", header=["elo"])
+    return df
+
+if __name__ == "__main__":
+    d = build(); print(d.shape, "played", int(d.played.sum()), "upcoming", int((~d.played).sum()))
+    print(d[d.played].filter(regex="^(p_|d_pi|d_xg_5|travel|derby|sharp|odds_spread|ah$)").describe().T[["count", "mean"]].round(3))

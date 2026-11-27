@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+reports/*
+!reports/backtest.txt
+!reports/niche_variable_tests.txt
+.DS_Store
