@@ -92,6 +92,12 @@ def backtest(df, n_seasons=5):
 
 def safe_name(s): return re.sub(r"[^\w.-]+", "_", s)   # team names come from remote feeds: never let them shape a path
 
+def pick_fixture(df, home, away, date):
+    """The one unplayed row for exactly this fixture. (Taking the last unplayed row was wrong once other upcoming fixtures were in the table.)"""
+    up = df[(~df.played) & (df.HomeTeam == home) & (df.AwayTeam == away) & (df.Date == pd.Timestamp(date))]
+    if len(up) != 1: raise SystemExit(f"expected one upcoming row for {home} v {away} on {date}, found {len(up)}")
+    return up
+
 def fmt(p): return f"H {p[0]:.1%}  D {p[1]:.1%}  A {p[2]:.1%}"
 
 def team_card(df, team, before):
@@ -122,7 +128,7 @@ def main():
     pd.DataFrame([row]).to_csv(DATA / "upcoming.csv", index=False)
     try:
         df = features.build()
-        up = df[~df.played].tail(1); date = up.Date.iloc[0]
+        up = pick_fixture(df, h, aw, a.date); date = up.Date.iloc[0]
         for t in (h, aw):
             if t not in set(df.HomeTeam): raise SystemExit(f"unknown team {t!r}; names: {sorted(set(df.HomeTeam))}")
         out = [f"# {h} v {aw}  ({a.date}, {a.kickoff})\n"]
