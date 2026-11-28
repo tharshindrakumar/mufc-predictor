@@ -5,6 +5,7 @@ import pandas as pd
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 REPORTS = ROOT / "reports"
+for _d in (DATA, REPORTS, ROOT / "tracking"): _d.mkdir(exist_ok=True)   # a fresh clone (the cloud job) has no data/ folder, since it is gitignored
 TEAM = "Man United"  # football-data.co.uk spelling
 FIRST_SEASON = 2010  # 2010/11
 
