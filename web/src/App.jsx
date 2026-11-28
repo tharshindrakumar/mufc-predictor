@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Ablation, Gameweeks, Matchups, MatchSim, OddFactors, Sandbox, Validation, WDLBar, pct, useScenario } from "./Panels";
+import { Ablation, Gameweeks, Matchups, MatchSim, OddFactors, SimTrack, Sandbox, Validation, WDLBar, pct, useScenario } from "./Panels";
 import { IsoPitch } from "./Visuals";
 import { palette } from "./color";
 
@@ -119,6 +119,7 @@ function Main({ data }) {
         )}
         <Sandbox sc={sc} cls="border border-[var(--ink)]" />
         <div className="mt-8"><MatchSim sc={sc} cls="border border-[var(--ink)]" /></div>
+        <div className="mt-8"><SimTrack data={data} cls="border border-[var(--ink)]" /></div>
         <div className="mt-8"><Validation sc={sc} cardCls="border border-[var(--ink)] md:-ml-px first:ml-0" /></div>
         <div className="mt-8"><Gameweeks data={data} focus={league ? null : club} cls="border border-[var(--ink)]" /></div>
         {league && <Ratings data={data} setClub={setClub} />}

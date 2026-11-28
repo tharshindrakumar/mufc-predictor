@@ -1,5 +1,33 @@
 {
- "generated": "2026-11-28T23:20",
+ "simTrack": {
+  "n": 0,
+  "pending": 16,
+  "exact": 0,
+  "result": 0,
+  "goals": {
+   "named": 0,
+   "hit": 0,
+   "actual": 0
+  },
+  "assists": {
+   "named": 0,
+   "hit": 0,
+   "actual": 0
+  },
+  "yellow": {
+   "named": 0,
+   "hit": 0,
+   "actual": 0
+  },
+  "red": {
+   "named": 0,
+   "hit": 0,
+   "actual": 0
+  },
+  "noRedRight": 0,
+  "matches": []
+ },
+ "generated": "2026-11-29T00:03",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -18,204 +46,6 @@
  ],
  "snapshotDate": "2026-11-28",
  "fixtures": [
-  {
-   "ctx": {
-    "home": {
-     "mgr_days": 158.0,
-     "mgr_n": 11.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 1.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": -0.065,
-     "unbeaten": 0.0,
-     "winless": 5.0,
-     "h2h_last_gd": 0.0,
-     "bogey": null
-    },
-    "away": {
-     "mgr_days": 1488.0,
-     "mgr_n": 150.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 4.0,
-     "post_break": 0.0,
-     "park_gap": 0.011,
-     "unbeaten": 7.0,
-     "winless": 3.0,
-     "h2h_last_gd": 0.0,
-     "bogey": null
-    },
-    "tags": {
-     "home": [
-      "deep_block",
-      "counter",
-      "physical",
-      "leaky",
-      "open_games",
-      "card_prone"
-     ],
-     "away": [
-      "physical",
-      "fast_starter",
-      "card_prone"
-     ]
-    }
-   },
-   "home": "Ipswich",
-   "away": "Aston Villa",
-   "date": "2026-11-28",
-   "gw": 12,
-   "p": [
-    0.2225,
-    0.2369,
-    0.5405
-   ],
-   "lambdaHome": 1.2575807260811434,
-   "lambdaAway": 2.047315081217506,
-   "elo": [
-    1365.0995125157856,
-    1548.4513629741805
-   ]
-  },
-  {
-   "ctx": {
-    "home": {
-     "mgr_days": 1243.0,
-     "mgr_n": 49.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 1.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": 0.069,
-     "unbeaten": 2.0,
-     "winless": 0.0,
-     "h2h_last_gd": null,
-     "bogey": null
-    },
-    "away": {
-     "mgr_days": 730.0,
-     "mgr_n": 11.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 1.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": null,
-     "unbeaten": 1.0,
-     "winless": 0.0,
-     "h2h_last_gd": null,
-     "bogey": null
-    },
-    "tags": {
-     "home": [
-      "physical",
-      "cagey",
-      "card_prone"
-     ],
-     "away": [
-      "deep_block",
-      "open_games"
-     ]
-    }
-   },
-   "home": "Leeds",
-   "away": "Coventry",
-   "date": "2026-11-28",
-   "gw": 12,
-   "p": [
-    0.5701,
-    0.2218,
-    0.208
-   ],
-   "lambdaHome": 1.9756868875224192,
-   "lambdaAway": 1.1092928317658317,
-   "elo": [
-    1527.9975758094076,
-    1433.7854741493475
-   ]
-  },
-  {
-   "ctx": {
-    "home": {
-     "mgr_days": 10.0,
-     "mgr_n": 1.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 1.0,
-     "eu_away_last3": 1.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": -0.015,
-     "unbeaten": 0.0,
-     "winless": 9.0,
-     "h2h_last_gd": 1.0,
-     "bogey": 0.08
-    },
-    "away": {
-     "mgr_days": 519.0,
-     "mgr_n": 49.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 1.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 5.0,
-     "post_break": 0.0,
-     "park_gap": 0.067,
-     "unbeaten": 1.0,
-     "winless": 0.0,
-     "h2h_last_gd": -1.0,
-     "bogey": -0.08
-    },
-    "tags": {
-     "home": [
-      "dominant",
-      "shot_heavy",
-      "physical",
-      "set_pieces",
-      "leaky",
-      "open_games",
-      "late_finisher",
-      "card_prone"
-     ],
-     "away": [
-      "clinical",
-      "physical",
-      "fast_starter",
-      "late_finisher",
-      "card_prone"
-     ]
-    }
-   },
-   "home": "Man United",
-   "away": "Brentford",
-   "date": "2026-11-28",
-   "gw": 12,
-   "p": [
-    0.4136,
-    0.2766,
-    0.3097
-   ],
-   "lambdaHome": 1.6011360244976305,
-   "lambdaAway": 1.5139801780820887,
-   "elo": [
-    1519.1793045181862,
-    1554.093112324124
-   ]
-  },
   {
    "ctx": {
     "home": {
@@ -276,8 +106,8 @@
     0.225,
     0.2793
    ],
-   "lambdaHome": 1.4820429721522341,
-   "lambdaAway": 0.9968926761811896,
+   "lambdaHome": 1.4820773587651448,
+   "lambdaAway": 0.9968212846842699,
    "elo": [
     1711.6171919761289,
     1661.4984607983909
@@ -346,8 +176,8 @@
     0.2214,
     0.1974
    ],
-   "lambdaHome": 1.8809745426075943,
-   "lambdaAway": 1.2646386945786736,
+   "lambdaHome": 1.8809828696342294,
+   "lambdaAway": 1.2646030286846184,
    "elo": [
     1592.5944827693704,
     1502.181969482434
@@ -410,8 +240,8 @@
     0.288,
     0.3072
    ],
-   "lambdaHome": 0.9103614140804271,
-   "lambdaAway": 1.1614406854939747,
+   "lambdaHome": 0.910766269145032,
+   "lambdaAway": 1.1614539267407746,
    "elo": [
     1421.684139027673,
     1438.8608510567797
@@ -479,8 +309,8 @@
     0.2606,
     0.4855
    ],
-   "lambdaHome": 1.0512864899940813,
-   "lambdaAway": 1.5190279433398002,
+   "lambdaHome": 1.0512264513599385,
+   "lambdaAway": 1.5189798925145304,
    "elo": [
     1500.8396162044442,
     1615.7557779767876
@@ -546,8 +376,8 @@
     0.2807,
     0.3456
    ],
-   "lambdaHome": 1.313408279040148,
-   "lambdaAway": 1.2618154309935274,
+   "lambdaHome": 1.3133810634676728,
+   "lambdaAway": 1.2618147765604473,
    "elo": [
     1495.6659812317937,
     1584.623433026984
@@ -613,8 +443,8 @@
     0.2733,
     0.3906
    ],
-   "lambdaHome": 1.1686405946245477,
-   "lambdaAway": 1.1473198010741494,
+   "lambdaHome": 1.1687947841570778,
+   "lambdaAway": 1.147315771692155,
    "elo": [
     1444.240788547132,
     1476.5191512188408
@@ -674,8 +504,8 @@
     0.2459,
     0.2413
    ],
-   "lambdaHome": 2.1745586136526183,
-   "lambdaAway": 1.443967221782738,
+   "lambdaHome": 2.174227120897715,
+   "lambdaAway": 1.444100652349498,
    "elo": [
     1433.7854741493475,
     1365.0995125157856
@@ -734,8 +564,8 @@
     0.2381,
     0.2291
    ],
-   "lambdaHome": 1.5195742457307029,
-   "lambdaAway": 0.9963184606813111,
+   "lambdaHome": 1.5195890957481961,
+   "lambdaAway": 0.9961935956618841,
    "elo": [
     1548.4513629741805,
     1500.8396162044442
@@ -805,8 +635,8 @@
     0.242,
     0.3556
    ],
-   "lambdaHome": 1.4523767603344035,
-   "lambdaAway": 1.4545259507774848,
+   "lambdaHome": 1.452414268839303,
+   "lambdaAway": 1.454510301749692,
    "elo": [
     1584.623433026984,
     1592.5944827693704
@@ -872,8 +702,8 @@
     0.2464,
     0.5321
    ],
-   "lambdaHome": 0.9618377749774998,
-   "lambdaAway": 1.576581624594382,
+   "lambdaHome": 0.9618399302433722,
+   "lambdaAway": 1.5764954064299956,
    "elo": [
     1554.093112324124,
     1711.6171919761289
@@ -938,8 +768,8 @@
     0.2383,
     0.1996
    ],
-   "lambdaHome": 2.0075955473249225,
-   "lambdaAway": 1.1186234385726963,
+   "lambdaHome": 2.007724636891981,
+   "lambdaAway": 1.1186248983985358,
    "elo": [
     1509.5135814595014,
     1421.684139027673
@@ -1005,8 +835,8 @@
     0.2667,
     0.3537
    ],
-   "lambdaHome": 1.202684452977016,
-   "lambdaAway": 0.7703206280852977,
+   "lambdaHome": 1.202763275774096,
+   "lambdaAway": 0.7705963076741432,
    "elo": [
     1438.8608510567797,
     1486.0463817418104
@@ -1074,8 +904,8 @@
     0.2045,
     0.1106
    ],
-   "lambdaHome": 1.89577913671261,
-   "lambdaAway": 0.772770515404923,
+   "lambdaHome": 1.895954254453914,
+   "lambdaAway": 0.7728271007417936,
    "elo": [
     1615.7557779767876,
     1444.240788547132
@@ -1139,8 +969,8 @@
     0.2276,
     0.1363
    ],
-   "lambdaHome": 2.0397268318848014,
-   "lambdaAway": 0.8775049271005261,
+   "lambdaHome": 2.0396931186917153,
+   "lambdaAway": 0.8775052346217673,
    "elo": [
     1661.4984607983909,
     1527.9975758094076
@@ -1205,8 +1035,8 @@
     0.2254,
     0.2724
    ],
-   "lambdaHome": 1.8469815050806906,
-   "lambdaAway": 1.4118393241786378,
+   "lambdaHome": 1.847001061860145,
+   "lambdaAway": 1.4117517286098273,
    "elo": [
     1502.181969482434,
     1519.1793045181862
@@ -1273,8 +1103,8 @@
     0.2611,
     0.315
    ],
-   "lambdaHome": 1.404553736294664,
-   "lambdaAway": 1.1663425708945998,
+   "lambdaHome": 1.4045287860837241,
+   "lambdaAway": 1.1663077146269965,
    "elo": [
     1476.5191512188408,
     1495.6659812317937
@@ -1282,8 +1112,8 @@
   }
  ],
  "dc": {
-  "rho": -0.06422948082810058,
-  "homeAdv": 0.1975683572226379,
+  "rho": -0.06422577237982043,
+  "homeAdv": 0.19761116046390156,
   "xi": 0.0019,
   "years": 5
  },
@@ -6531,6 +6361,7 @@
   }
  ],
  "sim": {
+  "minutes": null,
   "cover": 0.7464114832535885,
   "assisted": 0.8
  },

@@ -1,0 +1,28 @@
+{
+ "n": 0,
+ "pending": 16,
+ "exact": 0,
+ "result": 0,
+ "goals": {
+  "named": 0,
+  "hit": 0,
+  "actual": 0
+ },
+ "assists": {
+  "named": 0,
+  "hit": 0,
+  "actual": 0
+ },
+ "yellow": {
+  "named": 0,
+  "hit": 0,
+  "actual": 0
+ },
+ "red": {
+  "named": 0,
+  "hit": 0,
+  "actual": 0
+ },
+ "noRedRight": 0,
+ "matches": []
+}

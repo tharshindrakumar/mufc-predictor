@@ -58,3 +58,17 @@ def test_tracker_settles_and_scores_against_market():
     assert list(S.y) == [0, 2] and np.isclose(S.ll_model.iloc[0], -np.log(.6)) and np.isclose(S[["m_h", "m_d", "m_a"]].sum(axis=1), 1).all()
     assert "current season" in track.summarise(S) and "historical" in track.summarise(track.settle(log.assign(match_date=log.match_date - pd.DateOffset(years=2)), m.assign(Date=m.Date - pd.DateOffset(years=2))))
     assert "model" in track.summarise(S) and "No settled" in track.summarise(S.iloc[:0], pending=3)
+
+
+def test_simtrack_compare_and_summary():
+    import pandas as pd, simtrack
+    pred = dict(goals=[2, 1], events=[dict(min=30, side=0, type="goal", player="A", assist="B"), dict(min=60, side=0, type="goal", player="A", assist="B"), dict(min=48, side=1, type="goal", player="W", assist=None),
+                                      dict(min=40, side=0, type="yellow", player="C"), dict(min=50, side=1, type="yellow", player="D")])
+    row = pd.Series(dict(home_goals=2, away_goals=1, home_scorers="A:1;X:1", away_scorers="Z:1", home_assisters="B:1", away_assisters="", home_yellows="C:1", away_yellows="", home_reds="", away_reds="E:1")).rename(lambda k: k)
+    r = simtrack.compare(pred, type("R", (), row.to_dict())())
+    assert r["exact"] and r["result"]
+    assert r["goals"] == dict(named=2, hit=1, actual=3, caught=1)     # named A and W; only A scored (X and Z were not named)
+    assert r["assists"]["named"] == 1 and r["assists"]["hit"] == 1
+    assert r["yellow"]["hit"] == 1 and r["red"] == dict(named=0, hit=0, actual=1, caught=0)
+    s = simtrack.summarise([dict(home="H", away="A", gw=1, **r)], pending=3)
+    assert s["n"] == 1 and s["pending"] == 3 and s["noRedRight"] == 0 and s["goals"]["hit"] == 1

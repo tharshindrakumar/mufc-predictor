@@ -103,7 +103,8 @@ def main():
     tg = sum(c["g"] for c in cum.values()); ta = sum(c["a"] for c in cum.values())
     pbf = REPORTS / "player_backtest.json"; pb = json.load(open(pbf)) if pbf.exists() else None
     bt = json.load(open(REPORTS / "backtest.json")); keep = ["prior", "mkt", "ratings", "logit", "gbm", "dc", "ens_nomkt"]
-    out = dict(generated=dt.datetime.now().isoformat(timespec="minutes"), favourite=FAVOURITE, leagueColors=LEAGUE_COLORS, assumedColours=sorted(t for t, c in CLUB_COLORS.items() if c.get("src") != "wikipedia"), snapshotDate=snaps[-1].stem if snaps else None,
+    stf = ROOT / "tracking/sim_track.json"
+    out = dict(simTrack=(json.loads(stf.read_text()) if stf.exists() else None), generated=dt.datetime.now().isoformat(timespec="minutes"), favourite=FAVOURITE, leagueColors=LEAGUE_COLORS, assumedColours=sorted(t for t, c in CLUB_COLORS.items() if c.get("src") != "wikipedia"), snapshotDate=snaps[-1].stem if snaps else None,
                fixtures=fixtures, dc=dict(rho=float(m["rho"]), homeAdv=float(m["home"]), xi=dc.XI, years=dc.YEARS), clubs=clubs, formations=formations,
                backtest=dict(n=bt["n"], seasons=bt["seasons"], models={k: bt["table"][k] for k in keep}, calibration=bt["calibration"], weights=bt["weights"]["nomkt"]),
                gameweeks=gws, seasons=seasons, sim=dict(minutes=(json.loads((DATA / "minutes.json").read_text()) if (DATA / "minutes.json").exists() else None), cover=(pb or {}).get("lineup_goal_share", 0.75), assisted=min(float(ta / tg), 0.80) if tg else 0.75), playerBacktest=pb, favouriteLowBlock=lowblock(FAVOURITE), favouriteMatchups=matchups(FAVOURITE), tagLabels={k: v[0] for k, v in TAGS.items()}, ablation=ab, bansRule=dict(target=inj[0]["ban_at"] if inj else None, nextGw=inj[0]["next_gw"] if inj else None), odd=None if nj is None else dict(n=nj["n_league"], tests=nj["league"]))

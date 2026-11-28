@@ -88,6 +88,7 @@ Manager tenure and bounce (Wikidata), Europe-aware congestion and rotation proxi
 - **Weather forecast** (Open-Meteo, no key), **ground altitude** (Open-Meteo elevation), **managers** (Wikidata), **European fixtures** (fixturedownload.com), **FPL feed** (injuries, cards, xG, XIs and player rates): all keyless.
 - **The Odds API** (free key you create yourself): put it in `ODDS_API_KEY` or `data/odds_api.key`; upcoming odds then show as a thin bookmaker bar in the app. Skipped cleanly without a key.
 - **API-Football** (free key you create yourself): put it in `APIFOOTBALL_KEY` or `data/apifootball.key`. `minutes.py` pools real goal and card minutes (one request per match, about 90 a run, cached; a few days to build up) into one league-wide distribution that places events in the simulated games. Skipped cleanly without a key.
+- **Average game v real life** (just for fun): `simtrack.py` freezes the app's average game (score, scorers, assisters, yellows) for each upcoming fixture before kickoff in `tracking/sim_predictions.jsonl`, then scores it against the public FPL per-match stats once the match is played: scoreline, goals, assists, yellow and red cards. It uses the app's own JavaScript (`web/scripts/freeze.mjs`), so it needs Node on the machine.
 
 ## Limitations
 - No lineups, injuries, player-level data, squad age or per-match xG (Understat/FBref block automated access); xG is a shot-based proxy.

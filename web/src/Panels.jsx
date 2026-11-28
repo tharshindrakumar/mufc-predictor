@@ -409,3 +409,26 @@ function Outcomes({ sc }) {
     </div>
   );
 }
+
+/* Just for fun: the frozen "average game" for each fixture, scored against what really happened (python simtrack.py). */
+export function SimTrack({ data, cls = "" }) {
+  const t = data.simTrack; if (!t) return null;
+  const f = (a, b) => (b ? `${a} of ${b}` : "none yet"), p = (a, b) => (b ? ` (${Math.round((a / b) * 100)}%)` : "");
+  const cat = (name, c) => [name, `${f(c.hit, c.named)}${p(c.hit, c.named)}`, `${f(c.hit, c.actual)}${p(c.hit, c.actual)}`];
+  const rows = [["Scoreline exactly right", f(t.exact, t.n), ""], ["Result right (win, draw, loss)", f(t.result, t.n), ""], cat("Goals: scorers", t.goals), cat("Assists: assisters", t.assists), cat("Yellow cards", t.yellow),
+    ["Red cards (we never predict one)", `right in ${f(t.noRedRight, t.n)} matches`, `${t.red.actual} real red${t.red.actual === 1 ? "" : "s"}`]];
+  return (
+    <section id="simtrack" aria-labelledby="simtrack-h" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
+      <h2 id="simtrack-h" className="f-d text-2xl md:text-3xl">The average game against real life</h2>
+      <p className="text-sm mb-4" style={{ color: mixFg(80) }}>Just for fun, not a model test. Each fixture's average game is frozen before kickoff, then compared with the real match using the public FPL stats. {t.n} scored so far, {t.pending} waiting for their match.</p>
+      {t.n > 0 && (<>
+        <div className="overflow-x-auto"><table className="f-n text-sm w-full max-w-3xl">
+          <thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Category</th><th scope="col" className="text-left font-normal">Our picks that happened</th><th scope="col" className="text-left font-normal">Real ones we picked</th></tr></thead>
+          <tbody>{rows.map((r) => <tr key={r[0]} style={{ borderTop: `1px solid ${mixFg(25)}` }}><th scope="row" className="text-left font-normal py-1.5 pr-3">{r[0]}</th><td className="pr-3">{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table></div>
+        <details className="mt-4"><summary className="f-n text-sm cursor-pointer min-h-10 flex items-center">Latest matches (table)</summary>
+          <div className="overflow-x-auto"><table className="f-n text-xs w-full max-w-3xl"><thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Match</th><th scope="col" className="text-left font-normal">Predicted</th><th scope="col" className="text-left font-normal">Real</th><th scope="col" className="text-left font-normal">Scorers</th><th scope="col" className="text-left font-normal">Assists</th><th scope="col" className="text-left font-normal">Yellows</th></tr></thead>
+            <tbody>{t.matches.map((m) => <tr key={`${m.gw}${m.home}`} style={{ borderTop: `1px solid ${mixFg(25)}` }}><th scope="row" className="text-left font-normal py-1 pr-2">{m.home} v {m.away}</th><td>{m.pred_score.join("-")}</td><td>{m.score.join("-")}{m.exact ? " (exact)" : ""}</td><td>{m.goals.hit}/{m.goals.named}</td><td>{m.assists.hit}/{m.assists.named}</td><td>{m.yellow.hit}/{m.yellow.named}</td></tr>)}</tbody></table></div></details>
+      </>)}
+    </section>
+  );
+}
