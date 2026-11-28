@@ -24,7 +24,15 @@ RATINGS = ["d_elo", "d_pi", "d_pi_all"]
 NOMKT = ["ratings", "logit", "gbm", "dc"]
 WITHMKT = ["mkt", "ratings", "logit", "gbm", "logit+mkt", "gbm+mkt", "dc"]
 
-def fund_cols(df): return [c for c in df if c.startswith("d_") and c not in RATINGS] + [c for c in CONTEXT if c in df]
+# v2 inputs: manager tenure, Europe-aware congestion/rotation, low-block style, bogey/revenge, streaks. USE_V2 is decided by ablate.py (see reports/ablation.json).
+V2_TOKENS = ("mgr_", "games_7d_all", "games_14d_all", "rest_all", "eu_", "post_break", "park_10", "opp_park_10", "vs_lowblock", "vs_other", "park_gap", "bogey", "h2h_last_gd", "unbeaten", "winless")
+USE_V2 = False   # ablate.py: no group of v2 inputs improved out-of-sample log loss (all differences >= 0), so the live model stays v1
+def is_v2(c): return re.sub(r"^(d|h|a)_", "", c).startswith(V2_TOKENS)
+def fund_cols(df, v2=None):
+    v2 = USE_V2 if v2 is None else v2
+    base = [c for c in df if c.startswith("d_") and c not in RATINGS] + [c for c in CONTEXT if c in df]
+    extra = [c for c in df if re.match(r"^(h|a)_", c) and is_v2(c)] if v2 else []
+    return [c for c in dict.fromkeys(base + extra) if v2 or not is_v2(c)]
 LR = lambda: make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), LogisticRegression(C=0.05, max_iter=3000))
 GB = lambda: HistGradientBoostingClassifier(max_iter=150, learning_rate=0.04, max_depth=3, l2_regularization=5, random_state=0)
 def specs(df):

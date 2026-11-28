@@ -12,3 +12,4 @@ reports/*
 .env.*
 *.key
 *.pem
+!reports/ablation.json

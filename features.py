@@ -1,5 +1,6 @@
 """Build one row per match (played + upcoming) with only pre-match information. Output: data/features.csv"""
-import datetime as dt
+import datetime as dt, warnings
+warnings.filterwarnings("ignore", category=__import__("pandas").errors.PerformanceWarning)
 import numpy as np, pandas as pd
 from scipy.optimize import brentq
 from config import *
@@ -106,6 +107,60 @@ def team_features(L):
     L["md"] = gs.cumcount()
     return L
 
+# ---------------------------------------------------------------- v2 context: managers, Europe-aware congestion, style, streaks (all pre-match facts)
+PARK_THR = 0.10   # a side whose shots conceded exceed its shots taken by this share (last 10) is playing a low block
+
+def add_managers(L):
+    """Days under the current manager (latest Wikidata spell start on or before the match) and matches since he took over (0 = first match in charge)."""
+    f = DATA / "managers.csv"; days, n = np.full(len(L), np.nan), np.full(len(L), np.nan)
+    if f.exists():
+        mg = pd.read_csv(f, parse_dates=["start"])
+        for team, idx in L.groupby("team").indices.items():
+            st = np.sort(mg[mg.team == team].start.values.astype("datetime64[D]"))
+            if not len(st): continue
+            d = L.date.values[idx].astype("datetime64[D]"); k = np.searchsorted(st, d, side="right") - 1; ok = k >= 0
+            days[idx[ok]] = (d[ok] - st[k[ok]]).astype(int)
+            n[idx[ok]] = pd.Series(np.where(ok, k, -1)).groupby(np.where(ok, k, -1)).cumcount().values[ok]
+    L["mgr_days"], L["mgr_n"] = np.minimum(days, 3000), np.minimum(n, 200)
+    return L
+
+def add_europe(L):
+    """All-competition congestion (league + Europe; domestic cups are not available), the European trip just made, and the European match coming up (a rotation signal)."""
+    f = DATA / "europe.csv"; eu = pd.read_csv(f, parse_dates=["date"]) if f.exists() else pd.DataFrame(columns=["team", "date", "away"])
+    cols = {c: np.zeros(len(L)) for c in ("games_7d_all", "games_14d_all", "eu_next4", "eu_last3", "eu_away_last3")}; rest = np.full(len(L), np.nan)
+    for team, idx in L.groupby("team").indices.items():
+        t = L.date.values[idx].astype("datetime64[D]"); e = eu[eu.team == team]; ed = np.sort(e.date.values.astype("datetime64[D]"))
+        ea = np.sort(e[e.away == 1].date.values.astype("datetime64[D]")); allr = np.unique(np.concatenate([t, ed]))
+        ss = np.searchsorted
+        cols["games_7d_all"][idx] = ss(allr, t, "left") - ss(allr, t - 7, "left"); cols["games_14d_all"][idx] = ss(allr, t, "left") - ss(allr, t - 14, "left")
+        cols["eu_next4"][idx] = ss(ed, t + 4, "right") - ss(ed, t, "right"); cols["eu_last3"][idx] = ss(ed, t, "left") - ss(ed, t - 3, "left"); cols["eu_away_last3"][idx] = ss(ea, t, "left") - ss(ea, t - 3, "left")
+        p = ss(allr, t, "left") - 1; rest[idx] = np.where(p >= 0, (t - allr[np.maximum(p, 0)]).astype(float), np.nan)
+    for c, v in cols.items(): L[c] = v
+    L["rest_all"] = np.minimum(rest, 30); L["post_break"] = ((L.rest_all >= 12) & (L.md > 0)).astype(float)   # back from an international break
+    return L
+
+def add_style(L):
+    """Low-block opponents, the team's record against them, bogey teams, streaks, and revenge games."""
+    L["park_10"] = (L.sha_10 - L.sh_10) / (L.sha_10 + L.sh_10)               # > 0: concedes more shots than it takes (sits deep)
+    L = L.merge(L[["mid", "team", "park_10"]].rename(columns={"team": "opp", "park_10": "opp_park_10"}), on=["mid", "opp"], how="left").sort_values(["team", "date", "mid"]).reset_index(drop=True)
+    g = L.groupby("team")
+    vs_low = g.apply(lambda x: x.perf.where(x.opp_park_10 > PARK_THR).shift(1).expanding(min_periods=4).mean(), include_groups=False).reset_index(level=0, drop=True)
+    vs_oth = g.apply(lambda x: x.perf.where(x.opp_park_10 <= PARK_THR).shift(1).expanding(min_periods=4).mean(), include_groups=False).reset_index(level=0, drop=True)
+    L["vs_lowblock"], L["vs_other"] = vs_low, vs_oth; L["park_gap"] = vs_low - vs_oth   # negative = does worse than Elo expects against a low block
+    gh = L.groupby(["team", "opp"])
+    L["bogey"] = gh.perf.transform(lambda s: s.shift(1).expanding(min_periods=3).mean()); L["h2h_last_gd"] = gh.gd.shift(1)
+    un, wl = np.zeros(len(L)), np.zeros(len(L))
+    for _, idx in L.groupby("team").indices.items():
+        ub = wn = 0
+        for i in idx:
+            un[i], wl[i] = ub, wn
+            p = L.pts.values[i]
+            if np.isnan(p): continue
+            ub = ub + 1 if p >= 1 else 0     # unbeaten run
+            wn = wn + 1 if p < 3 else 0      # winless run
+    L["unbeaten"], L["winless"] = un, wl
+    return L
+
 def shin(o):
     """Shin (1993) de-vig: removes bookmaker margin assuming insider trading; handles favourite-longshot bias."""
     pi = 1 / np.asarray(o, float); b = pi.sum()
@@ -141,6 +196,12 @@ def add_context(df):
         w = np.maximum(w, np.where((age >= 0) & (age <= GAME_WINDOW_DAYS), wt * (1 - age / GAME_WINDOW_DAYS), 0))
     df["game_w"] = w
     add_market(df)
+    # fun calendar factors (tested in analysis.py only; the model never sees them)
+    phase = ((df.Date.map(lambda d: d.to_julian_date()) - 2451550.1) / 29.530588853) % 1
+    df["fullmoon"] = ((phase - 0.5).abs() < 0.07).astype(int); df["fri13"] = ((df.dow == 4) & (df.Date.dt.day == 13)).astype(int)
+    lastsun = lambda y, m: (lambda d: d - pd.Timedelta(days=(d.weekday() + 1) % 7))(pd.Timestamp(y, m + 1, 1) - pd.Timedelta(days=1) if m < 12 else pd.Timestamp(y, 12, 31))
+    changes = [lastsun(y, m) for y in range(2009, 2028) for m in (3, 10)]
+    df["clock_change"] = df.Date.map(lambda d: int(any(c - pd.Timedelta(days=2) <= d <= c + pd.Timedelta(days=1) for c in changes)))
     km = [haversine(STADIUMS[h], STADIUMS[a]) if h in STADIUMS and a in STADIUMS else np.nan for h, a in zip(df.HomeTeam, df.AwayTeam)]
     df["travel_km"] = km; df["derby"] = (df.travel_km < 60).astype(int)
     df["_hw"] = np.where(df.played, (df.FTHG > df.FTAG).astype(float), np.nan)
@@ -165,7 +226,7 @@ def add_context(df):
 
 def build():
     df = load(); df, elo = add_elo(df); add_pi(df)
-    L = team_features(long_table(df))
+    L = team_features(long_table(df)); L = add_managers(L); L = add_europe(L); L = add_style(L)
     fcols = [c for c in L.columns if c not in RAW]
     for side, flag in (("h", 1), ("a", 0)):
         df = df.join(L[L.home == flag].set_index("mid")[fcols].add_prefix(f"{side}_"))
