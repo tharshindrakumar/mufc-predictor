@@ -52,3 +52,21 @@ export function simulateMany(G, homeClub, awayClub, sim, n = 4000, seed = 11) {
   return { n, redGame: redGames / n, teams: T.map((t, i) => ({ players: t.sq.map((p, j) => ({ name: p.name, pos: p.pos, role: p.role, goal: stat[i].goal[j] / n, assist: stat[i].assist[j] / n, yellow: stat[i].yellow[j] / n })),
     goals: stat[i].goals / n, yellows: stat[i].yellows / n, unassisted: stat[i].goals ? stat[i].unassisted / stat[i].goals : 0 })) };
 }
+
+// Exact average over every possible game (no sampling noise). A team's goal count g comes from the grid; each goal is scored by player j with share ws[j] and assisted
+// (never by the scorer) with share wa[j]; cards are Poisson, so a player is booked with chance 1-exp(-mean*share). Matches simulateMany as n grows (see the test).
+export function exactAverage(G, homeClub, awayClub, sim) {
+  const marg = [G.map((row) => row.reduce((a, b) => a + b, 0)), G[0].map((_, j) => G.reduce((a, row) => a + row[j], 0))];
+  const nz = (w) => { const t = w.reduce((a, b) => a + b, 0) || 1; return w.map((x) => x / t); };
+  let pNoRed = 1;
+  const teams = [homeClub, awayClub].map((club, side) => {
+    const T = prepTeam(club, sim), sq = T.sq, st = sq.filter((p) => p.role === "start"), sb = sq.filter((p) => p.role === "sub");
+    const sum = (k, L) => L.reduce((a, p) => a + p[k], 0) || 1, mix = (k) => nz(sq.map((p) => (p.role === "start" ? (p[k] / sum(k, st)) * (sb.length ? sim.cover : 1) : (p[k] / sum(k, sb)) * (1 - sim.cover))));
+    const ws = mix("w"), wa = mix("a"), ys = nz(sq.map((p) => p.y + 1e-9)), rs = nz(sq.map((p) => p.r + 1e-9));
+    const atLeast = (q) => marg[side].reduce((a, pg, g) => a + pg * (1 - Math.pow(1 - q, g)), 0); // P(at least one of g goals has this property)
+    const ym = club.yellowsPerMatch ?? 2, rm = club.redsPerMatch ?? 0.06; pNoRed *= Math.exp(-rm);
+    return { goals: marg[side].reduce((a, pg, g) => a + pg * g, 0), yellows: ym, unassisted: 1 - sim.assisted,
+      players: sq.map((p, j) => { const qa = sim.assisted * ws.reduce((a, w, s) => (s === j ? a : a + (w * wa[j]) / (1 - wa[s] || 1)), 0); return { name: p.name, pos: p.pos, role: p.role, goal: atLeast(ws[j]), assist: atLeast(qa), yellow: 1 - Math.exp(-ym * ys[j]) }; }) };
+  });
+  return { redGame: 1 - pNoRed, teams };
+}
