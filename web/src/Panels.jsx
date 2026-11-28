@@ -334,20 +334,35 @@ export function MatchSim({ sc, cls = "" }) {
       {bt && <p className="text-xs mb-4" style={{ color: mixFg(75) }}>Backtest, GW {bt.gameweeks[0]} to {bt.gameweeks.at(-1)}, {bt.player_matches.toLocaleString()} player-matches ({bt.goals} goals): scorer probabilities beat an even split across the lineup by {(skill * 100).toFixed(1)}% on Brier score ({bt.scorer.brier.toFixed(4)} v {bt.scorer.brier_base.toFixed(4)}), and averaged {pc(bt.scorer.mean_pred)} against {pc(bt.scorer.mean_actual)} actual. Card rates use position averages: individual card history did not beat them.</p>}
       <div className="grid md:grid-cols-2 gap-8">
         <div>
-          <h3 className="f-d text-lg mb-1">The average game <span className="f-n text-xs font-normal" style={{ color: mixFg(75) }}>(exact, over every possible game)</span></h3>
-          <p className="text-sm mb-2">Likeliest result: <b>{top[1]}</b> ({pc(Math.max(ph, pd, pa))}); its likeliest score is <b>{best.i}-{best.j}</b> ({pc(best.p)}). Expected goals {res.lh.toFixed(2)} v {res.la.toFixed(2)}. About {pc(Math.max(agg.teams[0].unassisted, agg.teams[1].unassisted) || 0)} of goals have no assist. Chance of a red card: {pc(agg.redGame)}.</p>
-          {teams.map(([name, t]) => (
-            <div key={name} className="overflow-x-auto mb-3"><table className="f-n text-xs w-full" aria-label={`${name}: most likely scorers, assisters and bookings`}>
-              <caption className="text-left font-semibold mb-1">{name} <span className="font-normal" style={{ color: mixFg(75) }}>(expected yellows {t.yellows.toFixed(1)})</span></caption>
-              <thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Player</th><th scope="col" className="text-right font-normal">Scores</th><th scope="col" className="text-right font-normal">Assists</th><th scope="col" className="text-right font-normal">Booked</th></tr></thead>
-              <tbody>{[...t.players].sort((a, b) => b.goal - a.goal).slice(0, 5).map((pl) => <tr key={pl.name} style={{ borderTop: `1px solid ${mixFg(25)}` }}><th scope="row" className="text-left font-normal py-1 pr-2">{pl.name} <span style={{ color: mixFg(70) }}>{pl.pos}{pl.role === "sub" ? ", sub" : ""}</span></th><td className="text-right">{pc(pl.goal)}</td><td className="text-right">{pc(pl.assist)}</td><td className="text-right">{pc(pl.yellow)}</td></tr>)}</tbody></table></div>
-          ))}
+          <h3 className="f-d text-xl mb-2">The average game <span className="f-n text-xs font-normal" style={{ color: mixFg(75) }}>(exact, over every possible game)</span></h3>
+          <p className="f-n text-3xl md:text-4xl font-bold leading-tight">{fx.home} {best.i}-{best.j} {fx.away}</p>
+          <p className="text-base mt-1 mb-4" style={{ color: mixFg(85) }}>Likeliest result: <b>{top[1]}</b> ({pc(Math.max(ph, pd, pa))}). That exact score: {pc(best.p)}.</p>
+          <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4 mb-4">
+            {teams.map(([name, t]) => { const by = (k) => [...t.players].sort((x, y) => y[k] - x[k])[0]; const g = by("goal"), a = by("assist"); return (
+              <div key={name}>
+                <p className="f-d text-lg">{name}</p>
+                <p className="text-sm" style={{ color: mixFg(75) }}>Likeliest scorer</p>
+                <p className="f-n text-xl font-bold">{g.name} <span className="font-normal text-base">{pc(g.goal)}</span></p>
+                <p className="text-sm mt-1" style={{ color: mixFg(75) }}>Likeliest assist</p>
+                <p className="f-n text-xl font-bold">{a.name} <span className="font-normal text-base">{pc(a.assist)}</span></p>
+              </div>); })}
+          </div>
+          <details className="border-t pt-3" style={{ borderColor: mixFg(25) }}>
+            <summary className="f-n text-sm cursor-pointer min-h-10 flex items-center">All percentages and cards (table)</summary>
+            <p className="text-sm my-2">Expected goals {res.lh.toFixed(2)} v {res.la.toFixed(2)}. About {pc(Math.max(agg.teams[0].unassisted, agg.teams[1].unassisted) || 0)} of goals have no assist. Chance of a red card: {pc(agg.redGame)}.</p>
+            {teams.map(([name, t]) => (
+              <div key={name} className="overflow-x-auto mb-3"><table className="f-n text-xs w-full" aria-label={`${name}: most likely scorers, assisters and bookings`}>
+                <caption className="text-left font-semibold mb-1">{name} <span className="font-normal" style={{ color: mixFg(75) }}>(expected yellows {t.yellows.toFixed(1)})</span></caption>
+                <thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Player</th><th scope="col" className="text-right font-normal">Scores</th><th scope="col" className="text-right font-normal">Assists</th><th scope="col" className="text-right font-normal">Booked</th></tr></thead>
+                <tbody>{[...t.players].sort((a, b) => b.goal - a.goal).slice(0, 8).map((pl) => <tr key={pl.name} style={{ borderTop: `1px solid ${mixFg(25)}` }}><th scope="row" className="text-left font-normal py-1 pr-2">{pl.name} <span style={{ color: mixFg(70) }}>{pl.pos}{pl.role === "sub" ? ", sub" : ""}</span></th><td className="text-right">{pc(pl.goal)}</td><td className="text-right">{pc(pl.assist)}</td><td className="text-right">{pc(pl.yellow)}</td></tr>)}</tbody></table></div>
+            ))}
+          </details>
         </div>
         <div>
           <h3 className="f-d text-lg mb-1">{game ? "One simulated game" : "See one possible game"}</h3>
           {game ? (<>
-            <p className="f-n text-2xl font-bold mb-2" aria-live="polite" aria-atomic="true">{fx.home} {game.goals[0]}-{game.goals[1]} {fx.away}</p>
-            {game.events.length ? <ol className="f-n text-xs space-y-1 mb-3">{game.events.map((e, i) => <li key={i} className="flex gap-2"><span className="min-w-24" style={{ color: mixFg(75) }}>{e.side === 0 ? fx.home : fx.away}</span><span>{line(e)}</span></li>)}</ol> : <p className="text-sm mb-3">Nothing happened.</p>}
+            <p className="f-n text-3xl md:text-4xl font-bold mb-2" aria-live="polite" aria-atomic="true">{fx.home} {game.goals[0]}-{game.goals[1]} {fx.away}</p>
+            {game.events.length ? <ol className="f-n text-base space-y-1.5 mb-3">{game.events.map((e, i) => <li key={i} className="flex gap-2"><span className="min-w-24" style={{ color: mixFg(75) }}>{e.side === 0 ? fx.home : fx.away}</span><span>{line(e)}</span></li>)}</ol> : <p className="text-sm mb-3">Nothing happened.</p>}
           </>) : <p className="text-sm mb-3">One random game drawn from the same model, with a timeline of goals, assists and cards. Any single game is just one draw: the average on the left is the real output.</p>}
           <div className="flex flex-wrap gap-2">
             <button onClick={() => setSeed((s) => s + 1)} className="f-n text-xs border border-[var(--s-line)] px-4 py-2 min-h-10 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">{game ? "Simulate another game" : "Simulate one game"}</button>
