@@ -76,6 +76,18 @@ pip install -r requirements-dev.txt && pytest
 - **Multiple testing:** niche-variable p-values are Bonferroni-corrected.
 - Hand-maintained context (managers, game releases, stadium coordinates, prior assumptions) lives in `config.py`.
 
+## Context factors, tested (evidence first)
+Manager tenure and bounce (Wikidata), Europe-aware congestion and rotation proxies (fixturedownload European feeds), card accumulation (FPL), bogey teams, revenge games, streaks, referee history with a club, shirt-colour clashes, stadium altitude and fun calendar factors (full moon, Friday 13th, clock changes) are built as variables and tested against the bookmakers in `analysis.py` (76 league-wide tests, none survive the multiple-testing correction).
+`ablate.py` then tests whether adding each group improves the forecasts: it does not, so the live model stays v1 and the factors are shown as context. Result: `reports/ablation.json`.
+
+## Tactical styles and the match simulator
+- **Tactical tags:** every team carries any number of 14 style tags (deep block, dominates shots, counter-attacking, set-piece heavy, physical, leaky, tight, open or cagey games, fast starters, late finishers...) derived from its last 10 matches' shots, goals, corners, fouls and cards (football-data has no possession or passing data). Each club's record against every style is compared with what the bookmakers expected; no style stands out.
+- **Match simulator:** the scoreline comes from the Dixon-Coles grid (and follows the sandbox sliders); scorers, assists and cards are allocated from each player's season rates in the public FPL data and an assumed lineup. It is a simulation, not a prediction. `player_backtest.py` backtests the player layer on this season's finished gameweeks (`reports/player_backtest.json`): scorer probabilities beat an even split across the lineup; card rates use position averages because individual card history did not beat them.
+
+## Optional free data sources
+- **Weather forecast** (Open-Meteo, no key), **ground altitude** (Open-Meteo elevation), **managers** (Wikidata), **European fixtures** (fixturedownload.com), **FPL feed** (injuries, cards, xG, XIs and player rates): all keyless.
+- **The Odds API** (free key you create yourself): put it in `ODDS_API_KEY` or `data/odds_api.key`; upcoming odds then show as a thin bookmaker bar in the app. Skipped cleanly without a key.
+
 ## Limitations
 - No lineups, injuries, player-level data, squad age or per-match xG (Understat/FBref block automated access); xG is a shot-based proxy.
 - Premier League opponents only; European/cup opponents are not rated (the briefing flags this and predicts the next league game).
