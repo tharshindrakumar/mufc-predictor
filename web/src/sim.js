@@ -11,7 +11,13 @@ function prepTeam(club, sim) {
   const mix = (k) => sq.map((p) => (p.role === "start" ? (p[k] / sumS(k, st)) * (sb.length ? sim.cover : 1) : (p[k] / sumS(k, sb)) * (1 - sim.cover)));
   return { sq, club, scorer: picker(mix("w")), assister: picker(mix("a")), yellow: picker(sq.map((p) => p.y + 1e-9)), red: picker(sq.map((p) => p.r + 1e-9)) };
 }
-const minute = (rnd, second = 0.55) => (rnd() < second ? 46 + Math.floor(rnd() * 45) : 1 + Math.floor(rnd() * 45));
+// Minutes: drawn from the league-wide distribution (API-Football events, data/minutes.json) when it exists, else a generic first/second-half split.
+const cumMin = (d) => { let s = 0; return d.map((v) => (s += v)); };
+function minuteOf(sim, type, rnd, second) {
+  const d = sim.minutes?.[type]; if (!d) return rnd() < second ? 46 + Math.floor(rnd() * 45) : 1 + Math.floor(rnd() * 45);
+  const c = cumMin(d), u = rnd() * c[c.length - 1]; let i = 0; while (i < c.length - 1 && c[i] < u) i++; return i + 1;
+}
+const quantileMin = (d, q) => { const c = cumMin(d); let i = 0; while (i < c.length - 1 && c[i] < q * c[c.length - 1]) i++; return i + 1; };
 
 function playOne(G, H, A, sim, rnd, cum) {
   const u = rnd(); let lo = 0, hi = cum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < u) lo = m + 1; else hi = m; }
@@ -20,10 +26,10 @@ function playOne(G, H, A, sim, rnd, cum) {
     for (let g = 0; g < goals[side]; g++) {
       const s = T.scorer(rnd); let a = null;
       if (rnd() < sim.assisted) { for (let tries = 0; tries < 6 && (a === null || a === s); tries++) a = T.assister(rnd); if (a === s) a = null; }
-      events.push({ min: minute(rnd), side, type: "goal", p: s, a });
+      events.push({ min: minuteOf(sim, "goal", rnd, 0.55), side, type: "goal", p: s, a });
     }
-    for (let c = poisson(T.club.yellowsPerMatch ?? 2, rnd); c > 0; c--) events.push({ min: minute(rnd, 0.6), side, type: "yellow", p: T.yellow(rnd) });
-    for (let c = poisson(T.club.redsPerMatch ?? 0.06, rnd); c > 0; c--) events.push({ min: minute(rnd, 0.65), side, type: "red", p: T.red(rnd) });
+    for (let c = poisson(T.club.yellowsPerMatch ?? 2, rnd); c > 0; c--) events.push({ min: minuteOf(sim, "yellow", rnd, 0.6), side, type: "yellow", p: T.yellow(rnd) });
+    for (let c = poisson(T.club.redsPerMatch ?? 0.06, rnd); c > 0; c--) events.push({ min: minuteOf(sim, "red", rnd, 0.65), side, type: "red", p: T.red(rnd) });
   });
   return { goals, events: events.sort((x, y) => x.min - y.min) };
 }
@@ -72,14 +78,14 @@ export function exactAverage(G, homeClub, awayClub, sim) {
 }
 
 // The "average game" as a readable timeline: the likeliest score, each goal given to the likeliest scorer and assister, and the expected number of yellows to the most card-prone players.
-// Deterministic, so it is a summary of the averages, not a random draw. Minutes are evenly spread because there is no event-time data.
-export function typicalGame(agg, goals) {
+// Deterministic, so it is a summary of the averages, not a random draw. Minutes are the league-wide quantiles of real goal and card times when minutes.json exists, else evenly spread.
+export function typicalGame(agg, goals, minutes) {
   const events = [];
   agg.teams.forEach((t, side) => {
     const top = (k, skip) => [...t.players].filter((p) => p.name !== skip).sort((a, b) => b[k] - a[k]);
     const scorer = top("goal")[0], assister = top("assist", scorer?.name)[0];
-    for (let g = 0; g < goals[side]; g++) events.push({ min: Math.round((90 * (g + 1)) / (goals[side] + 1)) + (side ? 3 : 0), side, type: "goal", player: scorer.name, assist: t.unassisted < 0.5 ? assister.name : null });
-    top("yellow").slice(0, Math.round(t.yellows)).forEach((p, i) => events.push({ min: 30 + 22 * i + (side ? 7 : 0), side, type: "yellow", player: p.name }));
+    for (let g = 0; g < goals[side]; g++) events.push({ min: minutes?.goal ? quantileMin(minutes.goal, (g + 1) / (goals[side] + 1)) : Math.round((90 * (g + 1)) / (goals[side] + 1)) + (side ? 3 : 0), side, type: "goal", player: scorer.name, assist: t.unassisted < 0.5 ? assister.name : null });
+    top("yellow").slice(0, Math.round(t.yellows)).forEach((p, i) => events.push({ min: minutes?.yellow ? quantileMin(minutes.yellow, (i + 1) / (Math.round(t.yellows) + 1)) : 30 + 22 * i + (side ? 7 : 0), side, type: "yellow", player: p.name }));
   });
   return { goals, events: events.sort((a, b) => a.min - b.min) };
 }

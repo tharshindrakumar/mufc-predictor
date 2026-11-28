@@ -16,3 +16,13 @@ def test_fpl_xg_sums_players_and_blanks_double_gameweeks():
     assert (r["home"], r["away"], r["home_xg"], r["away_xg"], r["home_xi"]) == ("Man United", "Tottenham", 0.9, 0.1, "A:FWD")
     dgw = f + [dict(team_h=3, team_a=1, finished=True, kickoff_time="t", team_h_score=0, team_a_score=0)]
     assert fpl_xg.aggregate(live, players, {1: "Man Utd", 2: "Spurs", 3: "Wolves"}, dgw, 5)[0]["home_xg"] is None
+
+
+def test_minutes_parse_and_distribution():
+    import minutes
+    fx = [{"fixture": {"id": 1}, "events": [{"type": "Goal", "detail": "Normal Goal", "time": {"elapsed": 90, "extra": 4}}, {"type": "Goal", "detail": "Missed Penalty", "time": {"elapsed": 10}},
+                                              {"type": "Card", "detail": "Yellow Card", "time": {"elapsed": 33}}, {"type": "Card", "detail": "Red Card", "time": {"elapsed": 70}}, {"type": "subst", "time": {"elapsed": 60}}]}]
+    c = minutes.parse(fx); assert c == {"1": [["goal", 90], ["yellow", 33], ["red", 70]]}
+    assert minutes.distribution(c) is None                       # too few goals to trust
+    big = {str(i): [["goal", 1 + i % 90]] for i in range(400)}; d = minutes.distribution(big)
+    assert abs(sum(d["goal"]) - 1) < 0.01 and len(d["goal"]) == 90

@@ -29,9 +29,9 @@ def main():
                   f"{int(((dates > ref) & (dates <= ref + pd.Timedelta(days=4))).sum())} in next 4d")
     blocks += [nextgame.news_block("Manchester United", "Man United"), nextgame.news_block(opp(league), opp(league))]
     try:
-        import altitude, europe, fpl_xg, managers, odds_api, player_backtest, time, track
+        import altitude, europe, fpl_xg, managers, minutes, odds_api, player_backtest, time, track
         pbf = REPORTS / "player_backtest.json"   # the player-layer backtest is refreshed every few days
-        fs = [managers.main, europe.main, altitude.main] + ([player_backtest.main] if not pbf.exists() or time.time() - pbf.stat().st_mtime > 3 * 86400 else [])
+        fs = [managers.main, europe.main, altitude.main, minutes.main] + ([player_backtest.main] if not pbf.exists() or time.time() - pbf.stat().st_mtime > 3 * 86400 else [])
         for f in fs:
             try: blocks.append(f"[{f()}]")
             except Exception as ex: blocks.append(f"[{f.__module__} skipped: {type(ex).__name__}]")

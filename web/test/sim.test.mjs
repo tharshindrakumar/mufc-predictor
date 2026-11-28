@@ -28,3 +28,8 @@ test("the exact average agrees with a large simulation", () => {
   assert.ok(Math.abs(e.redGame - r.redGame) < 0.01);
   e.teams[0].players.forEach((p, j) => { const q = r.teams[0].players[j]; for (const k of ["goal", "assist", "yellow"]) assert.ok(Math.abs(p[k] - q[k]) < 0.015, `${p.name} ${k} ${p[k]} v ${q[k]}`); });
 });
+
+test("goal minutes follow a supplied distribution", () => {
+  const d = Array(90).fill(0); d[79] = 1; const mins = { goal: d };   // all goals at minute 80
+  for (let s = 1; s < 20; s++) simulateGame(G, club, club, { ...sim, minutes: mins }, mulberry32(s)).events.filter((e) => e.type === "goal").forEach((e) => assert.equal(e.min, 80));
+});

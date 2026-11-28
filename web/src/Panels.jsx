@@ -318,25 +318,35 @@ export function Matchups({ data, sc, cls = "" }) {
 
 /* Simulated match: scorers, assists and cards. A simulation, not a prediction. */
 const ICON = { goal: ["Goal", <g key="g"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.6" /><circle cx="8" cy="8" r="2.2" fill="currentColor" /></g>], yellow: ["Yellow card", <rect key="y" x="4" y="1.5" width="8" height="13" rx="1.5" fill="#F2C500" />], red: ["Red card", <rect key="r" x="4" y="1.5" width="8" height="13" rx="1.5" fill="#D62828" />] };
-// Scoreboard like a live-score card: names and score across the top, then one row per player and event type, home on the left, away on the right.
+// Scoreboard like a live-score card: names and score across the top, then a goals section and a cards section, home on the left and away on the right, each in minute order.
+const CardIcon = ({ type }) => <svg viewBox="0 0 16 16" className="inline w-4 h-4 mr-1 align-[-2px]" role="img" aria-label={ICON[type][0]}>{ICON[type][1]}</svg>;
 function Timeline({ game, home, away }) {
-  const rows = [];
-  game.events.forEach((e) => {
-    let r = rows.find((x) => x.side === e.side && x.type === e.type && x.player === e.player);
-    if (!r) rows.push((r = { side: e.side, type: e.type, player: e.player, mins: [], assists: [], first: e.min }));
-    r.mins.push(e.min); if (e.type === "goal") r.assists.push([e.assist || "none", e.min]);
-  });
-  rows.sort((x, y) => x.first - y.first);
+  const group = (side, types) => { // one entry per player and card/goal type, minutes side by side, ordered by first minute
+    const out = [];
+    game.events.filter((e) => e.side === side && types.includes(e.type)).forEach((e) => {
+      let r = out.find((x) => x.type === e.type && x.player === e.player);
+      if (!r) out.push((r = { type: e.type, player: e.player, mins: [], assists: [] }));
+      r.mins.push(e.min); if (e.type === "goal") r.assists.push([e.assist || "none", e.min]);
+    });
+    return out.sort((x, y) => x.mins[0] - y.mins[0]);
+  };
+  const entry = (r, i, side) => (<li key={i} className={side ? "text-right" : "text-left"}><span className="text-base">{r.type !== "goal" && <CardIcon type={r.type} />}{r.player} <span className="font-semibold">{r.mins.map((m) => `${m}'`).join(", ")}</span></span>
+    {r.type === "goal" && <span className="block text-xs" style={{ color: mixFg(75) }}>assist: {[...new Set(r.assists.map((x) => x[0]))].map((n) => `${n} ${r.assists.filter((x) => x[0] === n).map((x) => `${x[1]}'`).join(", ")}`).join("; ")}</span>}</li>);
+  const section = (types, icon, empty) => { const L = group(0, types), R = group(1, types); return (
+    <div className="grid grid-cols-[1fr_2rem_1fr] gap-2 py-3 border-t" style={{ borderColor: mixFg(25) }}>
+      <ol className="space-y-2">{L.map((r, i) => entry(r, i, 0))}</ol>
+      <div className="pt-0.5">{icon}</div>
+      <ol className="space-y-2">{R.map((r, i) => entry(r, i, 1))}</ol>
+      {!L.length && !R.length && <p className="col-span-3 text-center text-sm" style={{ color: mixFg(75) }}>{empty}</p>}
+    </div>); };
   return (<div className="f-n">
     <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center mb-4">
       <p className="text-lg md:text-xl font-semibold">{home}</p>
       <p className="text-4xl md:text-5xl font-bold tabular-nums whitespace-nowrap" aria-live="polite" aria-atomic="true">{game.goals[0]} - {game.goals[1]}</p>
       <p className="text-lg md:text-xl font-semibold">{away}</p>
     </div>
-    {rows.length ? <ol className="space-y-2.5">{rows.map((r, i) => {
-      const [label, shape] = ICON[r.type], txt = (<div className={r.side ? "text-right" : "text-left"}><span className="text-base">{r.player} <span className="font-semibold">{r.mins.map((m) => `${m}'`).join(", ")}</span></span>{r.type === "goal" && <span className="block text-xs" style={{ color: mixFg(75) }}>assist: {[...new Set(r.assists.map((a) => a[0]))].map((n) => `${n} ${r.assists.filter((a) => a[0] === n).map((a) => `${a[1]}'`).join(", ")}`).join("; ")}</span>}</div>);
-      return (<li key={i} className="grid grid-cols-[1fr_2rem_1fr] items-start gap-2">{r.side ? <span /> : txt}<svg viewBox="0 0 16 16" className="w-5 h-5 mx-auto mt-0.5" role="img" aria-label={label}>{shape}</svg>{r.side ? txt : <span />}</li>);
-    })}</ol> : <p className="text-sm text-center">Nothing happened.</p>}
+    {section(["goal"], <svg viewBox="0 0 16 16" className="w-5 h-5 mx-auto" role="img" aria-label="Goals">{ICON.goal[1]}</svg>, "No goals")}
+    {section(["yellow", "red"], <svg viewBox="0 0 16 16" className="w-5 h-5 mx-auto" role="img" aria-label="Cards">{ICON.yellow[1]}</svg>, "No cards")}
   </div>);
 }
 
@@ -347,13 +357,13 @@ export function MatchSim({ sc, cls = "" }) {
   const agg = useMemo(() => (ok ? exactAverage(res.G, H, A, data.sim) : null), [res, ok, fx.home, fx.away]);
   const game = useMemo(() => (ok && seed ? simulateGame(res.G, H, A, data.sim, mulberry32(seed * 7919 + 13)) : null), [res, seed, ok, fx.home, fx.away]);
   if (!ok) return null;
-  const S = summary(res.G), [ph, pd, pa] = wdl(res.G), top = ph >= pd && ph >= pa ? ["h", `${fx.home} win`] : pa >= pd ? ["a", `${fx.away} win`] : ["d", "draw"], best = S.best[top[0]], pc = (v) => `${Math.round(v * 100)}%`, avg = typicalGame(agg, [best.i, best.j]);
+  const S = summary(res.G), [ph, pd, pa] = wdl(res.G), top = ph >= pd && ph >= pa ? ["h", `${fx.home} win`] : pa >= pd ? ["a", `${fx.away} win`] : ["d", "draw"], best = S.best[top[0]], pc = (v) => `${Math.round(v * 100)}%`, avg = typicalGame(agg, [best.i, best.j], data.sim.minutes);
   const bt = data.playerBacktest, skill = bt ? 1 - bt.scorer.brier / bt.scorer.brier_base : null;
   const teams = [[fx.home, agg.teams[0]], [fx.away, agg.teams[1]]];
   return (
     <section id="matchsim" aria-labelledby="matchsim-h" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
       <h2 id="matchsim-h" className="f-d text-2xl md:text-3xl">Simulated match: scorers, assists and cards</h2>
-      <p className="text-sm mb-1" style={{ color: mixFg(80) }}>A simulation, not a prediction. The scoreline comes from the model above (and follows the sliders). Scorers, assists and cards are then allocated from each player's season rates in the public FPL data, using an assumed lineup (each club's last XI minus injured or suspended players). About {pc(data.sim.cover)} of goals come from that XI; the rest go to substitutes or unexpected starters. Goal and card minutes are generic.</p>
+      <p className="text-sm mb-1" style={{ color: mixFg(80) }}>A simulation, not a prediction. The scoreline comes from the model above (and follows the sliders). Scorers, assists and cards are then allocated from each player's season rates in the public FPL data, using an assumed lineup (each club's last XI minus injured or suspended players). About {pc(data.sim.cover)} of goals come from that XI; the rest go to substitutes or unexpected starters. Goal and card minutes follow the league-wide timing of real events when available, otherwise they are generic.</p>
       {bt && <p className="text-xs mb-4" style={{ color: mixFg(75) }}>Backtest, GW {bt.gameweeks[0]} to {bt.gameweeks.at(-1)}, {bt.player_matches.toLocaleString()} player-matches ({bt.goals} goals): scorer probabilities beat an even split across the lineup by {(skill * 100).toFixed(1)}% on Brier score ({bt.scorer.brier.toFixed(4)} v {bt.scorer.brier_base.toFixed(4)}), and averaged {pc(bt.scorer.mean_pred)} against {pc(bt.scorer.mean_actual)} actual. Card rates use position averages: individual card history did not beat them.</p>}
       <div className="grid gap-10 max-w-3xl">
         <div>
