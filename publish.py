@@ -3,7 +3,7 @@ import datetime as dt, subprocess
 import pandas as pd
 from config import ROOT
 
-PATHS = ["tracking", "docs", "reports/backtest.txt", "reports/backtest.json", "reports/niche_variable_tests.txt", "reports/niche.json"]
+PATHS = ["tracking", "docs", "web/public/data.json", "reports/backtest.txt", "reports/backtest.json", "reports/niche_variable_tests.txt", "reports/niche.json"]
 git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
 
 def main():
