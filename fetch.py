@@ -54,7 +54,8 @@ def weather(m):
                 daily="temperature_2m_mean,precipitation_sum,wind_speed_10m_max"))
             if r.status_code != 429: break
         if r.status_code != 200: print("weather fail", team, r.status_code); continue
-        d = r.json()["daily"]
+        try: d = r.json()["daily"]
+        except (ValueError, KeyError): print("weather fail", team, "not JSON"); continue   # rate-limit pages are not JSON: skip this ground, resume next run
         out.append(pd.DataFrame({"Date": pd.to_datetime(d["time"]), "HomeTeam": team, "temp": d["temperature_2m_mean"],
                                  "rain": d["precipitation_sum"], "wind": d["wind_speed_10m_max"]}))
         pd.concat(out).drop_duplicates(["Date", "HomeTeam"]).to_csv(path, index=False)
