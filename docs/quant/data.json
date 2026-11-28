@@ -1,10 +1,16 @@
 {
- "generated": "2026-11-28T12:40",
+ "generated": "2026-11-28T12:44",
  "favourite": "Man United",
  "leagueColors": {
-  "main": "#5B6B7A",
-  "pop": "#6FA8DC"
+  "shirt": "#3F5568",
+  "trim": "#F5F0E6"
  },
+ "assumedColours": [
+  "Hull",
+  "Ipswich",
+  "Leeds",
+  "Nott'm Forest"
+ ],
  "snapshotDate": "2026-11-28",
  "fixtures": [
   {
@@ -340,8 +346,9 @@
  "clubs": {
   "Arsenal": {
    "colors": {
-    "main": "#EF0107",
-    "pop": "#C9A24B"
+    "shirt": "#EF0107",
+    "trim": "#FFFFFF",
+    "src": "stated"
    },
    "elo": 1711.6171919761289,
    "availability": [
@@ -393,8 +400,9 @@
   },
   "Aston Villa": {
    "colors": {
-    "main": "#670E36",
-    "pop": "#95BFE5"
+    "shirt": "#7B003C",
+    "trim": "#95BFE5",
+    "src": "stated"
    },
    "elo": 1548.4513629741805,
    "availability": [
@@ -440,8 +448,9 @@
   },
   "Bournemouth": {
    "colors": {
-    "main": "#DA291C",
-    "pop": "#FF6B5E"
+    "shirt": "#D71920",
+    "trim": "#111111",
+    "src": "stated"
    },
    "elo": 1584.623433026984,
    "availability": [
@@ -505,8 +514,9 @@
   },
   "Brentford": {
    "colors": {
-    "main": "#E30613",
-    "pop": "#F5C400"
+    "shirt": "#E30613",
+    "trim": "#FFFFFF",
+    "src": "stated"
    },
    "elo": 1554.093112324124,
    "availability": [
@@ -582,8 +592,9 @@
   },
   "Brighton": {
    "colors": {
-    "main": "#0057B8",
-    "pop": "#7FB7FF"
+    "shirt": "#0057B8",
+    "trim": "#FFFFFF",
+    "src": "stated"
    },
    "elo": 1592.5944827693704,
    "availability": [
@@ -665,8 +676,9 @@
   },
   "Chelsea": {
    "colors": {
-    "main": "#034694",
-    "pop": "#DBA111"
+    "shirt": "#0047BB",
+    "trim": "#E8B040",
+    "src": "stated"
    },
    "elo": 1509.5135814595014,
    "availability": [
@@ -730,8 +742,9 @@
   },
   "Coventry": {
    "colors": {
-    "main": "#5BC2E7",
-    "pop": "#7DD3F0"
+    "shirt": "#1E3A8A",
+    "trim": "#FFFFFF",
+    "src": "stated"
    },
    "elo": 1433.7854741493477,
    "availability": [],
@@ -764,8 +777,9 @@
   },
   "Crystal Palace": {
    "colors": {
-    "main": "#1B458F",
-    "pop": "#E8334A"
+    "shirt": "#FFFFFF",
+    "trim": "#1B458F",
+    "src": "stated"
    },
    "elo": 1421.684139027673,
    "availability": [
@@ -829,8 +843,9 @@
   },
   "Everton": {
    "colors": {
-    "main": "#003399",
-    "pop": "#6F9BFF"
+    "shirt": "#003399",
+    "trim": "#F4D03F",
+    "src": "stated"
    },
    "elo": 1500.8396162044442,
    "availability": [
@@ -870,9 +885,9 @@
   },
   "Fulham": {
    "colors": {
-    "main": "#1A1A1A",
-    "pop": "#FF4D4D",
-    "acc": "#CC0000"
+    "shirt": "#FFFFFF",
+    "trim": "#111111",
+    "src": "stated"
    },
    "elo": 1495.6659812317937,
    "availability": [
@@ -924,8 +939,9 @@
   },
   "Hull": {
    "colors": {
-    "main": "#F5A12D",
-    "pop": "#F5B94D"
+    "shirt": "#F5A12D",
+    "trim": "#111111",
+    "src": "assumed"
    },
    "elo": 1438.8608510567797,
    "availability": [],
@@ -958,8 +974,9 @@
   },
   "Ipswich": {
    "colors": {
-    "main": "#3A64A3",
-    "pop": "#8FB4FF"
+    "shirt": "#0033A0",
+    "trim": "#FFFFFF",
+    "src": "assumed"
    },
    "elo": 1365.0995125157856,
    "availability": [],
@@ -992,8 +1009,9 @@
   },
   "Leeds": {
    "colors": {
-    "main": "#1D428A",
-    "pop": "#FFCD00"
+    "shirt": "#FFFFFF",
+    "trim": "#1D428A",
+    "src": "assumed"
    },
    "elo": 1527.9975758094076,
    "availability": [
@@ -1033,8 +1051,9 @@
   },
   "Liverpool": {
    "colors": {
-    "main": "#C8102E",
-    "pop": "#F2C94C"
+    "shirt": "#A51C30",
+    "trim": "#FFFFFF",
+    "src": "stated"
    },
    "elo": 1615.7557779767876,
    "availability": [
@@ -1110,8 +1129,9 @@
   },
   "Man City": {
    "colors": {
-    "main": "#6CABDD",
-    "pop": "#8EC5EE"
+    "shirt": "#6CABDD",
+    "trim": "#FFFFFF",
+    "src": "stated"
    },
    "elo": 1661.4984607983909,
    "availability": [
@@ -1151,8 +1171,9 @@
   },
   "Man United": {
    "colors": {
-    "main": "#DA291C",
-    "pop": "#FBE122"
+    "shirt": "#DA291C",
+    "trim": "#FFFFFF",
+    "src": "stated"
    },
    "elo": 1519.1793045181862,
    "availability": [
@@ -1216,9 +1237,9 @@
   },
   "Newcastle": {
    "colors": {
-    "main": "#1A1A1A",
-    "pop": "#41B6E6",
-    "acc": "#1E7FB8"
+    "shirt": "#111111",
+    "trim": "#FFFFFF",
+    "src": "stated"
    },
    "elo": 1502.181969482434,
    "availability": [
@@ -1270,8 +1291,9 @@
   },
   "Nott'm Forest": {
    "colors": {
-    "main": "#DD0000",
-    "pop": "#FF7A7A"
+    "shirt": "#D6001C",
+    "trim": "#FFFFFF",
+    "src": "assumed"
    },
    "elo": 1486.0463817418104,
    "availability": [
@@ -1317,8 +1339,9 @@
   },
   "Sunderland": {
    "colors": {
-    "main": "#EB172B",
-    "pop": "#FF6B73"
+    "shirt": "#EB172B",
+    "trim": "#FFFFFF",
+    "src": "stated"
    },
    "elo": 1444.240788547132,
    "availability": [
@@ -1388,8 +1411,9 @@
   },
   "Tottenham": {
    "colors": {
-    "main": "#132257",
-    "pop": "#8FA8F2"
+    "shirt": "#FFFFFF",
+    "trim": "#1F4FB5",
+    "src": "stated"
    },
    "elo": 1476.5191512188408,
    "availability": [

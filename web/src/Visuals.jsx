@@ -37,6 +37,7 @@ export function IsoPitch({ fm }) {
   const muT = lay(mu.shape, [-47, -6]), muIso = lay(mu.shape, [-46, 22]), oppT = lay(opp.shape, [47, 6]), oppIso = (SP[+opp.shape.split("-")[0]] || SP[4]).map((y) => [36, y]), tag = (t) => `${t.team.toUpperCase()} ${t.shape} (${({ last_match: "LAST MATCH", predicted: "PREDICTED", confirmed: "CONFIRMED" })[t.source] || "ASSUMED"})`;
   const at = (a, b, z) => P(lerp(a[0], b[0]), lerp(a[1], b[1]), z * (1 - e));   // dot position morphs from the 3D layout to the formation
   return (
+    <div className="bg-[#0D0D0D]/85 p-3">
     <svg viewBox="0 0 660 470" className="w-full h-auto floaty cursor-pointer" style={{ animationPlayState: e > 0 ? "paused" : "running" }} role="button" tabIndex={0} aria-pressed={open}
       aria-label={`Pitch graphic. Activate to switch between isometric and top-down views of the formations: ${mu.team} ${mu.shape} in red, ${opp.team} ${opp.shape} in grey`}
       onClick={toggle} onKeyDown={(ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); } }}>
@@ -62,5 +63,6 @@ export function IsoPitch({ fm }) {
       {muT.map((t, i) => { const p = at(muIso[i] || t, t, 1); return <g key={i}><circle cx={p[0]} cy={p[1]} r={10} fill={RED} opacity=".55" filter="url(#g6)" className="glowp" style={{ animationDelay: `${i * 0.25}s` }} /><circle cx={p[0]} cy={p[1]} r="5.5" fill={RED} stroke={CREAM} strokeWidth="1.5" /></g>; })}
       <text x="40" y="462" fontFamily="JetBrains Mono, monospace" fontSize="10" fill={CREAM} fillOpacity=".75">{open ? "CLICK AGAIN FOR THE 3D VIEW. SHAPE SOURCE IS LABELLED. NOT MODEL OUTPUT." : "CLICK THE PITCH FOR THE TOP-DOWN FORMATIONS. ARROWS SHOW EACH TEAM'S DIRECTION OF ATTACK."}</text>
     </svg>
+    </div>
   );
 }

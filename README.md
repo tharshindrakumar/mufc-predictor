@@ -39,7 +39,7 @@ Full tables: [`reports/backtest.txt`](reports/backtest.txt), [`reports/niche_var
 
 ## Quant app (React + Tailwind)
 `web/` is a Vite + React + Tailwind v4 single-page app. It opens on a league overview (club picker, every match by gameweek, season record, power ratings, a what-if sandbox for any fixture). Picking a club re-colours the page and points the sandbox at that club's next game; Man United, the favourite, also gets the full tactical board (click the pitch for top-down formations).
-Club accents are auto-adjusted so every colour keeps 3:1 contrast on both surfaces (tested). `cd web && npm install && npm run build` writes `docs/quant/`; `python export_web.py` (run daily by `run.py`) refreshes `docs/quant/data.json` without a rebuild. Share a club with `?club=Arsenal`.
+Club palettes come from each club's 2026/27 home kit (the hero is the shirt colour, the trim is the kit's secondary colour; `src` in `config.py` marks which clubs' colours are stated in kit coverage and which are assumed from traditional kits). Colours are nudged only as far as needed for readable text and tested for contrast. `cd web && npm install && npm run build` writes `docs/quant/`; `python export_web.py` (run daily by `run.py`) refreshes `docs/quant/data.json` without a rebuild. Share a club with `?club=Arsenal`.
 Seasons roll over on 1 July: the tracker keeps logging the current season live and earlier seasons stay as history (model v bookmaker) in `tracking/summary.md` and the app.
 Formations come from `tracking/formations.json` (set with `set_formation.py`, labelled by source).
 

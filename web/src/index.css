@@ -5,7 +5,7 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--ink)}
 [data-theme="3"]{--f-display:"Sora",system-ui,sans-serif;--f-body:"DM Sans",system-ui,sans-serif;--f-num:"JetBrains Mono",ui-monospace,monospace}
 /* surfaces: the only three colours, plus alpha mixes of them */
 .surf-cream{--s-bg:var(--cream);--s-fg:var(--ink);--s-accent:var(--acc,var(--red));--s-line:var(--ink);--s-draw:color-mix(in srgb,var(--ink) 35%,transparent);--s-loss:color-mix(in srgb,var(--ink) 85%,transparent)}
-.surf-ink{--s-bg:var(--hero,var(--ink));--s-fg:var(--cream);--s-accent:var(--pop,var(--red));--s-line:var(--cream);--s-draw:var(--pal-draw,color-mix(in srgb,var(--cream) 22%,transparent));--s-loss:var(--pal-loss,color-mix(in srgb,var(--cream) 48%,transparent))}   /* dim neutrals so a bright trim colour always reads as the win segment */
+.surf-ink{--s-bg:var(--hero,var(--ink));--s-fg:var(--hero-fg,var(--cream));--s-accent:var(--pop,var(--red));--s-line:var(--hero-fg,var(--cream));--s-draw:var(--pal-draw,color-mix(in srgb,var(--cream) 22%,transparent));--s-loss:var(--pal-loss,color-mix(in srgb,var(--cream) 48%,transparent))}   /* dim neutrals so a bright trim colour always reads as the win segment */
 .surf-red{--s-bg:var(--red);--s-fg:var(--cream);--s-accent:var(--ink);--s-line:var(--cream)}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(.8deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes spinr{to{transform:rotate(-360deg)}}

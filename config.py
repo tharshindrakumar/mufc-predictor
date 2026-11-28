@@ -55,17 +55,30 @@ REPO_URL = "https://github.com/tharshindrakumar/mufc-predictor"   # set to your 
 # Formations come from tracking/formations.json (written by set_formation.py). Clubs not listed fall back to this shape, labelled "assumed".
 DEFAULT_FORMATION = "4-4-2"
 
-# Palette per club for the web app's colour swap, taken from each club's traditional home kit and badge colours (my picks: check them against this season's kits).
-# main = shirt/badge colour (tints the dark hero, and the accent on cream sections); pop = bright trim colour for buttons and bars on the dark hero;
-# acc = optional different accent for cream sections (used where the main colour is black). No crests or logos are used.
-# The app adjusts lightness automatically so every palette stays readable (tested).
+# Palette per club for the web app, from the 2026/27 HOME KIT (not the badge). shirt = main shirt colour (the page hero), trim = the kit's secondary colour
+# (sleeves, collar, stripes), acc = optional accent for cream sections. src = "stated" where 2026/27 kit coverage (SI, Football Kit Archive) names the colours,
+# "assumed" where it does not and the club's traditional home colours are used. Hex values are my reading of those colour names: adjust to taste.
+# Shorts/socks colours are not stated anywhere, so they are not used. No crests or logos.
 FAVOURITE = TEAM
-LEAGUE_COLORS = {"main": "#5B6B7A", "pop": "#6FA8DC"}   # neutral slate for the league-wide view
+LEAGUE_COLORS = {"shirt": "#3F5568", "trim": "#F5F0E6"}   # neutral steel for the league-wide view
 CLUB_COLORS = {
-    "Arsenal": {"main": "#EF0107", "pop": "#C9A24B"}, "Aston Villa": {"main": "#670E36", "pop": "#95BFE5"}, "Bournemouth": {"main": "#DA291C", "pop": "#FF6B5E"},
-    "Brentford": {"main": "#E30613", "pop": "#F5C400"}, "Brighton": {"main": "#0057B8", "pop": "#7FB7FF"}, "Chelsea": {"main": "#034694", "pop": "#DBA111"},
-    "Coventry": {"main": "#5BC2E7", "pop": "#7DD3F0"}, "Crystal Palace": {"main": "#1B458F", "pop": "#E8334A"}, "Everton": {"main": "#003399", "pop": "#6F9BFF"},
-    "Fulham": {"main": "#1A1A1A", "pop": "#FF4D4D", "acc": "#CC0000"}, "Hull": {"main": "#F5A12D", "pop": "#F5B94D"}, "Ipswich": {"main": "#3A64A3", "pop": "#8FB4FF"},
-    "Leeds": {"main": "#1D428A", "pop": "#FFCD00"}, "Liverpool": {"main": "#C8102E", "pop": "#F2C94C"}, "Man City": {"main": "#6CABDD", "pop": "#8EC5EE"},
-    "Man United": {"main": "#DA291C", "pop": "#FBE122"}, "Newcastle": {"main": "#1A1A1A", "pop": "#41B6E6", "acc": "#1E7FB8"}, "Nott'm Forest": {"main": "#DD0000", "pop": "#FF7A7A"},
-    "Sunderland": {"main": "#EB172B", "pop": "#FF6B73"}, "Tottenham": {"main": "#132257", "pop": "#8FA8F2"}}
+    "Arsenal": {"shirt": "#EF0107", "trim": "#FFFFFF", "src": "stated"},            # red and white, burgundy collar
+    "Aston Villa": {"shirt": "#7B003C", "trim": "#95BFE5", "src": "stated"},         # sky blue collar (claret base is traditional)
+    "Bournemouth": {"shirt": "#D71920", "trim": "#111111", "src": "stated"},         # wider black and red stripes
+    "Brentford": {"shirt": "#E30613", "trim": "#FFFFFF", "src": "stated"},           # red and white stripes
+    "Brighton": {"shirt": "#0057B8", "trim": "#FFFFFF", "src": "stated"},            # blue and white pinstripes
+    "Chelsea": {"shirt": "#0047BB", "trim": "#E8B040", "src": "stated"},             # royal blue, gold accents
+    "Coventry": {"shirt": "#1E3A8A", "trim": "#FFFFFF", "src": "stated"},            # deep blue, white stripes
+    "Crystal Palace": {"shirt": "#FFFFFF", "trim": "#1B458F", "src": "stated"},      # white base, blue and red sash
+    "Everton": {"shirt": "#003399", "trim": "#F4D03F", "src": "stated"},             # blue, white and yellow cuffs and collar
+    "Fulham": {"shirt": "#FFFFFF", "trim": "#111111", "src": "stated"},              # white, black sleeve and cuff trim
+    "Hull": {"shirt": "#F5A12D", "trim": "#111111", "src": "assumed"},               # stripes, colours not stated: traditional amber and black
+    "Ipswich": {"shirt": "#0033A0", "trim": "#FFFFFF", "src": "assumed"},            # blue and white (only an emoji in a club post)
+    "Leeds": {"shirt": "#FFFFFF", "trim": "#1D428A", "src": "assumed"},              # stripes, colours not stated: white, blue, yellow
+    "Liverpool": {"shirt": "#A51C30", "trim": "#FFFFFF", "src": "stated"},           # "active maroon"
+    "Man City": {"shirt": "#6CABDD", "trim": "#FFFFFF", "src": "stated"},            # sky blue fading to white
+    "Man United": {"shirt": "#DA291C", "trim": "#FFFFFF", "src": "stated"},          # red, striped collar and cuffs (colour not stated)
+    "Newcastle": {"shirt": "#111111", "trim": "#FFFFFF", "src": "stated"},           # black and white stripes
+    "Nott'm Forest": {"shirt": "#D6001C", "trim": "#FFFFFF", "src": "assumed"},      # Garibaldi red base
+    "Sunderland": {"shirt": "#EB172B", "trim": "#FFFFFF", "src": "stated"},          # red and white stripes
+    "Tottenham": {"shirt": "#FFFFFF", "trim": "#1F4FB5", "src": "stated"}}           # white with Binary Blue

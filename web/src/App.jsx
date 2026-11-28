@@ -5,16 +5,16 @@ import { palette } from "./color";
 
 const SUB = "Dixon-Coles scoring rates, Elo and pi-ratings, and a learned ensemble, tested against the bookmakers every gameweek. Pick a club to see its next fixture.";
 const Cta = ({ href, onClick, children, cls }) => <a href={href} onClick={onClick} className={`inline-block px-5 py-3 font-bold text-sm cursor-pointer ${cls}`}>{children}</a>;
-const PRI = "bg-[var(--pop)] text-[var(--on-pop)]", SEC = "border border-[var(--cream)]";
+const PRI = "bg-[var(--pop)] text-[var(--on-pop)]", SEC = "border border-[var(--hero-fg)]";
 
 function TopBar({ data, club, setClub }) {
   const fav = data.favourite, others = Object.keys(data.clubs).filter((c) => c !== fav).sort();
   return (
-    <nav aria-label="Club focus" className="sticky top-0 z-50 bg-[var(--hero)] text-[#F5F0E6] border-b border-[#F5F0E6]/25">
+    <nav aria-label="Club focus" className="sticky top-0 z-50 bg-[var(--hero)] text-[var(--hero-fg)] border-b border-[var(--hero-fg)]/25">
       <div className="max-w-6xl mx-auto px-4 py-2 flex items-center gap-3 flex-wrap f-n text-xs md:text-sm">
         <button onClick={() => setClub("League")} className="font-bold tracking-wide hover:underline">MATCH QUANT</button>
         <label className="flex items-center gap-2 ml-auto"><span className="hidden sm:inline">Focus</span>
-          <select value={club} onChange={(e) => setClub(e.target.value)} className="bg-[var(--hero)] border border-[#F5F0E6]/40 px-2 py-1.5 text-[#F5F0E6]">
+          <select value={club} onChange={(e) => setClub(e.target.value)} className="bg-[var(--hero)] border border-[var(--hero-fg)]/40 px-2 py-1.5 text-[var(--hero-fg)]">
             <option value="League">League overview</option>
             <option value={fav}>★ {fav} (favourite)</option>
             {others.map((c) => <option key={c} value={c}>{c}</option>)}
@@ -29,12 +29,12 @@ function ClubGrid({ data, setClub }) {
   const fav = data.favourite, names = [fav, ...Object.keys(data.clubs).filter((c) => c !== fav).sort()];
   return (
     <div>
-      <p className="f-n text-xs mb-3 text-[var(--cream)]/70">Pick a club: the page re-colours and points the sandbox at its next game.</p>
+      <p className="f-n text-xs mb-3 text-[var(--hero-fg)]/70">Pick a club: the page re-colours and points the sandbox at its next game.</p>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
         {names.map((c) => {
           const { pop: acc } = palette(data.clubs[c].colors);
           return (
-            <button key={c} onClick={() => setClub(c)} className={`text-left px-3 py-2.5 border text-sm flex items-center gap-2 hover:bg-[var(--cream)]/10 ${c === fav ? "border-[var(--cream)] font-bold" : "border-[var(--cream)]/30"}`}>
+            <button key={c} onClick={() => setClub(c)} className={`text-left px-3 py-2.5 border text-sm flex items-center gap-2 hover:bg-[var(--hero-fg)]/10 ${c === fav ? "border-[var(--hero-fg)] font-bold" : "border-[var(--hero-fg)]/30"}`}>
               <i className="inline-block w-3 h-3 shrink-0" style={{ background: acc }} />{c === fav ? "★ " : ""}{c}
             </button>
           );
@@ -49,12 +49,12 @@ function ClubVisual({ data, sc, club }) {
   if (club === data.favourite) return <div><IsoPitch fm={{ mu: { team: club, ...data.formations[club] }, opp: { team: opp, ...data.formations[opp] } }} /></div>;
   const lm = data.clubs[club]?.lastMatch;
   return (
-    <div className="border border-[var(--cream)]/30 p-5">
-      <p className="f-n text-xs text-[var(--cream)]/70">{sc.focus} {sc.focus === fx.home ? "v" : "at"} {opp}, GW{fx.gw ?? "?"}, {fx.date}</p>
+    <div className="border border-[var(--hero-fg)]/30 p-5">
+      <p className="f-n text-xs text-[var(--hero-fg)]/70">{sc.focus} {sc.focus === fx.home ? "v" : "at"} {opp}, GW{fx.gw ?? "?"}, {fx.date}</p>
       <p className="f-n text-3xl font-bold mt-2">{pct(sc.res.mu[0])} / {pct(sc.res.mu[1])} / {pct(sc.res.mu[2])}</p>
       <div className="my-4"><WDLBar p={sc.res.mu} h="h-5" /></div>
       <p className="f-n text-sm">xG: {sc.res.muXG.toFixed(2)} vs {sc.res.oppXG.toFixed(2)}. Elo {Math.round(data.clubs[sc.focus].elo)} v {Math.round(data.clubs[opp].elo)}.</p>
-      {lm && <p className="f-n text-xs mt-3 text-[var(--cream)]/70">Last match: {lm.home} {lm.score[0]}-{lm.score[1]} {lm.away}</p>}
+      {lm && <p className="f-n text-xs mt-3 text-[var(--hero-fg)]/70">Last match: {lm.home} {lm.score[0]}-{lm.score[1]} {lm.away}</p>}
     </div>
   );
 }
@@ -84,23 +84,23 @@ function Main({ data }) {
   const pal = palette(league ? data.leagueColors : data.clubs[club].colors);
   useEffect(() => {
     const r = document.documentElement.style;
-    r.setProperty("--hero", pal.hero); r.setProperty("--acc", pal.acc); r.setProperty("--pop", pal.pop); r.setProperty("--on-pop", pal.onPop); r.setProperty("--on-acc", pal.onAcc); r.setProperty("--dot", pal.dot); r.setProperty("--pal-draw", pal.draw); r.setProperty("--pal-loss", pal.loss);
+    r.setProperty("--hero", pal.hero); r.setProperty("--hero-fg", pal.fg); r.setProperty("--acc", pal.acc); r.setProperty("--pop", pal.pop); r.setProperty("--on-pop", pal.onPop); r.setProperty("--on-acc", pal.onAcc); r.setProperty("--dot", pal.dot); r.setProperty("--pal-draw", pal.draw); r.setProperty("--pal-loss", pal.loss);
     history.replaceState(null, "", league ? location.pathname : `?club=${encodeURIComponent(club)}`);
-  }, [club, pal.hero, pal.acc, pal.pop, pal.onPop, pal.onAcc, pal.draw, pal.loss, pal.dot, league]);
+  }, [club, pal.hero, pal.fg, pal.acc, pal.pop, pal.onPop, pal.onAcc, pal.draw, pal.loss, pal.dot, league]);
   const m = data.backtest.models, cur = data.seasons[0];
   return (
     <div data-theme="3" className="f-b min-h-screen bg-[var(--cream)]">
       <TopBar data={data} club={club} setClub={setClub} />
-      <section className="surf-ink bg-[var(--hero)] text-[var(--cream)]" style={{ backgroundImage: "linear-gradient(color-mix(in srgb, var(--cream) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--cream) 6%, transparent) 1px, transparent 1px)", backgroundSize: "48px 48px" }}>
+      <section className="surf-ink bg-[var(--hero)] text-[var(--hero-fg)]" style={{ backgroundImage: "linear-gradient(color-mix(in srgb, var(--hero-fg) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--hero-fg) 6%, transparent) 1px, transparent 1px)", backgroundSize: "48px 48px" }}>
         <div className="max-w-6xl mx-auto px-6 pt-12 pb-16 grid md:grid-cols-[1fr_1.1fr] gap-10 items-center">
           <div>
-            {fav && <p className="inline-block border border-[var(--cream)] px-3 py-1 f-n text-xs mb-4">★ Favourite club: full tactical board</p>}
+            {fav && <p className="inline-block border border-[var(--hero-fg)] px-3 py-1 f-n text-xs mb-4">★ Favourite club: full tactical board</p>}
             <h1 className="f-d font-extrabold text-4xl md:text-6xl leading-[1.04]">{league ? "Every Premier League match, forecast before kickoff." : `${club}: ${fx.home === club ? "next at home" : "next away"} to ${opp}.`}</h1>
-            <p className="mt-5 text-[var(--cream)]/80 max-w-xl">{league ? SUB : `Gameweek ${fx.gw ?? "?"}, ${fx.date}. Adjust the scenario below and the probabilities, scoreline grid and simulation update live.`}</p>
+            <p className="mt-5 text-[var(--hero-fg)]/80 max-w-xl">{league ? SUB : `Gameweek ${fx.gw ?? "?"}, ${fx.date}. Adjust the scenario below and the probabilities, scoreline grid and simulation update live.`}</p>
             <div className="mt-7 flex gap-3 flex-wrap"><Cta href="#sandbox" cls={PRI}>Run the sandbox</Cta><Cta href="#gameweeks" cls={SEC}>See every match</Cta>
               {league && <Cta onClick={() => setClub(data.favourite)} cls={SEC}>★ Go to {data.favourite}</Cta>}</div>
-            {league && <div className="mt-8 f-n text-sm grid grid-cols-3 gap-4 max-w-md"><div><p className="text-2xl font-bold">{m.ens_nomkt.logloss.toFixed(3)}</p><p className="text-xs text-[var(--cream)]/70">model log-loss</p></div>
-              <div><p className="text-2xl font-bold">{m.mkt.logloss.toFixed(3)}</p><p className="text-xs text-[var(--cream)]/70">bookmakers</p></div><div><p className="text-2xl font-bold">{cur.logged}</p><p className="text-xs text-[var(--cream)]/70">predictions locked</p></div></div>}
+            {league && <div className="mt-8 f-n text-sm grid grid-cols-3 gap-4 max-w-md"><div><p className="text-2xl font-bold">{m.ens_nomkt.logloss.toFixed(3)}</p><p className="text-xs text-[var(--hero-fg)]/70">model log-loss</p></div>
+              <div><p className="text-2xl font-bold">{m.mkt.logloss.toFixed(3)}</p><p className="text-xs text-[var(--hero-fg)]/70">bookmakers</p></div><div><p className="text-2xl font-bold">{cur.logged}</p><p className="text-xs text-[var(--hero-fg)]/70">predictions locked</p></div></div>}
           </div>
           {league ? <ClubGrid data={data} setClub={setClub} /> : <ClubVisual data={data} sc={sc} club={club} />}
         </div>
@@ -116,7 +116,7 @@ function Main({ data }) {
         <div className="mt-8"><Gameweeks data={data} focus={league ? null : club} cls="border border-[var(--ink)]" /></div>
         {league && <Ratings data={data} setClub={setClub} />}
       </section>
-      <footer className="border-t border-[var(--ink)] px-6 py-6 text-xs f-n text-[var(--ink)]">Unofficial fan project, not affiliated with any club. Not betting advice. Club colours are a styling choice, not official branding. Numbers from the repository model, exported {data.generated.replace("T", " ")}. <a className="underline" href="../dashboard.html">Live scoring dashboard</a></footer>
+      <footer className="border-t border-[var(--ink)] px-6 py-6 text-xs f-n text-[var(--ink)]">Unofficial fan project, not affiliated with any club. Not betting advice. Club colours follow 2026/27 home-kit coverage where it names them{data.assumedColours?.length ? `, and traditional kit colours for ${data.assumedColours.join(", ")}` : ""}; a styling choice, not official branding. Numbers from the repository model, exported {data.generated.replace("T", " ")}. <a className="underline" href="../dashboard.html">Live scoring dashboard</a></footer>
     </div>
   );
 }

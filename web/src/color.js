@@ -27,11 +27,13 @@ function fit(base, rules, maxL = 0.98) {
 export const mix = (a, b, t) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * t + parseInt(b.slice(i, i + 2), 16) * (1 - t)).toString(16).padStart(2, "0")).join("");
 const onText = (bg) => (contrast(bg, CREAM) >= contrast(bg, INK) ? CREAM : INK);
 
-// hero = a dark shade of the club's main colour; pop = its bright trim colour, readable on that hero; acc = the club colour readable on cream.
-export function palette({ main, pop, acc }) {
-  const [h, s] = toHsl(main), hero = fromHsl(h, Math.min(s, 0.75), 0.13);
-  const a = fit(acc || main, [[CREAM, 3]]), p = fit(pop, [[hero, 4.5]], 0.8), dot = fit(main, [[hero, 3]], 0.8);   // dot = the club's own colour, readable on the hero (pitch nodes)
-  // neutral bar segments on the hero: the loss colour is whichever neutral contrasts most with the club's trim colour, so the win segment always reads as the win
-  const draw = mix(CREAM, hero, 0.2), loss = [0.45, 0.85].map((t) => mix(CREAM, hero, t)).sort((x, y) => contrast(p, y) - contrast(p, x))[0];
-  return { hero, acc: a, onAcc: onText(a), pop: p, onPop: onText(p), draw, loss, dot };
+// Kit palette: the hero IS the home shirt colour; text on it is cream or ink by contrast. trim = the kit's secondary colour (buttons, bars), acc = a club colour readable on cream.
+export function palette({ shirt, trim, acc }) {
+  const fg = onText(shirt), hero = fit(shirt, [[fg, 4.5]]), light = lum(shirt) > 0.5;   // hero = the shirt colour, nudged only as far as needed for readable text
+  const a = fit(acc || (light ? trim : shirt), [[CREAM, 3]]);
+  const p = contrast(trim, hero) >= 3 ? trim : fg;   // if the trim is too close to the shirt (white on sky blue) use the readable text colour instead
+  const dot = lum(shirt) < 0.03 ? trim : fit(shirt, [[INK, 3]]);   // pitch nodes sit on a dark panel: the shirt colour, lightened if needed
+  // neutral bar segments: the loss colour is whichever neutral contrasts most with the trim, so the win segment always reads as the win
+  const draw = mix(fg, hero, 0.2), loss = [0.45, 0.85].map((t) => mix(fg, hero, t)).sort((x, y) => contrast(p, y) - contrast(p, x))[0];
+  return { hero, fg, acc: a, onAcc: onText(a), pop: p, onPop: onText(p), dot, draw, loss };
 }
