@@ -157,9 +157,10 @@ def power(elo):
     return f'<div class="card"><h3>League power ratings</h3><p class="sub">Elo after every result since 2010. Bars start at {lo:.0f}, not zero.</p><div class="bars">{rows}</div>{tv}</div>'
 
 CSS = """
-:root{--bg:#f2f4f7;--surface:#fff;--ink:#12161d;--ink2:#4a5260;--muted:#6b7482;--rule:#dde1e8;--h:#2a78d6;--a:#eb6834;--d:#9a9a94;--slab:#12161d;--slabink:#f4f6f9;color-scheme:light}
+:root{--bg:#f2f4f7;--surface:#fff;--ink:#12161d;--ink2:#4a5260;--muted:#59616f;--rule:#dde1e8;--h:#2a78d6;--a:#eb6834;--d:#9a9a94;--slab:#12161d;--slabink:#f4f6f9;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0c0f14;--surface:#151a22;--ink:#f0f2f5;--ink2:#b7bfcb;--muted:#8a93a1;--rule:#262d38;--h:#3987e5;--a:#d95926;--d:#8a8a84;--slab:#1d2430;--slabink:#f4f6f9;color-scheme:dark}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+.skip{position:absolute;left:-999px;top:8px}.skip:focus{left:8px;background:var(--surface);color:var(--ink);padding:8px 12px;z-index:9;outline:3px solid var(--ink)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
 header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;font-size:14px;color:var(--ink2);flex-wrap:wrap}
@@ -218,8 +219,9 @@ def main():
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Premier League Forecaster</title><meta name="description" content="Premier League match forecasts tested against the bookmakers: backtest plus a live, pre-kickoff record.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body><div class="wrap">
+<style>{CSS}</style></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header class="top"><b><a href="index.html" style="color:inherit;text-decoration:none">Premier League Forecaster</a></b><span class="pill">{n_pred} predictions logged. Updated {dt.datetime.now():%d %b %Y}</span></header>
+<main id="main">
 {hero(j)}
 {fixtures(log, matches, elo)}
 <section><h2>How good is it?</h2><p class="sub">Every model is trained only on matches before the season it predicts.</p><div class="grid2">{dotplot(j)}{calib(j)}</div></section>
@@ -230,6 +232,7 @@ def main():
 <div><b>3. Blend</b>Weights learned from out-of-sample error, not chosen by hand</div><div><b>4. Test</b>Walk-forward backtest, then a live log scored every week</div></div>
 <h3 style="margin-top:24px">Limits</h3><ul class="lim"><li>No lineups, injuries or per-match xG in the free data, so expected goals are shot-based estimates.</li>
 <li>Only Premier League sides are rated; European games are not predicted.</li><li>Without bookmaker odds the model is weaker than the market, and the tests above show it.</li></ul></section>
+</main>
 <footer>Unofficial fan project. Not betting advice.{f' <a href="{e(REPO_URL)}">Source code</a>' if REPO_URL else ""}</footer></div><div id="tip" role="tooltip"></div><script>{JS}</script></body></html>"""
     OUT.parent.mkdir(exist_ok=True); OUT.write_text(page); print("wrote", OUT, f"{len(page) / 1024:.0f} KB")
     import landing; landing.main()

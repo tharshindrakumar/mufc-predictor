@@ -60,7 +60,7 @@ export function Sandbox({ sc, cls = "" }) {
           )}
           <button onClick={reset} className="f-n text-xs border border-[var(--s-line)] px-3 py-2 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">Reset to fitted baseline</button>
         </div>
-        <div aria-live="polite">
+        <div aria-live="polite" aria-atomic="true">
           <p className="text-xs mb-1" style={{ color: mixFg(70) }}>Win / draw / loss, {focus}</p>
           <p className="f-n text-2xl md:text-4xl font-bold leading-tight">{pct(w)} / {pct(d)} / {pct(l)}</p>
           <div className="my-4"><WDLBar p={res.mu} h="h-6" /></div>
@@ -88,15 +88,15 @@ function Matrix({ sc }) {
   let best = [0, 0]; G.forEach((r, i) => r.forEach((v, j) => { if (v > G[best[0]][best[1]]) best = [i, j]; }));
   const ab = (t) => t.slice(0, 3).toUpperCase();
   return (
-    <div className="f-n text-[11px]">
-      <div className="grid" style={{ gridTemplateColumns: `28px repeat(${N}, 1fr)` }}>
-        <span className="text-[10px]" style={{ color: mixFg(70) }}>{ab(f.home)}\{ab(f.away)}</span>
-        {[...Array(N)].map((_, j) => <span key={j} className="text-center font-bold">{j}</span>)}
+    <div className="f-n text-xs">
+      <div className="grid" role="table" aria-label="Scoreline probabilities in percent: rows are home goals, columns are away goals" style={{ gridTemplateColumns: `28px repeat(${N}, 1fr)` }}>
+        <span role="columnheader" className="text-xs" style={{ color: mixFg(75) }}>{ab(f.home)}\{ab(f.away)}</span>
+        {[...Array(N)].map((_, j) => <span role="columnheader" key={j} className="text-center font-bold">{j}</span>)}
         {G.slice(0, N).map((r, i) => (
-          <div key={i} className="contents">
-            <span className="font-bold self-center">{i}</span>
+          <div key={i} className="contents" role="row">
+            <span role="rowheader" className="font-bold self-center">{i}</span>
             {r.slice(0, N).map((v, j) => (
-              <span key={j} className="text-center py-1.5" style={{ background: `color-mix(in srgb, var(--s-accent) ${Math.round((v / max) * 85)}%, transparent)`, outline: i === best[0] && j === best[1] ? "2px solid var(--s-fg)" : "none", outlineOffset: -2 }}>
+              <span role="cell" key={j} className="text-center py-1.5" style={{ background: `color-mix(in srgb, var(--s-accent) ${Math.round((v / max) * 40)}%, transparent)`, outline: i === best[0] && j === best[1] ? "2px solid var(--s-fg)" : "none", outlineOffset: -2 }}>
                 {v >= 0.01 ? (v * 100).toFixed(1) : ""}
               </span>
             ))}
@@ -113,11 +113,11 @@ function Monte({ sc }) {
   const get = (k) => (sim.gd[mh ? k : -k] || 0) / sim.n, vals = K.map(get), mx = Math.max(...vals), winMC = mh ? sim.wdl[0] : sim.wdl[2];
   const se = Math.sqrt((winMC * (1 - winMC)) / sim.n);
   return (
-    <div className="f-n text-[11px]">
+    <div className="f-n text-xs">
       <div className="flex items-end gap-1 h-28" role="img" aria-label="Distribution of goal difference over 10,000 simulated matches">
         {vals.map((v, i) => (
           <div key={i} className="flex-1 flex flex-col justify-end items-center h-full">
-            <span className="text-[9px]">{(v * 100).toFixed(0)}</span>
+            <span className="text-xs">{(v * 100).toFixed(0)}</span>
             <div style={{ height: `${(v / mx) * 85}%`, background: K[i] > 0 ? "var(--s-accent)" : K[i] === 0 ? mixFg(40) : mixFg(85) }} className="w-full" />
           </div>
         ))}
@@ -131,7 +131,7 @@ function Monte({ sc }) {
 function Metrics({ data }) {
   const m = data.backtest.models, rows = [["Our ensemble, no odds", m.ens_nomkt], ["Bookmaker odds", m.mkt], ["Always guess the average", m.prior]], c = data.backtest.calibration;
   return (
-    <div className="f-n text-[11px]">
+    <div className="f-n text-xs">
       <table className="w-full text-left">
         <thead><tr style={{ color: mixFg(70) }}><th className="pb-1 font-normal">Model</th><th className="font-normal text-right">Brier</th><th className="font-normal text-right">Log-loss</th></tr></thead>
         <tbody>{rows.map(([n, v], i) => (
@@ -141,16 +141,16 @@ function Metrics({ data }) {
       <svg viewBox="0 0 120 120" className="w-28 h-28 mt-3 mx-auto" role="img" aria-label="Calibration: predicted versus actual home-win rate">
         <line x1="10" y1="110" x2="110" y2="10" stroke="currentColor" strokeOpacity=".4" />
         {c.pred.map((p, i) => <circle key={i} cx={10 + p * 100} cy={110 - c.actual[i] * 100} r={2 + Math.sqrt(c.n[i]) / 6} fill="var(--s-accent)" />)}
-        <text x="60" y="119" fontSize="6" textAnchor="middle" fill="currentColor">predicted home win</text>
       </svg>
-      <p className="mt-2" style={{ color: mixFg(70) }}>Walk-forward, {data.backtest.n.toLocaleString()} matches, seasons {data.backtest.seasons[0]} to {data.backtest.seasons.at(-1)}. Brier is the 3-outcome sum of squares. Bookmakers still lead.</p>
+      <p className="mt-2" style={{ color: mixFg(70) }}>Chart: across = predicted home-win chance, up = how often it happened; dots on the line mean honest probabilities. Walk-forward, {data.backtest.n.toLocaleString()} matches, seasons {data.backtest.seasons[0]} to {data.backtest.seasons.at(-1)}. Brier is the 3-outcome sum of squares. Bookmakers still lead.</p>
     </div>
   );
 }
 
 export function Validation({ sc, cardCls = "", gridCls = "" }) {
   return (
-    <section id="validation" className={`grid md:grid-cols-3 ${gridCls}`}>
+    <section id="validation" aria-labelledby="validation-h" className={`grid md:grid-cols-3 ${gridCls}`}>
+      <h2 id="validation-h" className="sr-only">Model checks for this fixture</h2>
       <Card title="Dixon-Coles scoreline matrix" sub="Poisson goals with the low-score correction" cls={cardCls}><Matrix sc={sc} /></Card>
       <Card title="10,000-run Monte Carlo" sub="Browser simulation of the same scoreline grid" cls={cardCls}><Monte sc={sc} /></Card>
       <Card title="Backtested metrics" sub="Out-of-sample, never tuned on test season" cls={cardCls}><Metrics data={sc.data} /></Card>
@@ -170,9 +170,9 @@ export function Gameweeks({ data, cls = "", focus = null }) {
     <section id="gameweeks" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
         <h2 className="f-d text-2xl md:text-3xl">Every match, gameweek by gameweek</h2>
-        <div className="flex gap-1 flex-wrap" role="tablist" aria-label="Gameweek">
+        <div className="flex gap-1 flex-wrap" role="group" aria-label="Gameweek">
           {gws.map((g) => (
-            <button key={g.gw} role="tab" aria-selected={g.gw === cur.gw} onClick={() => setSel(g.gw)} className={`f-n text-xs px-3 py-1.5 border border-[var(--s-line)] ${g.gw === cur.gw ? "bg-[var(--s-fg)] text-[var(--s-bg)] font-bold" : ""}`}>GW{g.gw}</button>
+            <button key={g.gw} aria-pressed={g.gw === cur.gw} onClick={() => setSel(g.gw)} className={`f-n text-xs px-3 py-2 min-h-9 border border-[var(--s-line)] ${g.gw === cur.gw ? "bg-[var(--s-fg)] text-[var(--s-bg)] font-bold" : ""}`}>GW{g.gw}</button>
           ))}
         </div>
       </div>
@@ -183,12 +183,12 @@ export function Gameweeks({ data, cls = "", focus = null }) {
             <span className="text-right font-semibold text-sm">{m.home}</span>
             <div className="col-span-3 md:col-span-1 order-last md:order-none"><WDLBar p={m.p} h="h-3.5" />{m.market && <div className="mt-1" title="Bookmakers (margin removed)"><WDLBar p={m.market} h="h-1.5" /></div>}</div>
             <span className="font-semibold text-sm">{m.away}</span>
-            <span className="f-n text-xs text-right min-w-24 hidden md:block" style={{ color: mixFg(80) }}>{m.score ? `${m.score[0]}-${m.score[1]}` : m.date.slice(5)}</span>
-            <span className="f-n text-[11px] md:hidden col-span-3" style={{ color: mixFg(70) }}>{m.date} {m.score ? `| result ${m.score[0]}-${m.score[1]}` : ""} | {pct(m.p[0], 0)} / {pct(m.p[1], 0)} / {pct(m.p[2], 0)}</span>
+            <span className="f-n text-xs text-right min-w-24 hidden md:block" style={{ color: mixFg(85) }}>{m.score ? `${m.score[0]}-${m.score[1]}` : m.date.slice(5)}<br />{pct(m.p[0], 0)} / {pct(m.p[1], 0)} / {pct(m.p[2], 0)}</span>
+            <span className="f-n text-xs md:hidden col-span-3" style={{ color: mixFg(70) }}>{m.date} {m.score ? `| result ${m.score[0]}-${m.score[1]}` : ""} | {pct(m.p[0], 0)} / {pct(m.p[1], 0)} / {pct(m.p[2], 0)}</span>
           </div>
         ))}
       </div>
-      <p className="f-n text-[11px] mt-3" style={{ color: mixFg(70) }}>Thick bar: model (home win, draw, away win; home win in the accent colour). Thin bar: bookmakers, when their odds are available.</p>
+      <p className="f-n text-xs mt-3" style={{ color: mixFg(70) }}>Thick bar: model (home win, draw, away win; home win in the accent colour). Thin bar: bookmakers, when their odds are available.</p>
       <SeasonRecord data={data} />
     </section>
   );
@@ -199,13 +199,13 @@ function SeasonRecord({ data }) {
   const S = data.seasons || [], [i, setI] = useState(0);
   if (!S.length) return null;
   const s = S[i] || S[0], gap = s.settled ? s.model.ll - s.market.ll : 0;
-  const Tile = ({ k, v, sub }) => <div className="p-3" style={{ border: `1px solid ${mixFg(35)}` }}><p className="text-xs" style={{ color: mixFg(70) }}>{k}</p><p className="f-n text-2xl font-bold">{v}</p><p className="text-[11px]" style={{ color: mixFg(70) }}>{sub}</p></div>;
+  const Tile = ({ k, v, sub }) => <div className="p-3" style={{ border: `1px solid ${mixFg(35)}` }}><p className="text-xs" style={{ color: mixFg(70) }}>{k}</p><p className="f-n text-2xl font-bold">{v}</p><p className="text-xs" style={{ color: mixFg(70) }}>{sub}</p></div>;
   return (
     <div className="mt-8 pt-6" style={{ borderTop: `1px solid ${mixFg(30)}` }}>
       <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
         <h3 className="f-d text-xl">Model v bookmaker, season by season</h3>
-        <div className="flex gap-1 flex-wrap" role="tablist" aria-label="Season">
-          {S.map((x, k) => <button key={x.label} role="tab" aria-selected={k === i} onClick={() => setI(k)} className={`f-n text-xs px-3 py-1.5 border border-[var(--s-line)] ${k === i ? "bg-[var(--s-fg)] text-[var(--s-bg)] font-bold" : ""}`}>{x.label} {x.current ? "live" : "history"}</button>)}
+        <div className="flex gap-1 flex-wrap" role="group" aria-label="Season">
+          {S.map((x, k) => <button key={x.label} aria-pressed={k === i} onClick={() => setI(k)} className={`f-n text-xs px-3 py-2 min-h-9 border border-[var(--s-line)] ${k === i ? "bg-[var(--s-fg)] text-[var(--s-bg)] font-bold" : ""}`}>{x.label} {x.current ? "live" : "history"}</button>)}
         </div>
       </div>
       {!s.settled ? <p className="text-sm">No matches scored yet. {s.logged} predictions are saved before kickoff and get scored after full time.</p> : (
@@ -220,7 +220,7 @@ function SeasonRecord({ data }) {
             <tbody>{s.weeks.map((w) => <tr key={w.gw} style={{ borderTop: `1px solid ${mixFg(25)}` }}><td className="py-1">GW{w.gw}</td><td className="text-right">{w.n}</td><td className="text-right">{w.model.toFixed(3)}</td><td className="text-right">{w.market.toFixed(3)}</td><td className="text-right">{w.model < w.market ? "Model" : "Bookmakers"}</td></tr>)}</tbody></table></div>
         </>
       )}
-      <p className="f-n text-[11px] mt-3" style={{ color: mixFg(70) }}>Bookmaker line is Pinnacle (else Bet365) odds from the results file. {s.current ? "Season in progress: treat as noise until about 60 matches." : "Season complete, kept as history."}</p>
+      <p className="f-n text-xs mt-3" style={{ color: mixFg(70) }}>Bookmaker line is Pinnacle (else Bet365) odds from the results file. {s.current ? "Season in progress: treat as noise until about 60 matches." : "Season complete, kept as history."}</p>
     </div>
   );
 }

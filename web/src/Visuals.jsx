@@ -44,8 +44,6 @@ export function IsoPitch({ fm }) {
       <defs><filter id="g6"><feGaussianBlur stdDeviation="6" /></filter><filter id="sh" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="16" /></filter>
         <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill={RED} /></marker>
         <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill={CREAM} fillOpacity=".7" /></marker></defs>
-      <g opacity={e}><circle cx="46" cy="22" r="6" fill={RED} stroke={CREAM} strokeWidth="1.2" /><text x="60" y="26" fontFamily="JetBrains Mono, monospace" fontSize="12" fontWeight="700" fill={CREAM}>{tag(mu)}</text>
-        <circle cx="46" cy="44" r="6" fill={CREAM} fillOpacity=".5" stroke={CREAM} strokeOpacity=".6" strokeWidth="1.2" /><text x="60" y="48" fontFamily="JetBrains Mono, monospace" fontSize="12" fill={CREAM} fillOpacity=".75">{tag(opp)}</text></g>
       <ellipse cx="330" cy="415" rx="250" ry="28" fill="#000" opacity={0.55 * (1 - e)} filter="url(#sh)" />
       <polygon points={q(P(-56, -38, -4), P(56, -38, -4), P(56, 38, -4), P(-56, 38, -4))} fill={CREAM} fillOpacity=".06" />
       <polygon points={q(P(-56, 38, -4), P(56, 38, -4), P(56, 38, 0), P(-56, 38, 0))} fill={CREAM} fillOpacity=".18" />
@@ -57,12 +55,18 @@ export function IsoPitch({ fm }) {
       {[[-1, RED, "ar", mu.team, 1], [1, CREAM, "ar2", opp.team, -1]].map(([side, col, mk, name, dirn]) => {   // attack-direction arrows just outside each touchline
         const y = side * 43, a = P(-28 * dirn, y), b = P(28 * dirn, y), lab = P(-28 * dirn, y + side * 5);
         return <g key={mk} opacity={1 - e}><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={col} strokeOpacity={col === RED ? 0.95 : 0.6} strokeWidth="3" strokeLinecap="round" markerEnd={`url(#${mk})`} />
-          <text x={lab[0]} y={lab[1]} fontFamily="JetBrains Mono, monospace" fontSize="10" fill={CREAM} fillOpacity=".8" textAnchor={dirn > 0 ? "start" : "end"}>{name.toUpperCase()} ATTACK</text></g>;
+        </g>;
       })}
       {oppT.map((t, i) => { const s = oppIso[i] || t, p = at(s, t, 1); return <circle key={"o" + i} cx={p[0]} cy={p[1]} r="5.5" fill={CREAM} fillOpacity={0.5 * e} stroke={CREAM} strokeOpacity={i < oppIso.length ? 0.9 : e} strokeWidth="1.5" opacity={i < oppIso.length ? 1 : e} />; })}
       {muT.map((t, i) => { const p = at(muIso[i] || t, t, 1); return <g key={i}><circle cx={p[0]} cy={p[1]} r={10} fill={RED} opacity=".55" filter="url(#g6)" className="glowp" style={{ animationDelay: `${i * 0.25}s` }} /><circle cx={p[0]} cy={p[1]} r="5.5" fill={RED} stroke={CREAM} strokeWidth="1.5" /></g>; })}
-      <text x="40" y="462" fontFamily="JetBrains Mono, monospace" fontSize="10" fill={CREAM} fillOpacity=".75">{open ? "CLICK AGAIN FOR THE 3D VIEW. SHAPE SOURCE IS LABELLED. NOT MODEL OUTPUT." : "CLICK THE PITCH FOR THE TOP-DOWN FORMATIONS. ARROWS SHOW EACH TEAM'S DIRECTION OF ATTACK."}</text>
     </svg>
+    <div className="mt-2 text-[#F5F0E6] text-xs leading-relaxed">
+      <p className="flex flex-wrap gap-x-4 gap-y-1">
+        <span><i className="inline-block w-3 h-3 rounded-full mr-1.5 align-[-2px]" style={{ background: RED, border: "1.5px solid #F5F0E6" }} />{tag(mu)}: red dots, red arrow</span>
+        <span><i className="inline-block w-3 h-3 rounded-full mr-1.5 align-[-2px]" style={{ background: "rgba(245,240,230,.5)", border: "1.5px solid #F5F0E6" }} />{tag(opp)}: grey dots, grey arrow</span>
+      </p>
+      <p className="mt-1">{open ? "Click again for the 3D view." : "Click the pitch (or press Enter on it) for the top-down formations."} Arrows show each team's direction of attack. Shapes are hand-entered and labelled by source; this is not model output.</p>
+    </div>
     </div>
   );
 }

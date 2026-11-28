@@ -49,6 +49,7 @@ h1{font-size:clamp(46px,6.6vw,92px);line-height:.96;letter-spacing:-.035em;font-
 .btn.pri{background:var(--red);color:var(--paper);border-color:var(--red)}.btn.pri:hover{background:var(--ink);border-color:var(--ink)}
 .btn.out{background:transparent;color:var(--ink)}.btn.out:hover{background:var(--ink);color:var(--paper)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px}.skip:focus{left:8px;background:var(--paper);color:var(--ink);padding:8px 12px;border:2px solid var(--ink);z-index:9}
 .dark :focus-visible{outline-color:var(--paper)}
 .card{border:2px solid var(--ink)}.mh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:2px solid var(--ink);font-size:13px;font-weight:600}
 .tag{background:var(--red);color:var(--paper);padding:3px 8px;font-size:12px;font-weight:600}
@@ -103,8 +104,9 @@ def main():
 <title>Premier League Forecaster</title><meta name="description" content="Premier League forecasts, built around Man United and scored against the bookmakers.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
 <nav><b>Premier League Forecaster</b><div class="links"><a href="dashboard.html">Dashboard</a><a href="quant/">Sandbox</a><a href="#spec">Model Spec</a>{gh}</div></nav>
-<main><div class="wrap"><div class="hero"><div><h1>Every match, called before kickoff</h1>
+<main id="main"><div class="wrap"><div class="hero"><div><h1>Every match, called before kickoff</h1>
 <p class="sub">Forecasts for the whole Premier League, built around Man United. Each prediction is saved first, then scored against the bookmakers, win or lose.</p>
 <div class="btns"><a class="btn pri" href="dashboard.html">Open the dashboard</a><a class="btn out" href="#spec">Inspect the model</a></div></div>{match_card(log)}</div>
 <div class="proof"><div class="pc"><div class="n">{j['n']:,}</div><p>Matches backtested over seasons {j['seasons'][0]} to {j['seasons'][-1]}, each predicted using only earlier results from {len(done)} completed seasons.</p></div>

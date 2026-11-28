@@ -1,6 +1,6 @@
 @import "tailwindcss";
 :root{--ink:#0D0D0D;--red:#DA291C;--cream:#F5F0E6}
-html{scroll-behavior:smooth}body{margin:0;background:var(--ink)}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}body{margin:0;background:var(--ink)}
 .f-d{font-family:var(--f-display)}.f-b{font-family:var(--f-body)}.f-n{font-family:var(--f-num);font-variant-numeric:tabular-nums}
 [data-theme="3"]{--f-display:"Sora",system-ui,sans-serif;--f-body:"DM Sans",system-ui,sans-serif;--f-num:"JetBrains Mono",ui-monospace,monospace}
 /* surfaces: the only three colours, plus alpha mixes of them */
@@ -15,6 +15,6 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--ink)}
 .floaty{animation:floaty 7s ease-in-out infinite}.spin{animation:spin 40s linear infinite;transform-origin:center;transform-box:fill-box}.spinr{animation:spinr 55s linear infinite;transform-origin:center;transform-box:fill-box}
 .glowp{animation:glow 3.2s ease-in-out infinite}
 .marquee{display:flex;width:max-content;animation:marquee 40s linear infinite}
-input[type=range]{accent-color:var(--s-accent);width:100%}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=range]{accent-color:var(--s-accent);width:100%;height:28px;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
