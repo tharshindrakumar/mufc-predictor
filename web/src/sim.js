@@ -103,3 +103,9 @@ export function typicalGame(agg, goals, minutes) {
   });
   return { goals, events: events.sort((a, b) => a.min - b.min) };
 }
+
+// Chance of exactly a given game (the average timeline): same calculation as for a sampled game, with players looked up by name.
+export function gameChance(G, homeClub, awayClub, sim, game) {
+  const T = [prepTeam(homeClub, sim), prepTeam(awayClub, sim)], idx = (side, n) => T[side].sq.findIndex((p) => p.name === n);
+  return gameProb(G, T, { goals: game.goals, events: game.events.map((e) => ({ side: e.side, type: e.type, p: idx(e.side, e.player), a: e.assist ? idx(e.side, e.assist) : null })) }, sim);
+}

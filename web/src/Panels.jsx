@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { mulberry32, scenario, simulate, summary, wdl } from "./model";
-import { simulateGame, exactAverage, typicalGame } from "./sim";
+import { simulateGame, exactAverage, typicalGame, gameChance } from "./sim";
 
 export const pct = (v, d = 1) => `${(v * 100).toFixed(d)}%`;
 const mixFg = (n) => `color-mix(in srgb, var(--s-fg) ${n}%, transparent)`;
@@ -358,7 +358,7 @@ export function MatchSim({ sc, cls = "" }) {
   const agg = useMemo(() => (ok ? exactAverage(res.G, H, A, data.sim) : null), [res, ok, fx.home, fx.away]);
   const game = useMemo(() => (ok && seed ? simulateGame(res.G, H, A, data.sim, mulberry32(seed * 7919 + 13)) : null), [res, seed, ok, fx.home, fx.away]);
   if (!ok) return null;
-  const S = summary(res.G), [ph, pd, pa] = wdl(res.G), top = ph >= pd && ph >= pa ? ["h", `${fx.home} win`] : pa >= pd ? ["a", `${fx.away} win`] : ["d", "draw"], best = S.best[top[0]], pc = (v) => `${Math.round(v * 100)}%`, avg = typicalGame(agg, [best.i, best.j], data.sim.minutes);
+  const S = summary(res.G), [ph, pd, pa] = wdl(res.G), top = ph >= pd && ph >= pa ? ["h", `${fx.home} win`] : pa >= pd ? ["a", `${fx.away} win`] : ["d", "draw"], best = S.best[top[0]], pc = (v) => `${Math.round(v * 100)}%`, avg = typicalGame(agg, [best.i, best.j], data.sim.minutes), avgP = gameChance(res.G, H, A, data.sim, avg);
   const bt = data.playerBacktest, skill = bt ? 1 - bt.scorer.brier / bt.scorer.brier_base : null;
   const teams = [[fx.home, agg.teams[0]], [fx.away, agg.teams[1]]];
   return (
@@ -370,7 +370,8 @@ export function MatchSim({ sc, cls = "" }) {
         <div>
           <h3 className="f-d text-xl mb-2">The average game <span className="f-n text-xs font-normal" style={{ color: mixFg(75) }}>(likeliest score and likeliest players)</span></h3>
           <Timeline game={avg} home={fx.home} away={fx.away} />
-          <p className="text-sm mt-3" style={{ color: mixFg(85) }}>Likeliest result: <b>{top[1]}</b> ({pc(Math.max(ph, pd, pa))}); that exact score {pc(best.p)}.</p>
+          <p className="text-sm mt-3" style={{ color: mixFg(85) }}>Chance of exactly this score: <b>{pctFine(avgP.pScore)}</b> (1 in {Math.round(1 / avgP.pScore).toLocaleString()}). Chance of exactly this game, with these scorers, assisters and cards in this order: <b>1 in {Math.round(1 / avgP.pGame).toLocaleString()}</b>. Minutes are not counted.</p>
+          <p className="text-sm mt-2" style={{ color: mixFg(85) }}>Likeliest result: <b>{top[1]}</b> ({pc(Math.max(ph, pd, pa))}); that exact score {pc(best.p)}.</p>
           <details className="border-t pt-3 mt-3" style={{ borderColor: mixFg(25) }}>
             <summary className="f-n text-sm cursor-pointer min-h-10 flex items-center">All percentages and cards (table)</summary>
             <p className="text-sm my-2">Expected goals {res.lh.toFixed(2)} v {res.la.toFixed(2)}. About {pc(Math.max(agg.teams[0].unassisted, agg.teams[1].unassisted) || 0)} of goals have no assist. Chance of a red card: {pc(agg.redGame)}.</p>

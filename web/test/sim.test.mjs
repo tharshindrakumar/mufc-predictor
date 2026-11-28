@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { grid, mulberry32 } from "../src/model.js";
-import { simulateGame, simulateMany, exactAverage } from "../src/sim.js";
+import { simulateGame, simulateMany, exactAverage, typicalGame, gameChance } from "../src/sim.js";
 
 const sq = (n, rate) => Array.from({ length: n }, (_, i) => ({ name: `P${i}`, pos: i === 0 ? "GK" : "MID", role: i < 11 ? "start" : "sub", w: i === 0 ? 0.0001 : rate * (1 + i / 20), a: rate * 0.5, y: 0.02, r: 0.0005 }));
 const club = { squad: sq(16, 0.05), yellowsPerMatch: 2, redsPerMatch: 0.1 }, sim = { cover: 0.75, assisted: 0.75 }, G = grid(1.6, 1.2, -0.06);
@@ -36,4 +36,9 @@ test("goal minutes follow a supplied distribution", () => {
 
 test("exact-game probability: score matches the grid and the full game is rarer", () => {
   for (let s = 1; s < 30; s++) { const g = simulateGame(G, club, club, sim, mulberry32(s)); assert.equal(g.pScore, G[g.goals[0]][g.goals[1]]); assert.ok(g.pGame > 0 && g.pGame <= g.pScore); }
+});
+
+test("the average game has an exact-game chance below its score chance", () => {
+  const avg = typicalGame(exactAverage(G, club, club, sim), [2, 1]), c = gameChance(G, club, club, sim, avg);
+  assert.equal(c.pScore, G[2][1]); assert.ok(c.pGame > 0 && c.pGame < c.pScore);
 });
