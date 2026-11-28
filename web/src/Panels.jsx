@@ -319,7 +319,6 @@ export function Matchups({ data, sc, cls = "" }) {
 /* Simulated match: scorers, assists and cards. A simulation, not a prediction. */
 const ICON = { goal: ["Goal", <g key="g"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.6" /><circle cx="8" cy="8" r="2.2" fill="currentColor" /></g>], yellow: ["Yellow card", <rect key="y" x="4" y="1.5" width="8" height="13" rx="1.5" fill="#F2C500" />], red: ["Red card", <rect key="r" x="4" y="1.5" width="8" height="13" rx="1.5" fill="#D62828" />] };
 // Scoreboard like a live-score card: names and score across the top, then a goals section and a cards section, home on the left and away on the right, each in minute order.
-const CardIcon = ({ type }) => <svg viewBox="0 0 16 16" className="inline w-4 h-4 mr-1 align-[-2px]" role="img" aria-label={ICON[type][0]}>{ICON[type][1]}</svg>;
 function Timeline({ game, home, away }) {
   const group = (side, types) => { // one entry per player and card/goal type, minutes side by side, ordered by first minute
     const out = [];
@@ -330,7 +329,7 @@ function Timeline({ game, home, away }) {
     });
     return out.sort((x, y) => x.mins[0] - y.mins[0]);
   };
-  const entry = (r, i, side) => (<li key={i} className={side ? "text-right" : "text-left"}><span className="text-base">{r.type !== "goal" && <CardIcon type={r.type} />}{r.player} <span className="font-semibold">{r.mins.map((m) => `${m}'`).join(", ")}</span></span>
+  const entry = (r, i, side) => (<li key={i} className={side ? "text-right" : "text-left"}><span className="text-base">{r.player} <span className="font-semibold">{r.mins.map((m) => `${m}'`).join(", ")}</span></span>
     {r.type === "goal" && <span className="block text-xs" style={{ color: mixFg(75) }}>assist: {[...new Set(r.assists.map((x) => x[0]))].map((n) => `${n} ${r.assists.filter((x) => x[0] === n).map((x) => `${x[1]}'`).join(", ")}`).join("; ")}</span>}</li>);
   const section = (types, icon, empty) => { const L = group(0, types), R = group(1, types); return (
     <div className="grid grid-cols-[1fr_2rem_1fr] gap-2 py-3 border-t" style={{ borderColor: mixFg(25) }}>
@@ -346,7 +345,8 @@ function Timeline({ game, home, away }) {
       <p className="text-lg md:text-xl font-semibold">{away}</p>
     </div>
     {section(["goal"], <svg viewBox="0 0 16 16" className="w-5 h-5 mx-auto" role="img" aria-label="Goals">{ICON.goal[1]}</svg>, "No goals")}
-    {section(["yellow", "red"], <svg viewBox="0 0 16 16" className="w-5 h-5 mx-auto" role="img" aria-label="Cards">{ICON.yellow[1]}</svg>, "No cards")}
+    {section(["yellow"], <svg viewBox="0 0 16 16" className="w-5 h-5 mx-auto" role="img" aria-label="Yellow cards">{ICON.yellow[1]}</svg>, "No yellow cards")}
+    {game.events.some((e) => e.type === "red") && section(["red"], <svg viewBox="0 0 16 16" className="w-5 h-5 mx-auto" role="img" aria-label="Red cards">{ICON.red[1]}</svg>, "")}
   </div>);
 }
 

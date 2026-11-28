@@ -1,11 +1,11 @@
 """Goal and card minutes from API-Football (free key: sign up yourself, then put it in env APIFOOTBALL_KEY or data/apifootball.key, gitignored).
-Pools Premier League events into one league-wide minute distribution (data/minutes.json) used by the match simulator. Without a key this does nothing.
+One request per match (the free plan has no batch lookup), so a full season takes about four days of runs. Pools Premier League events into one league-wide minute distribution (data/minutes.json) used by the match simulator. Without a key this does nothing.
 The free plan allows about 100 requests a day and, as far as I know, only older seasons, which is fine: goal timing is stable. Progress is cached, so each run adds a few more matches."""
-import json, os
+import json, os, time
 import requests
 from config import DATA
 
-BASE, SEASONS, BUDGET, MIN_GOALS = "https://v3.football.api-sports.io", [2023, 2022, 2021], 80, 300
+BASE, SEASONS, BUDGET, MIN_GOALS = "https://v3.football.api-sports.io", [2023, 2022, 2021], 90, 300
 CACHE, OUT = DATA / "minutes_events.json", DATA / "minutes.json"
 
 def parse(fixtures):
@@ -35,9 +35,11 @@ def distribution(cache):
         s = sum(sm) or 1; res[t] = [round(x / s, 5) for x in sm]
     return res
 
-def get(path, key, **params):
+def get(path, key, retry=False, **params):
     r = requests.get(BASE + path, headers={"x-apisports-key": key}, params=params, timeout=30)
+    if r.status_code == 429 and not retry: time.sleep(65); return get(path, key, retry=True, **params)
     r.raise_for_status(); j = r.json()
+    if j.get("errors") and "rateLimit" in j["errors"] and not retry: time.sleep(65); return get(path, key, retry=True, **params)   # free plan: 10 requests a minute
     if j.get("errors"): raise RuntimeError(str(j["errors"])[:120])   # plan / rate-limit messages; they never contain the key
     return j["response"]
 
@@ -50,9 +52,9 @@ def main():
             if used >= BUDGET: break
             ids = [str(f["fixture"]["id"]) for f in get("/fixtures", key, league=39, season=season, status="FT")]; used += 1
             todo = [i for i in ids if i not in cache]
-            for k in range(0, len(todo), 20):
+            for i in todo:   # the free plan has no batch (ids) parameter: one request per match
                 if used >= BUDGET: break
-                cache.update(parse(get("/fixtures", key, ids="-".join(todo[k:k + 20])))); used += 1
+                cache.update(parse([{"fixture": {"id": i}, "events": get("/fixtures/events", key, fixture=i)}])); used += 1; time.sleep(6.2)   # stay under 10 requests a minute
     except requests.RequestException: msg = "minutes: network error"   # the exception text can hold the URL: never print it
     except RuntimeError as ex: msg = f"minutes: API said {ex}"
     else: msg = ""
