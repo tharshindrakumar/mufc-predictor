@@ -38,10 +38,10 @@ Full tables: [`reports/backtest.txt`](reports/backtest.txt), [`reports/niche_var
 `run.py` refreshes it daily. Publish `docs/` with GitHub Pages and put the URL at the top of this README.
 
 ## Quant app (React + Tailwind)
-`web/` is a Vite + React + Tailwind v4 single-page app with a live 4-theme comparison switcher, a what-if sandbox (Dixon-Coles scoreline grid and a 10,000-run Monte Carlo in the browser) and the real backtest metrics.
-Theme 03 (Tactical Whiteboard) is the main page; add `?compare` to the URL for the 4-theme switcher. The pitch graphic draws expected formations from `FORMATIONS` in `config.py` (hand-maintained, labelled as assumed).
+`web/` is a Vite + React + Tailwind v4 single-page app. It opens on a league overview (club picker, every match by gameweek, season record, power ratings, a what-if sandbox for any fixture). Picking a club re-colours the page and points the sandbox at that club's next game; Man United, the favourite, also gets the full tactical board (click the pitch for top-down formations).
+Club accents are auto-adjusted so every colour keeps 3:1 contrast on both surfaces (tested). `cd web && npm install && npm run build` writes `docs/quant/`; `python export_web.py` (run daily by `run.py`) refreshes `docs/quant/data.json` without a rebuild. Share a club with `?club=Arsenal`.
 Seasons roll over on 1 July: the tracker keeps logging the current season live and earlier seasons stay as history (model v bookmaker) in `tracking/summary.md` and the app.
-`cd web && npm install && npm run build` writes `docs/quant/`; `python export_web.py` (run daily by `run.py`) refreshes `docs/quant/data.json` without a rebuild.
+Formations come from `tracking/formations.json` (set with `set_formation.py`, labelled by source).
 
 ## Pipeline
 

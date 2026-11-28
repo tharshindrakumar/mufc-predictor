@@ -1,17 +1,18 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { scenario, simulate } from "./model";
 
 export const pct = (v, d = 1) => `${(v * 100).toFixed(d)}%`;
 const mixFg = (n) => `color-mix(in srgb, var(--s-fg) ${n}%, transparent)`;
 const ZERO = { adv: 0, def: 0, inj: 0 };
 
-export function useScenario(data) {
+export function useScenario(data, fx, focus) {
   const [s, setS] = useState(ZERO);
-  const base = useMemo(() => ({ ...data.dc, muHome: data.fixture.muHome }), [data]);
+  useEffect(() => setS(ZERO), [fx.home, fx.away]);   // new fixture, back to the fitted baseline
+  const base = useMemo(() => ({ lambdaHome: fx.lambdaHome, lambdaAway: fx.lambdaAway, rho: data.dc.rho, muHome: focus === fx.home }), [data, fx, focus]);
   const res = useMemo(() => scenario(base, s), [base, s]);
   const baseline = useMemo(() => scenario(base, ZERO), [base]);
   const sim = useMemo(() => simulate(res.G, 10000, 7), [res]);
-  return { s, set: (k, v) => setS((p) => ({ ...p, [k]: v })), reset: () => setS(ZERO), res, baseline, sim, data };
+  return { s, set: (k, v) => setS((p) => ({ ...p, [k]: v })), reset: () => setS(ZERO), res, baseline, sim, data, fx, focus };
 }
 
 export const WDLBar = ({ p, h = "h-4" }) => (
@@ -36,37 +37,37 @@ function Slider({ id, label, hint, value, min, max, step, fmt, onChange }) {
 }
 
 export function Sandbox({ sc, cls = "" }) {
-  const { s, set, reset, res, baseline, data } = sc, f = data.fixture, opp = f.muHome ? f.away : f.home;
+  const { s, set, reset, res, baseline, data, fx: f, focus } = sc, opp = focus === f.home ? f.away : f.home, av = data.clubs[focus]?.availability || [], avOpp = data.clubs[opp]?.availability || [], lm = data.clubs[focus]?.lastMatch;
   const [w, d, l] = res.mu, dw = (w - baseline.mu[0]) * 100;
   return (
     <div id="sandbox" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
         <h2 className="f-d text-2xl md:text-3xl">Prediction sandbox</h2>
-        <p className="f-n text-xs">Man United {f.muHome ? "v" : "at"} {opp}, GW{f.gw ?? "?"}, {f.date}</p>
+        <p className="f-n text-xs">{focus} {focus === f.home ? "v" : "at"} {opp}, GW{f.gw ?? "?"}, {f.date}</p>
       </div>
       <div className="grid md:grid-cols-2 gap-8">
         <div>
           <Slider id="adv" label="Home / away advantage" hint="Shifts the home side's scoring rate up or down. Positive favours the home team." value={s.adv} min={-0.3} max={0.3} step={0.01} fmt={(v) => `${v > 0 ? "+" : ""}${(v * 100).toFixed(0)}%`} onChange={(v) => set("adv", v)} />
-          <Slider id="def" label="Opponent defensive rating" hint={`Stronger ${opp} defence lowers United's expected goals.`} value={s.def} min={-1} max={1} step={0.05} fmt={(v) => (v > 0 ? "+" : "") + v.toFixed(2)} onChange={(v) => set("def", v)} />
-          <Slider id="inj" label="Key squad injury impact" hint="Your assumption: the model has no injury data. Cuts United's attack up to 25%, lifts the opponent's up to 15%." value={s.inj} min={0} max={1} step={0.05} fmt={(v) => `${(v * 100).toFixed(0)}%`} onChange={(v) => set("inj", v)} />
-          {data.availability?.date && (
+          <Slider id="def" label="Opponent defensive rating" hint={`Stronger ${opp} defence lowers ${focus}'s expected goals.`} value={s.def} min={-1} max={1} step={0.05} fmt={(v) => (v > 0 ? "+" : "") + v.toFixed(2)} onChange={(v) => set("def", v)} />
+          <Slider id="inj" label="Key squad injury impact" hint={`Your assumption: the model has no injury data. Cuts ${focus}'s attack up to 25%, lifts the opponent's up to 15%.`} value={s.inj} min={0} max={1} step={0.05} fmt={(v) => `${(v * 100).toFixed(0)}%`} onChange={(v) => set("inj", v)} />
+          {data.snapshotDate && (
             <div className="text-xs mb-4" style={{ color: mixFg(80) }}>
-              <p className="font-semibold">Public availability feed, {data.availability.date}</p>
-              {[["Man United", data.availability.mu], [opp, data.availability.opp]].map(([t, L]) => <p key={t}>{t}: {L.length ? L.map((x) => `${x.player} (${x.status === "i" ? "injured" : x.status === "s" ? "suspended" : "doubt"}${x.chance != null ? `, ${x.chance}%` : ""})`).join(", ") : "no flagged players"}</p>)}
-              {data.lastMatch && <p>Last match, GW{data.lastMatch.gw}: {data.lastMatch.home} {data.lastMatch.score[0]}-{data.lastMatch.score[1]} {data.lastMatch.away}{data.lastMatch.xg[0] != null ? `, xG ${data.lastMatch.xg[0].toFixed(2)} v ${data.lastMatch.xg[1].toFixed(2)}` : ""}. United XI: {data.lastMatch.xi.join(", ")}.</p>}
+              <p className="font-semibold">Public availability feed, {data.snapshotDate}</p>
+              {[[focus, av], [opp, avOpp]].map(([t, L]) => <p key={t}>{t}: {L.length ? L.map((x) => `${x.player} (${x.status === "i" ? "injured" : x.status === "s" ? "suspended" : "doubt"}${x.chance != null ? `, ${x.chance}%` : ""})`).join(", ") : "no flagged players"}</p>)}
+              {lm && <p>Last match, GW{lm.gw}: {lm.home} {lm.score[0]}-{lm.score[1]} {lm.away}{lm.xg[0] != null ? `, xG ${lm.xg[0].toFixed(2)} v ${lm.xg[1].toFixed(2)}` : ""}. {focus} XI: {lm.xi.join(", ")}.</p>}
               <p style={{ color: mixFg(60) }}>Reference only: the model does not use injuries or lineups yet.</p>
             </div>
           )}
           <button onClick={reset} className="f-n text-xs border border-[var(--s-line)] px-3 py-2 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">Reset to fitted baseline</button>
         </div>
         <div aria-live="polite">
-          <p className="text-xs mb-1" style={{ color: mixFg(70) }}>Win / draw / loss, Man United</p>
+          <p className="text-xs mb-1" style={{ color: mixFg(70) }}>Win / draw / loss, {focus}</p>
           <p className="f-n text-2xl md:text-4xl font-bold leading-tight">{pct(w)} / {pct(d)} / {pct(l)}</p>
           <div className="my-4"><WDLBar p={res.mu} h="h-6" /></div>
           <p className="f-n text-lg font-semibold">xG: {res.muXG.toFixed(2)} vs {res.oppXG.toFixed(2)}</p>
           <p className="f-n text-xs mt-3" style={{ color: mixFg(70) }}>
             Fitted baseline win {pct(baseline.mu[0])}. Scenario {dw >= 0 ? "+" : ""}{dw.toFixed(1)} pp.<br />
-            Exact from the Dixon-Coles grid; Monte Carlo cross-check below.
+            Exact from the Dixon-Coles component; the tracked ensemble in the gameweek table differs slightly.
           </p>
         </div>
       </div>
@@ -83,7 +84,7 @@ const Card = ({ title, sub, cls, children }) => (
 );
 
 function Matrix({ sc }) {
-  const { res, data } = sc, f = data.fixture, N = 6, G = res.G, max = Math.max(...G.slice(0, N).flatMap((r) => r.slice(0, N)));
+  const { res, data, fx: f } = sc, N = 6, G = res.G, max = Math.max(...G.slice(0, N).flatMap((r) => r.slice(0, N)));
   let best = [0, 0]; G.forEach((r, i) => r.forEach((v, j) => { if (v > G[best[0]][best[1]]) best = [i, j]; }));
   const ab = (t) => t.slice(0, 3).toUpperCase();
   return (
@@ -108,12 +109,12 @@ function Matrix({ sc }) {
 }
 
 function Monte({ sc }) {
-  const { sim, res, data } = sc, mh = data.fixture.muHome, K = [...Array(9)].map((_, i) => i - 4);
+  const { sim, res, fx, focus } = sc, mh = focus === fx.home, K = [...Array(9)].map((_, i) => i - 4);
   const get = (k) => (sim.gd[mh ? k : -k] || 0) / sim.n, vals = K.map(get), mx = Math.max(...vals), winMC = mh ? sim.wdl[0] : sim.wdl[2];
   const se = Math.sqrt((winMC * (1 - winMC)) / sim.n);
   return (
     <div className="f-n text-[11px]">
-      <div className="flex items-end gap-1 h-28" role="img" aria-label="Distribution of United goal difference over 10,000 simulated matches">
+      <div className="flex items-end gap-1 h-28" role="img" aria-label="Distribution of goal difference over 10,000 simulated matches">
         {vals.map((v, i) => (
           <div key={i} className="flex-1 flex flex-col justify-end items-center h-full">
             <span className="text-[9px]">{(v * 100).toFixed(0)}</span>
@@ -122,7 +123,7 @@ function Monte({ sc }) {
         ))}
       </div>
       <div className="flex gap-1 mt-1">{K.map((k) => <span key={k} className="flex-1 text-center font-bold">{k > 0 ? `+${k}` : k}</span>)}</div>
-      <p className="mt-3" style={{ color: mixFg(70) }}>United goal difference, 10,000 simulated matches (clipped to +/-4). Simulated win {pct(winMC)} +/- {pct(se)} v exact {pct(res.mu[0])}.</p>
+      <p className="mt-3" style={{ color: mixFg(70) }}>Goal difference for {focus}, 10,000 simulated matches (clipped to +/-4). Simulated win {pct(winMC)} +/- {pct(se)} v exact {pct(res.mu[0])}.</p>
     </div>
   );
 }
@@ -158,7 +159,7 @@ export function Validation({ sc, cardCls = "", gridCls = "" }) {
 }
 
 /* Every Premier League match in the logged gameweeks: frozen pre-kickoff probabilities, plus the result once played. */
-export function Gameweeks({ data, cls = "" }) {
+export function Gameweeks({ data, cls = "", focus = null }) {
   const gws = data.gameweeks || [];
   const first = gws.find((g) => g.matches.some((m) => !m.score)) || gws.at(-1);
   const [sel, setSel] = useState(first?.gw);
@@ -178,7 +179,7 @@ export function Gameweeks({ data, cls = "" }) {
       <p className="text-xs mb-4" style={{ color: mixFg(70) }}>Model probabilities saved before kickoff (no bookmaker odds used). {settled.length ? `${hit} of ${settled.length} played matches called correctly by the top pick.` : "Results appear after full time."}</p>
       <div className="grid gap-1.5">
         {cur.matches.map((m) => (
-          <div key={m.home + m.away} className={`grid grid-cols-[1fr_auto_1fr] md:grid-cols-[1fr_2fr_1fr_auto] items-center gap-x-3 gap-y-1 py-2 px-2 ${m.home === "Man United" || m.away === "Man United" ? "outline outline-2 outline-[var(--s-line)]" : "border-b"}`} style={{ borderColor: mixFg(25) }}>
+          <div key={m.home + m.away} className={`grid grid-cols-[1fr_auto_1fr] md:grid-cols-[1fr_2fr_1fr_auto] items-center gap-x-3 gap-y-1 py-2 px-2 ${focus && (m.home === focus || m.away === focus) ? "outline outline-2 outline-[var(--s-line)]" : "border-b"}`} style={{ borderColor: mixFg(25) }}>
             <span className="text-right font-semibold text-sm">{m.home}</span>
             <div className="col-span-3 md:col-span-1 order-last md:order-none"><WDLBar p={m.p} h="h-3.5" />{m.market && <div className="mt-1" title="Bookmakers (margin removed)"><WDLBar p={m.market} h="h-1.5" /></div>}</div>
             <span className="font-semibold text-sm">{m.away}</span>

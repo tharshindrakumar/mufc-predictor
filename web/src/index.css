@@ -2,10 +2,7 @@
 :root{--ink:#0D0D0D;--red:#DA291C;--cream:#F5F0E6}
 html{scroll-behavior:smooth}body{margin:0;background:var(--ink)}
 .f-d{font-family:var(--f-display)}.f-b{font-family:var(--f-body)}.f-n{font-family:var(--f-num);font-variant-numeric:tabular-nums}
-[data-theme="1"]{--f-display:"Playfair Display",Georgia,serif;--f-body:"Source Serif 4",Georgia,serif;--f-num:"JetBrains Mono",ui-monospace,monospace}
-[data-theme="2"]{--f-display:"Manrope",system-ui,sans-serif;--f-body:"Manrope",system-ui,sans-serif;--f-num:"JetBrains Mono",ui-monospace,monospace}
 [data-theme="3"]{--f-display:"Sora",system-ui,sans-serif;--f-body:"DM Sans",system-ui,sans-serif;--f-num:"JetBrains Mono",ui-monospace,monospace}
-[data-theme="4"]{--f-display:"Archivo Black",Impact,sans-serif;--f-body:"Archivo",system-ui,sans-serif;--f-num:"JetBrains Mono",ui-monospace,monospace}
 /* surfaces: the only three colours, plus alpha mixes of them */
 .surf-cream{--s-bg:var(--cream);--s-fg:var(--ink);--s-accent:var(--red);--s-line:var(--ink)}
 .surf-ink{--s-bg:var(--ink);--s-fg:var(--cream);--s-accent:var(--red);--s-line:var(--cream)}
