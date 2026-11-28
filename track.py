@@ -39,6 +39,8 @@ def log_new(days=7):
     if fx.empty:
         LOG.parent.mkdir(exist_ok=True); old.to_csv(LOG, index=False); return 0
     pd.DataFrame(dict(Date=fx.match_date, Time=fx.when.dt.strftime("%H:%M"), HomeTeam=fx.home, AwayTeam=fx.away)).to_csv(DATA / "upcoming.csv", index=False)
+    try: import fetch; fetch.forecast(fx.home)   # weather forecast for the coming grounds; failure just leaves the weather inputs blank
+    except Exception as ex: print("forecast skipped:", ex)
     try: df = features.build()
     finally: (DATA / "upcoming.csv").unlink(missing_ok=True)
     known = set(df[df.played].HomeTeam)

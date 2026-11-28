@@ -15,9 +15,10 @@ def load():
     fx = pd.read_csv(DATA / "fixtures.csv", parse_dates=["Date"])
     fx = fx[fx.Date >= pd.Timestamp(dt.date.today())]
     fx = fx[~fx.set_index(["Date", "HomeTeam", "AwayTeam"]).index.isin(m.set_index(["Date", "HomeTeam", "AwayTeam"]).index)]
-    up = DATA / "upcoming.csv"  # hand/CLI-supplied fixtures
-    if up.exists():  # same match in both files: keep the first non-null value per column (fixtures.csv carries odds)
-        fx = pd.concat([fx, pd.read_csv(up, parse_dates=["Date"])]).groupby(["Date", "HomeTeam", "AwayTeam"], as_index=False).first()
+    extra = [pd.read_csv(p, parse_dates=["Date"]) for p in (DATA / "upcoming.csv", DATA / "odds_upcoming.csv") if p.exists()]   # CLI fixtures, Odds API odds
+    if extra:  # same match in several files: keep the first non-null value per column (fixtures.csv carries odds)
+        x = pd.concat([fx, *extra]); x = x[x.Date >= pd.Timestamp(dt.date.today())]
+        fx = x[~x.set_index(["Date", "HomeTeam", "AwayTeam"]).index.isin(m.set_index(["Date", "HomeTeam", "AwayTeam"]).index)].groupby(["Date", "HomeTeam", "AwayTeam"], as_index=False).first()
     fx["Season"] = np.where(fx.Date.dt.month >= 7, fx.Date.dt.year, fx.Date.dt.year - 1)
     df = pd.concat([m, fx]).sort_values(["Date", "HomeTeam"], kind="stable").reset_index(drop=True)
     for c in df.columns.difference(["Date", "Time", "HomeTeam", "AwayTeam", "FTR", "Referee"]):
@@ -149,7 +150,9 @@ def add_context(df):
         df[n] = gr[c].transform(lambda s: s.shift(1).expanding(min_periods=10).mean())
     wp = DATA / "weather.csv"
     if wp.exists():
-        df = df.merge(pd.read_csv(wp, parse_dates=["Date"]), on=["Date", "HomeTeam"], how="left")
+        w, fp = pd.read_csv(wp, parse_dates=["Date"]), DATA / "weather_forecast.csv"
+        if fp.exists(): w = pd.concat([w, pd.read_csv(fp, parse_dates=["Date"])]).drop_duplicates(["Date", "HomeTeam"])   # history first, forecast fills the future
+        df = df.merge(w, on=["Date", "HomeTeam"], how="left")
     else: df[["temp", "rain", "wind"]] = np.nan
     mu = (df.HomeTeam == TEAM) | (df.AwayTeam == TEAM)
     df["mu"], df["mu_home"] = mu.astype(int), (df.HomeTeam == TEAM).astype(int)

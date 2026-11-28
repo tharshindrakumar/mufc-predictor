@@ -60,5 +60,20 @@ def weather(m):
         pd.concat(out).drop_duplicates(["Date", "HomeTeam"]).to_csv(path, index=False)
     print("weather teams", pd.concat(out).HomeTeam.nunique())
 
+def forecast(teams):
+    """Open-Meteo 14-day forecast (no key) for the grounds of upcoming home sides -> data/weather_forecast.csv. Real history always wins in features."""
+    import time
+    rows = []
+    for t in sorted(set(teams)):
+        if t not in STADIUMS: continue
+        lat, lon = STADIUMS[t]
+        r = requests.get("https://api.open-meteo.com/v1/forecast", timeout=30, params=dict(latitude=lat, longitude=lon, timezone="Europe/London", forecast_days=14,
+                         daily="temperature_2m_mean,precipitation_sum,wind_speed_10m_max"))
+        if r.status_code != 200: continue
+        d = r.json()["daily"]
+        rows.append(pd.DataFrame({"Date": pd.to_datetime(d["time"]), "HomeTeam": t, "temp": d["temperature_2m_mean"], "rain": d["precipitation_sum"], "wind": d["wind_speed_10m_max"]})); time.sleep(1)
+    if rows: pd.concat(rows).to_csv(DATA / "weather_forecast.csv", index=False)
+    return len(rows)
+
 if __name__ == "__main__":
     main()
