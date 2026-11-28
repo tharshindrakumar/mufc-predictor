@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T12:51",
+ "generated": "2026-11-28T13:03",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -2018,5 +2018,178 @@
    "settled": 0,
    "weeks": []
   }
- ]
+ ],
+ "odd": {
+  "n": 6190,
+  "tests": [
+   {
+    "variable": "xmas",
+    "kind": "flag",
+    "n_flagged/n": 517,
+    "effect(pts or rho)": -0.15434708158195587,
+    "p": 0.004937223305972443,
+    "p_bonferroni": 0.1036816894254213
+   },
+   {
+    "variable": "windy",
+    "kind": "flag",
+    "n_flagged/n": 213,
+    "effect(pts or rho)": 0.14488641121646617,
+    "p": 0.08493195925839059,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "derby",
+    "kind": "flag",
+    "n_flagged/n": 1107,
+    "effect(pts or rho)": -0.06186656836436971,
+    "p": 0.11753447420887662,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "home_short_rest",
+    "kind": "flag",
+    "n_flagged/n": 733,
+    "effect(pts or rho)": 0.07060468701718371,
+    "p": 0.1301666867998736,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "travel_km",
+    "kind": "corr",
+    "n_flagged/n": 6179,
+    "effect(pts or rho)": 0.019142060989946214,
+    "p": 0.13244597328973165,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "away_short_rest",
+    "kind": "flag",
+    "n_flagged/n": 741,
+    "effect(pts or rho)": -0.04439455667048885,
+    "p": 0.3405212994159428,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "rain",
+    "kind": "corr",
+    "n_flagged/n": 4387,
+    "effect(pts or rho)": 0.00954553722636854,
+    "p": 0.527336258939984,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "wind",
+    "kind": "corr",
+    "n_flagged/n": 4387,
+    "effect(pts or rho)": 0.008062645623396696,
+    "p": 0.5934236952394716,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "month",
+    "kind": "corr",
+    "n_flagged/n": 6190,
+    "effect(pts or rho)": -0.0062061200461502,
+    "p": 0.6254207752071392,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "ref_cards",
+    "kind": "corr",
+    "n_flagged/n": 5742,
+    "effect(pts or rho)": 0.005175149161652283,
+    "p": 0.6950070280475551,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "rainy",
+    "kind": "flag",
+    "n_flagged/n": 1494,
+    "effect(pts or rho)": 0.012977253711962379,
+    "p": 0.7120877120930627,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "game_w",
+    "kind": "corr",
+    "n_flagged/n": 6190,
+    "effect(pts or rho)": 0.004055421477515574,
+    "p": 0.7497238914703016,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "dow",
+    "kind": "corr",
+    "n_flagged/n": 6190,
+    "effect(pts or rho)": -0.003731294901244067,
+    "p": 0.7691345311826305,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "d_rest",
+    "kind": "corr",
+    "n_flagged/n": 6158,
+    "effect(pts or rho)": 0.0037166589698868274,
+    "p": 0.7705933164254953,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "cold",
+    "kind": "flag",
+    "n_flagged/n": 670,
+    "effect(pts or rho)": -0.013673205915523935,
+    "p": 0.7767360476028333,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "d_games_14d",
+    "kind": "corr",
+    "n_flagged/n": 6190,
+    "effect(pts or rho)": -0.0031614661558478866,
+    "p": 0.803605498857404,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "game_window",
+    "kind": "flag",
+    "n_flagged/n": 428,
+    "effect(pts or rho)": 0.013813890673628119,
+    "p": 0.8150243377594147,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "temp",
+    "kind": "corr",
+    "n_flagged/n": 4387,
+    "effect(pts or rho)": 0.003512016085119349,
+    "p": 0.8161102206741645,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "hour",
+    "kind": "corr",
+    "n_flagged/n": 2770,
+    "effect(pts or rho)": 0.0044078321723940005,
+    "p": 0.8166280311478009,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "evening_ko",
+    "kind": "flag",
+    "n_flagged/n": 1014,
+    "effect(pts or rho)": 0.006229001250035001,
+    "p": 0.8796562457654677,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "ref_homewin",
+    "kind": "corr",
+    "n_flagged/n": 5742,
+    "effect(pts or rho)": -0.001693603646020966,
+    "p": 0.8979063128742472,
+    "p_bonferroni": 1.0
+   }
+  ]
+ }
 }

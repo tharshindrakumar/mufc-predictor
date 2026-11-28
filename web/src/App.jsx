@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Gameweeks, Sandbox, Validation, WDLBar, pct, useScenario } from "./Panels";
+import { Gameweeks, OddFactors, Sandbox, Validation, WDLBar, pct, useScenario } from "./Panels";
 import { IsoPitch } from "./Visuals";
 import { palette } from "./color";
 
@@ -120,6 +120,7 @@ function Main({ data }) {
         <div className="mt-8"><Validation sc={sc} cardCls="border border-[var(--ink)] md:-ml-px first:ml-0" /></div>
         <div className="mt-8"><Gameweeks data={data} focus={league ? null : club} cls="border border-[var(--ink)]" /></div>
         {league && <Ratings data={data} setClub={setClub} />}
+        {league && <div className="mt-8"><OddFactors data={data} cls="border border-[var(--ink)]" /></div>}
       </section>
       </main>
       <footer className="border-t border-[var(--ink)] px-6 py-6 text-xs f-n text-[var(--ink)]">Unofficial fan project, not affiliated with any club. Not betting advice. Club colours are the 2026/27 home kit shades from Wikipedia's kit data{data.assumedColours?.length ? `, with estimates where it has no usable value (${data.assumedColours.join(", ")})` : ""}; approximate, a styling choice, not official branding. Numbers from the repository model, exported {data.generated.replace("T", " ")}. <a className="underline" href="../dashboard.html">Live scoring dashboard</a></footer>

@@ -224,3 +224,27 @@ function SeasonRecord({ data }) {
     </div>
   );
 }
+
+/* Odd factors: the fun side project. Do weather, rest, a blockbuster game launch, Christmas... move results beyond what the bookmakers already price in? */
+const ODD = { game_window: "Big game release window (GTA, RDR2, EA FC)", game_w: "Game-release closeness", xmas: "Christmas period", windy: "Windy day", cold: "Cold day", rainy: "Rainy day", derby: "Local derby",
+  home_short_rest: "Home side on short rest", away_short_rest: "Away side on short rest", evening_ko: "Evening kickoff", travel_km: "Travel distance", temp: "Temperature", rain: "Rainfall", wind: "Wind speed",
+  hour: "Kickoff hour", dow: "Day of week", month: "Month", d_rest: "Rest-day gap", d_games_14d: "Fixture-load gap", ref_homewin: "Referee home-win rate", ref_cards: "Referee card rate" };
+export function OddFactors({ data, cls = "" }) {
+  const T = data.odd?.tests; if (!T?.length) return null;
+  const rows = [...T].sort((a, b) => a.p - b.p), k = rows.length, thr = 0.05 / k, mx = Math.max(-Math.log10(rows[0].p), -Math.log10(thr)) * 1.1, X = (p) => Math.min((-Math.log10(Math.max(p, 1e-12)) / mx) * 100, 100);
+  const ok = rows.filter((r) => r.p_bonferroni < 0.05).length, g = rows.find((r) => r.variable === "game_window");
+  return (
+    <section id="odd" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
+      <h2 className="f-d text-2xl md:text-3xl">Odd factors (just for fun)</h2>
+      <p className="text-sm mb-1" style={{ color: mixFg(80) }}>Do things like weather, rest or a blockbuster game launch change results beyond what bookmakers already expected? {k} ideas tested on {data.odd.n.toLocaleString()} league matches.</p>
+      <p className="text-sm mb-4"><b>{ok} survive</b> the multiple-testing correction.{g ? ` The game-release window (the "GTA effect") is worth ${g["effect(pts or rho)"] > 0 ? "+" : ""}${g["effect(pts or rho)"].toFixed(2)} points a match, p = ${g.p.toFixed(2)}: nothing there yet.` : ""}</p>
+      <p className="text-xs mb-3 flex gap-4 flex-wrap" style={{ color: mixFg(80) }}><span>Thin line: raw p = 0.05</span><span>Thick line: corrected threshold</span><span>Longer bar = stronger evidence</span></p>
+      <div className="grid gap-2">{rows.map((r) => (
+        <div key={r.variable} className="grid grid-cols-[150px_1fr] md:grid-cols-[250px_1fr] items-center gap-3 text-sm" title={`${ODD[r.variable] || r.variable}: effect ${r["effect(pts or rho)"].toFixed(3)}, p = ${r.p.toFixed(3)}, corrected p = ${r.p_bonferroni.toFixed(2)}`}>
+          <span className={r.variable === "game_window" ? "font-bold" : ""}>{ODD[r.variable] || r.variable}</span>
+          <span className="relative h-3.5 flex items-center"><i className="block h-full" style={{ width: `${X(r.p)}%`, background: "var(--s-accent)" }} /><u className="absolute -top-1 -bottom-1 w-0 border-l" style={{ left: `${X(0.05)}%`, borderColor: mixFg(70) }} /><s className="absolute -top-1 -bottom-1 w-0 border-l-2" style={{ left: `${X(thr)}%`, borderColor: "var(--s-fg)" }} /></span>
+        </div>))}</div>
+      <p className="text-xs mt-4" style={{ color: mixFg(75) }}>Treat a single raw p-value as a lead, not a finding: with {k} tests, about {(0.05 * k).toFixed(0)} will look significant by chance.</p>
+    </section>
+  );
+}

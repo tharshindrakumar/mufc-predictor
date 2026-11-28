@@ -16,6 +16,8 @@ def main():
     c = git("commit", "-m", f"Daily update {dt.date.today():%Y-%m-%d}: {n} predictions logged")
     if c.returncode: return f"publish: commit failed: {c.stderr[-200:]}"
     if not git("remote").stdout.strip(): return "publish: committed locally (no remote)"
+    r = git("pull", "--rebase", "--autostash")   # keep up with changes merged on GitHub (for example Dependabot) before pushing
+    if r.returncode: git("rebase", "--abort"); return f"publish: committed locally; pull failed, push skipped: {r.stderr[-160:]}"
     p = git("push"); return "publish: pushed" if p.returncode == 0 else f"publish: push failed: {p.stderr[-200:]}"
 
 if __name__ == "__main__":
