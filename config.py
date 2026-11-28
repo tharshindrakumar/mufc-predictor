@@ -55,30 +55,31 @@ REPO_URL = "https://github.com/tharshindrakumar/mufc-predictor"   # set to your 
 # Formations come from tracking/formations.json (written by set_formation.py). Clubs not listed fall back to this shape, labelled "assumed".
 DEFAULT_FORMATION = "4-4-2"
 
-# Palette per club for the web app, from the 2026/27 HOME KIT (not the badge). shirt = main shirt colour (the page hero), trim = the kit's secondary colour
-# (sleeves, collar, stripes), acc = optional accent for cream sections. src = "stated" where 2026/27 kit coverage (SI, Football Kit Archive) names the colours,
-# "assumed" where it does not and the club's traditional home colours are used. Hex values are my reading of those colour names: adjust to taste.
-# Shorts/socks colours are not stated anywhere, so they are not used. No crests or logos.
+# Palette per club for the web app, from the 2026/27 HOME KIT (not the badge). shirt = main shirt colour (the page hero), trim = the kit's secondary colour.
+# Source: each club's Wikipedia infobox kit data (python kit_colors.py prints it; every club's home kit there is the 2026/27 one, crowd-edited, so approximate).
+# src = "wikipedia" where the shirt hex comes from that data; "estimate" where it could not be used: a pure placeholder (ff0000 / 0000ff), a stripe colour the
+# infobox does not store, or no data. "conflict" = Wikipedia and 2026/27 kit coverage disagree. Trim colours come from the infobox shorts/socks where plain, else from
+# kit coverage naming them. No crests or logos.
 FAVOURITE = TEAM
 LEAGUE_COLORS = {"shirt": "#3F5568", "trim": "#F5F0E6"}   # neutral steel for the league-wide view
 CLUB_COLORS = {
-    "Arsenal": {"shirt": "#EF0107", "trim": "#FFFFFF", "src": "stated"},            # red and white, burgundy collar
-    "Aston Villa": {"shirt": "#7B003C", "trim": "#95BFE5", "src": "stated"},         # sky blue collar (claret base is traditional)
-    "Bournemouth": {"shirt": "#D71920", "trim": "#111111", "src": "stated"},         # wider black and red stripes
-    "Brentford": {"shirt": "#E30613", "trim": "#FFFFFF", "src": "stated"},           # red and white stripes
-    "Brighton": {"shirt": "#0057B8", "trim": "#FFFFFF", "src": "stated"},            # blue and white pinstripes
-    "Chelsea": {"shirt": "#0047BB", "trim": "#E8B040", "src": "stated"},             # royal blue, gold accents
-    "Coventry": {"shirt": "#1E3A8A", "trim": "#FFFFFF", "src": "stated"},            # deep blue, white stripes
-    "Crystal Palace": {"shirt": "#FFFFFF", "trim": "#1B458F", "src": "stated"},      # white base, blue and red sash
-    "Everton": {"shirt": "#003399", "trim": "#F4D03F", "src": "stated"},             # blue, white and yellow cuffs and collar
-    "Fulham": {"shirt": "#FFFFFF", "trim": "#111111", "src": "stated"},              # white, black sleeve and cuff trim
-    "Hull": {"shirt": "#F5A12D", "trim": "#111111", "src": "assumed"},               # stripes, colours not stated: traditional amber and black
-    "Ipswich": {"shirt": "#0033A0", "trim": "#FFFFFF", "src": "assumed"},            # blue and white (only an emoji in a club post)
-    "Leeds": {"shirt": "#FFFFFF", "trim": "#1D428A", "src": "assumed"},              # stripes, colours not stated: white, blue, yellow
-    "Liverpool": {"shirt": "#A51C30", "trim": "#FFFFFF", "src": "stated"},           # "active maroon"
-    "Man City": {"shirt": "#6CABDD", "trim": "#FFFFFF", "src": "stated"},            # sky blue fading to white
-    "Man United": {"shirt": "#DA291C", "trim": "#FFFFFF", "src": "stated"},          # red, striped collar and cuffs (colour not stated)
-    "Newcastle": {"shirt": "#111111", "trim": "#FFFFFF", "src": "stated"},           # black and white stripes
-    "Nott'm Forest": {"shirt": "#D6001C", "trim": "#FFFFFF", "src": "assumed"},      # Garibaldi red base
-    "Sunderland": {"shirt": "#EB172B", "trim": "#FFFFFF", "src": "stated"},          # red and white stripes
-    "Tottenham": {"shirt": "#FFFFFF", "trim": "#1F4FB5", "src": "stated"}}           # white with Binary Blue
+    "Arsenal": {"shirt": "#F00000", "trim": "#FFFFFF", "src": "wikipedia"},            # red body, white sleeves and shorts
+    "Aston Villa": {"shirt": "#69091C", "trim": "#BBD5F2", "src": "wikipedia"},         # claret, sky blue shorts and socks
+    "Bournemouth": {"shirt": "#D71920", "trim": "#000000", "src": "estimate"},          # infobox base is black; the red stripe is not stored
+    "Brentford": {"shirt": "#E30613", "trim": "#FFFFFF", "src": "estimate"},            # infobox base is white; the red stripe is not stored
+    "Brighton": {"shirt": "#1144DD", "trim": "#FFFFFF", "src": "wikipedia"},            # blue; white pinstripes per kit coverage
+    "Chelsea": {"shirt": "#14349B", "trim": "#E8B040", "src": "wikipedia"},             # blue; gold accents per kit coverage
+    "Coventry": {"shirt": "#1E3A8A", "trim": "#FFFFFF", "src": "conflict"},             # infobox says sky blue; coverage says deep blue with white stripes
+    "Crystal Palace": {"shirt": "#FFFFFF", "trim": "#1B458F", "src": "wikipedia"},      # white; blue and red sash per kit coverage
+    "Everton": {"shirt": "#003399", "trim": "#F4D03F", "src": "estimate"},              # infobox gives pure 0000ff (placeholder); yellow cuffs per coverage
+    "Fulham": {"shirt": "#FFFFFF", "trim": "#000000", "src": "wikipedia"},              # white, black shorts
+    "Hull": {"shirt": "#F5A12D", "trim": "#000000", "src": "estimate"},                 # infobox base black; stripe colour not stored (traditional amber)
+    "Ipswich": {"shirt": "#0333A0", "trim": "#FFFFFF", "src": "wikipedia"},
+    "Leeds": {"shirt": "#FFFFFF", "trim": "#1D428A", "src": "estimate"},                # no hex in the infobox
+    "Liverpool": {"shirt": "#8F1E32", "trim": "#FFFFFF", "src": "wikipedia"},           # "active maroon"
+    "Man City": {"shirt": "#98C6EB", "trim": "#1C214F", "src": "wikipedia"},            # sky blue, navy socks
+    "Man United": {"shirt": "#DA291C", "trim": "#FFFFFF", "src": "estimate"},           # infobox gives pure ff0000 (placeholder); white shorts, black socks
+    "Newcastle": {"shirt": "#FFFFFF", "trim": "#000000", "src": "wikipedia"},           # white base, black shorts (black and white stripes)
+    "Nott'm Forest": {"shirt": "#D70926", "trim": "#FFFFFF", "src": "wikipedia"},
+    "Sunderland": {"shirt": "#EB172B", "trim": "#FFFFFF", "src": "estimate"},           # infobox gives pure ff0000 (placeholder); white stripes
+    "Tottenham": {"shirt": "#FFFFFF", "trim": "#1F4FB5", "src": "estimate"}}            # white; Binary Blue trim has no infobox hex
