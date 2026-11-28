@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T13:03",
+ "generated": "2026-11-28T13:54",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -28,8 +28,8 @@
     0.2369,
     0.5405
    ],
-   "lambdaHome": 1.2577820764761967,
-   "lambdaAway": 2.047342323998469,
+   "lambdaHome": 1.2575807260811434,
+   "lambdaAway": 2.047315081217506,
    "elo": [
     1365.0995125157856,
     1548.4513629741805
@@ -45,11 +45,11 @@
     0.2218,
     0.208
    ],
-   "lambdaHome": 1.9756405891936748,
-   "lambdaAway": 1.1090226242322665,
+   "lambdaHome": 1.9756868875224192,
+   "lambdaAway": 1.1092928317658317,
    "elo": [
     1527.9975758094076,
-    1433.7854741493477
+    1433.7854741493475
    ]
   },
   {
@@ -62,8 +62,8 @@
     0.2766,
     0.3097
    ],
-   "lambdaHome": 1.6010667187248984,
-   "lambdaAway": 1.5139175631892852,
+   "lambdaHome": 1.6011360244976305,
+   "lambdaAway": 1.5139801780820887,
    "elo": [
     1519.1793045181862,
     1554.093112324124
@@ -79,8 +79,8 @@
     0.225,
     0.2793
    ],
-   "lambdaHome": 1.4819429348801603,
-   "lambdaAway": 0.99690929781948,
+   "lambdaHome": 1.4820429721522341,
+   "lambdaAway": 0.9968926761811896,
    "elo": [
     1711.6171919761289,
     1661.4984607983909
@@ -96,8 +96,8 @@
     0.2214,
     0.1974
    ],
-   "lambdaHome": 1.8808457765229054,
-   "lambdaAway": 1.2646028598185728,
+   "lambdaHome": 1.8809745426075943,
+   "lambdaAway": 1.2646386945786736,
    "elo": [
     1592.5944827693704,
     1502.181969482434
@@ -113,8 +113,8 @@
     0.288,
     0.3072
    ],
-   "lambdaHome": 0.9105783244901205,
-   "lambdaAway": 1.161443028872591,
+   "lambdaHome": 0.9103614140804271,
+   "lambdaAway": 1.1614406854939747,
    "elo": [
     1421.684139027673,
     1438.8608510567797
@@ -130,8 +130,8 @@
     0.2606,
     0.4855
    ],
-   "lambdaHome": 1.0512589184972267,
-   "lambdaAway": 1.5189521868395275,
+   "lambdaHome": 1.0512864899940813,
+   "lambdaAway": 1.5190279433398002,
    "elo": [
     1500.8396162044442,
     1615.7557779767876
@@ -147,8 +147,8 @@
     0.2807,
     0.3456
    ],
-   "lambdaHome": 1.313426601013633,
-   "lambdaAway": 1.2617878906009876,
+   "lambdaHome": 1.313408279040148,
+   "lambdaAway": 1.2618154309935274,
    "elo": [
     1495.6659812317937,
     1584.623433026984
@@ -164,8 +164,8 @@
     0.2733,
     0.3906
    ],
-   "lambdaHome": 1.16875368800456,
-   "lambdaAway": 1.1472420272129535,
+   "lambdaHome": 1.1686405946245477,
+   "lambdaAway": 1.1473198010741494,
    "elo": [
     1444.240788547132,
     1476.5191512188408
@@ -181,10 +181,10 @@
     0.2459,
     0.2413
    ],
-   "lambdaHome": 2.1740825332899982,
-   "lambdaAway": 1.4441889954475169,
+   "lambdaHome": 2.1745586136526183,
+   "lambdaAway": 1.443967221782738,
    "elo": [
-    1433.7854741493477,
+    1433.7854741493475,
     1365.0995125157856
    ]
   },
@@ -198,8 +198,8 @@
     0.2381,
     0.2291
    ],
-   "lambdaHome": 1.5194930741863524,
-   "lambdaAway": 0.996262572592163,
+   "lambdaHome": 1.5195742457307029,
+   "lambdaAway": 0.9963184606813111,
    "elo": [
     1548.4513629741805,
     1500.8396162044442
@@ -215,8 +215,8 @@
     0.242,
     0.3556
    ],
-   "lambdaHome": 1.4523713008734997,
-   "lambdaAway": 1.454482448909804,
+   "lambdaHome": 1.4523767603344035,
+   "lambdaAway": 1.4545259507774848,
    "elo": [
     1584.623433026984,
     1592.5944827693704
@@ -232,8 +232,8 @@
     0.2464,
     0.5321
    ],
-   "lambdaHome": 0.9618709924686056,
-   "lambdaAway": 1.5765326074226342,
+   "lambdaHome": 0.9618377749774998,
+   "lambdaAway": 1.576581624594382,
    "elo": [
     1554.093112324124,
     1711.6171919761289
@@ -249,8 +249,8 @@
     0.2383,
     0.1996
    ],
-   "lambdaHome": 2.0075266751000544,
-   "lambdaAway": 1.118675818610658,
+   "lambdaHome": 2.0075955473249225,
+   "lambdaAway": 1.1186234385726963,
    "elo": [
     1509.5135814595014,
     1421.684139027673
@@ -266,8 +266,8 @@
     0.2667,
     0.3537
    ],
-   "lambdaHome": 1.2027057991920147,
-   "lambdaAway": 0.7704613803519884,
+   "lambdaHome": 1.202684452977016,
+   "lambdaAway": 0.7703206280852977,
    "elo": [
     1438.8608510567797,
     1486.0463817418104
@@ -283,8 +283,8 @@
     0.2045,
     0.1106
    ],
-   "lambdaHome": 1.8957017335355784,
-   "lambdaAway": 0.7728621568832145,
+   "lambdaHome": 1.89577913671261,
+   "lambdaAway": 0.772770515404923,
    "elo": [
     1615.7557779767876,
     1444.240788547132
@@ -300,8 +300,8 @@
     0.2276,
     0.1363
    ],
-   "lambdaHome": 2.0397226040240346,
-   "lambdaAway": 0.8774658613243933,
+   "lambdaHome": 2.0397268318848014,
+   "lambdaAway": 0.8775049271005261,
    "elo": [
     1661.4984607983909,
     1527.9975758094076
@@ -317,8 +317,8 @@
     0.2254,
     0.2724
    ],
-   "lambdaHome": 1.8468467371991373,
-   "lambdaAway": 1.4117145307496148,
+   "lambdaHome": 1.8469815050806906,
+   "lambdaAway": 1.4118393241786378,
    "elo": [
     1502.181969482434,
     1519.1793045181862
@@ -334,8 +334,8 @@
     0.2611,
     0.315
    ],
-   "lambdaHome": 1.4044952773824473,
-   "lambdaAway": 1.1663379459889722,
+   "lambdaHome": 1.404553736294664,
+   "lambdaAway": 1.1663425708945998,
    "elo": [
     1476.5191512188408,
     1495.6659812317937
@@ -343,8 +343,8 @@
   }
  ],
  "dc": {
-  "rho": -0.06420194164144746,
-  "homeAdv": 0.19757132303825833,
+  "rho": -0.06422948082810058,
+  "homeAdv": 0.1975683572226379,
   "xi": 0.0019,
   "years": 5
  },
@@ -751,8 +751,51 @@
     "trim": "#FFFFFF",
     "src": "conflict"
    },
-   "elo": 1433.7854741493477,
-   "availability": [],
+   "elo": 1433.7854741493475,
+   "availability": [
+    {
+     "player": "Yirenkyi",
+     "status": "d",
+     "chance": 75,
+     "news": "Unspecified injury - 75% chance of playing"
+    },
+    {
+     "player": "Awoniyi",
+     "status": "i",
+     "chance": 0,
+     "news": "Ankle injury - Unknown return date"
+    },
+    {
+     "player": "Amenda",
+     "status": "i",
+     "chance": 0,
+     "news": "Calf injury - Unknown return date"
+    },
+    {
+     "player": "Mason-Clark",
+     "status": "d",
+     "chance": 75,
+     "news": "Knee injury - 75% chance of playing"
+    },
+    {
+     "player": "Woolfenden",
+     "status": "i",
+     "chance": 0,
+     "news": "Knee injury - Unknown return date"
+    },
+    {
+     "player": "Eccles",
+     "status": "i",
+     "chance": 0,
+     "news": "Ankle injury - Unknown return date"
+    },
+    {
+     "player": "Wright",
+     "status": "i",
+     "chance": 0,
+     "news": "Lack of match fitness - Unknown return date"
+    }
+   ],
    "lastMatch": {
     "gw": 11,
     "home": "Coventry",
@@ -949,7 +992,56 @@
     "src": "estimate"
    },
    "elo": 1438.8608510567797,
-   "availability": [],
+   "availability": [
+    {
+     "player": "Iroegbunam",
+     "status": "i",
+     "chance": 0,
+     "news": "Hamstring injury - Unknown return date"
+    },
+    {
+     "player": "Gelhardt",
+     "status": "i",
+     "chance": 0,
+     "news": "Thigh injury - Unknown return date"
+    },
+    {
+     "player": "Morita",
+     "status": "i",
+     "chance": 0,
+     "news": "Groin injury - Unknown return date"
+    },
+    {
+     "player": "Targett",
+     "status": "i",
+     "chance": 0,
+     "news": "Ankle injury - Unknown return date"
+    },
+    {
+     "player": "Hughes",
+     "status": "d",
+     "chance": 50,
+     "news": "Groin injury - 50% chance of playing"
+    },
+    {
+     "player": "Matazo",
+     "status": "i",
+     "chance": 0,
+     "news": "Knee injury - Unknown return date"
+    },
+    {
+     "player": "Gyabi",
+     "status": "d",
+     "chance": 75,
+     "news": "Thigh injury - 75% chance of playing"
+    },
+    {
+     "player": "Ansah",
+     "status": "d",
+     "chance": 50,
+     "news": "Back injury - 50% chance of playing"
+    }
+   ],
    "lastMatch": {
     "gw": 11,
     "home": "Hull",
@@ -1725,9 +1817,9 @@
      ],
      "score": null,
      "market": [
-      0.6520022410825888,
-      0.20430728414056396,
-      0.14369047477684727
+      0.6483730708506686,
+      0.20670986245392048,
+      0.14491706669541085
      ]
     },
     {
@@ -2027,15 +2119,15 @@
     "kind": "flag",
     "n_flagged/n": 517,
     "effect(pts or rho)": -0.15434708158195587,
-    "p": 0.004937223305972443,
-    "p_bonferroni": 0.1036816894254213
+    "p": 0.004937223305972452,
+    "p_bonferroni": 0.1036816894254215
    },
    {
     "variable": "windy",
     "kind": "flag",
     "n_flagged/n": 213,
     "effect(pts or rho)": 0.14488641121646617,
-    "p": 0.08493195925839059,
+    "p": 0.08493195925839062,
     "p_bonferroni": 1.0
    },
    {
@@ -2043,7 +2135,7 @@
     "kind": "flag",
     "n_flagged/n": 1107,
     "effect(pts or rho)": -0.06186656836436971,
-    "p": 0.11753447420887662,
+    "p": 0.11753447420887661,
     "p_bonferroni": 1.0
    },
    {
@@ -2051,7 +2143,7 @@
     "kind": "flag",
     "n_flagged/n": 733,
     "effect(pts or rho)": 0.07060468701718371,
-    "p": 0.1301666867998736,
+    "p": 0.13016668679987356,
     "p_bonferroni": 1.0
    },
    {
@@ -2059,7 +2151,7 @@
     "kind": "corr",
     "n_flagged/n": 6179,
     "effect(pts or rho)": 0.019142060989946214,
-    "p": 0.13244597328973165,
+    "p": 0.13244597328973168,
     "p_bonferroni": 1.0
    },
    {
@@ -2067,7 +2159,7 @@
     "kind": "flag",
     "n_flagged/n": 741,
     "effect(pts or rho)": -0.04439455667048885,
-    "p": 0.3405212994159428,
+    "p": 0.34052129941594234,
     "p_bonferroni": 1.0
    },
    {
@@ -2075,7 +2167,7 @@
     "kind": "corr",
     "n_flagged/n": 4387,
     "effect(pts or rho)": 0.00954553722636854,
-    "p": 0.527336258939984,
+    "p": 0.5273362589399836,
     "p_bonferroni": 1.0
    },
    {
@@ -2083,7 +2175,7 @@
     "kind": "corr",
     "n_flagged/n": 4387,
     "effect(pts or rho)": 0.008062645623396696,
-    "p": 0.5934236952394716,
+    "p": 0.5934236952394714,
     "p_bonferroni": 1.0
    },
    {
@@ -2091,7 +2183,7 @@
     "kind": "corr",
     "n_flagged/n": 6190,
     "effect(pts or rho)": -0.0062061200461502,
-    "p": 0.6254207752071392,
+    "p": 0.6254207752071393,
     "p_bonferroni": 1.0
    },
    {
@@ -2099,7 +2191,7 @@
     "kind": "corr",
     "n_flagged/n": 5742,
     "effect(pts or rho)": 0.005175149161652283,
-    "p": 0.6950070280475551,
+    "p": 0.6950070280475549,
     "p_bonferroni": 1.0
    },
    {
@@ -2107,7 +2199,7 @@
     "kind": "flag",
     "n_flagged/n": 1494,
     "effect(pts or rho)": 0.012977253711962379,
-    "p": 0.7120877120930627,
+    "p": 0.7120877120930625,
     "p_bonferroni": 1.0
    },
    {
@@ -2115,7 +2207,7 @@
     "kind": "corr",
     "n_flagged/n": 6190,
     "effect(pts or rho)": 0.004055421477515574,
-    "p": 0.7497238914703016,
+    "p": 0.7497238914703019,
     "p_bonferroni": 1.0
    },
    {
@@ -2123,7 +2215,7 @@
     "kind": "corr",
     "n_flagged/n": 6190,
     "effect(pts or rho)": -0.003731294901244067,
-    "p": 0.7691345311826305,
+    "p": 0.7691345311826306,
     "p_bonferroni": 1.0
    },
    {
@@ -2131,7 +2223,7 @@
     "kind": "corr",
     "n_flagged/n": 6158,
     "effect(pts or rho)": 0.0037166589698868274,
-    "p": 0.7705933164254953,
+    "p": 0.7705933164254952,
     "p_bonferroni": 1.0
    },
    {
@@ -2139,7 +2231,7 @@
     "kind": "flag",
     "n_flagged/n": 670,
     "effect(pts or rho)": -0.013673205915523935,
-    "p": 0.7767360476028333,
+    "p": 0.7767360476028332,
     "p_bonferroni": 1.0
    },
    {
@@ -2155,7 +2247,7 @@
     "kind": "flag",
     "n_flagged/n": 428,
     "effect(pts or rho)": 0.013813890673628119,
-    "p": 0.8150243377594147,
+    "p": 0.8150243377594145,
     "p_bonferroni": 1.0
    },
    {
@@ -2163,7 +2255,7 @@
     "kind": "corr",
     "n_flagged/n": 4387,
     "effect(pts or rho)": 0.003512016085119349,
-    "p": 0.8161102206741645,
+    "p": 0.8161102206741644,
     "p_bonferroni": 1.0
    },
    {
@@ -2171,7 +2263,7 @@
     "kind": "corr",
     "n_flagged/n": 2770,
     "effect(pts or rho)": 0.0044078321723940005,
-    "p": 0.8166280311478009,
+    "p": 0.816628031147801,
     "p_bonferroni": 1.0
    },
    {
@@ -2179,7 +2271,7 @@
     "kind": "flag",
     "n_flagged/n": 1014,
     "effect(pts or rho)": 0.006229001250035001,
-    "p": 0.8796562457654677,
+    "p": 0.8796562457654676,
     "p_bonferroni": 1.0
    },
    {
@@ -2187,7 +2279,7 @@
     "kind": "corr",
     "n_flagged/n": 5742,
     "effect(pts or rho)": -0.001693603646020966,
-    "p": 0.8979063128742472,
+    "p": 0.897906312874247,
     "p_bonferroni": 1.0
    }
   ]

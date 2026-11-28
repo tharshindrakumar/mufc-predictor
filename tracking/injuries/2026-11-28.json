@@ -279,7 +279,7 @@
 "selected_pct": 4.0
 },
 {
-"team": "Coventry City",
+"team": "Coventry",
 "player": "Woolfenden",
 "status": "i",
 "chance": 0,
@@ -288,7 +288,7 @@
 "selected_pct": 0.1
 },
 {
-"team": "Coventry City",
+"team": "Coventry",
 "player": "Amenda",
 "status": "i",
 "chance": 0,
@@ -297,7 +297,7 @@
 "selected_pct": 0.4
 },
 {
-"team": "Coventry City",
+"team": "Coventry",
 "player": "Mason-Clark",
 "status": "d",
 "chance": 75,
@@ -306,7 +306,7 @@
 "selected_pct": 0.1
 },
 {
-"team": "Coventry City",
+"team": "Coventry",
 "player": "Eccles",
 "status": "i",
 "chance": 0,
@@ -315,7 +315,7 @@
 "selected_pct": 0.0
 },
 {
-"team": "Coventry City",
+"team": "Coventry",
 "player": "Wright",
 "status": "i",
 "chance": 0,
@@ -324,7 +324,7 @@
 "selected_pct": 0.1
 },
 {
-"team": "Coventry City",
+"team": "Coventry",
 "player": "Awoniyi",
 "status": "i",
 "chance": 0,
@@ -333,7 +333,7 @@
 "selected_pct": 0.3
 },
 {
-"team": "Coventry City",
+"team": "Coventry",
 "player": "Yirenkyi",
 "status": "d",
 "chance": 75,
@@ -423,7 +423,7 @@
 "selected_pct": 0.2
 },
 {
-"team": "Hull City",
+"team": "Hull",
 "player": "Iroegbunam",
 "status": "i",
 "chance": 0,
@@ -432,7 +432,7 @@
 "selected_pct": 0.1
 },
 {
-"team": "Hull City",
+"team": "Hull",
 "player": "Hughes",
 "status": "d",
 "chance": 50,
@@ -441,7 +441,7 @@
 "selected_pct": 0.1
 },
 {
-"team": "Hull City",
+"team": "Hull",
 "player": "Matazo",
 "status": "i",
 "chance": 0,
@@ -450,7 +450,7 @@
 "selected_pct": 0.0
 },
 {
-"team": "Hull City",
+"team": "Hull",
 "player": "Gyabi",
 "status": "d",
 "chance": 75,
@@ -459,7 +459,7 @@
 "selected_pct": 0.0
 },
 {
-"team": "Hull City",
+"team": "Hull",
 "player": "Gelhardt",
 "status": "i",
 "chance": 0,
@@ -468,7 +468,7 @@
 "selected_pct": 0.0
 },
 {
-"team": "Hull City",
+"team": "Hull",
 "player": "Targett",
 "status": "i",
 "chance": 0,
@@ -477,7 +477,7 @@
 "selected_pct": 1.0
 },
 {
-"team": "Hull City",
+"team": "Hull",
 "player": "Morita",
 "status": "i",
 "chance": 0,
@@ -486,7 +486,7 @@
 "selected_pct": 0.0
 },
 {
-"team": "Hull City",
+"team": "Hull",
 "player": "Ansah",
 "status": "d",
 "chance": 50,
