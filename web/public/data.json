@@ -27,7 +27,7 @@
   "noRedRight": 0,
   "matches": []
  },
- "generated": "2026-11-28T13:29",
+ "generated": "2026-11-29T00:36",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -46,204 +46,6 @@
  ],
  "snapshotDate": "2026-11-28",
  "fixtures": [
-  {
-   "ctx": {
-    "home": {
-     "mgr_days": 158.0,
-     "mgr_n": 11.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 1.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": -0.065,
-     "unbeaten": 0.0,
-     "winless": 5.0,
-     "h2h_last_gd": 0.0,
-     "bogey": null
-    },
-    "away": {
-     "mgr_days": 1488.0,
-     "mgr_n": 150.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 4.0,
-     "post_break": 0.0,
-     "park_gap": 0.011,
-     "unbeaten": 7.0,
-     "winless": 3.0,
-     "h2h_last_gd": 0.0,
-     "bogey": null
-    },
-    "tags": {
-     "home": [
-      "deep_block",
-      "counter",
-      "physical",
-      "leaky",
-      "open_games",
-      "card_prone"
-     ],
-     "away": [
-      "physical",
-      "fast_starter",
-      "card_prone"
-     ]
-    }
-   },
-   "home": "Ipswich",
-   "away": "Aston Villa",
-   "date": "2026-11-28",
-   "gw": 12,
-   "p": [
-    0.2225,
-    0.2369,
-    0.5405
-   ],
-   "lambdaHome": 1.257607755587087,
-   "lambdaAway": 2.047182079191268,
-   "elo": [
-    1365.0995125157856,
-    1548.4513629741805
-   ]
-  },
-  {
-   "ctx": {
-    "home": {
-     "mgr_days": 1243.0,
-     "mgr_n": 49.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 1.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": 0.069,
-     "unbeaten": 2.0,
-     "winless": 0.0,
-     "h2h_last_gd": null,
-     "bogey": null
-    },
-    "away": {
-     "mgr_days": 730.0,
-     "mgr_n": 11.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 1.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": null,
-     "unbeaten": 1.0,
-     "winless": 0.0,
-     "h2h_last_gd": null,
-     "bogey": null
-    },
-    "tags": {
-     "home": [
-      "physical",
-      "cagey",
-      "card_prone"
-     ],
-     "away": [
-      "deep_block",
-      "open_games"
-     ]
-    }
-   },
-   "home": "Leeds",
-   "away": "Coventry",
-   "date": "2026-11-28",
-   "gw": 12,
-   "p": [
-    0.5701,
-    0.2218,
-    0.208
-   ],
-   "lambdaHome": 1.975767336160345,
-   "lambdaAway": 1.1092159745670809,
-   "elo": [
-    1527.9975758094076,
-    1433.7854741493475
-   ]
-  },
-  {
-   "ctx": {
-    "home": {
-     "mgr_days": 10.0,
-     "mgr_n": 1.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 1.0,
-     "eu_away_last3": 1.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": -0.015,
-     "unbeaten": 0.0,
-     "winless": 9.0,
-     "h2h_last_gd": 1.0,
-     "bogey": 0.08
-    },
-    "away": {
-     "mgr_days": 519.0,
-     "mgr_n": 49.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 1.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 5.0,
-     "post_break": 0.0,
-     "park_gap": 0.067,
-     "unbeaten": 1.0,
-     "winless": 0.0,
-     "h2h_last_gd": -1.0,
-     "bogey": -0.08
-    },
-    "tags": {
-     "home": [
-      "dominant",
-      "shot_heavy",
-      "physical",
-      "set_pieces",
-      "leaky",
-      "open_games",
-      "late_finisher",
-      "card_prone"
-     ],
-     "away": [
-      "clinical",
-      "physical",
-      "fast_starter",
-      "late_finisher",
-      "card_prone"
-     ]
-    }
-   },
-   "home": "Man United",
-   "away": "Brentford",
-   "date": "2026-11-28",
-   "gw": 12,
-   "p": [
-    0.4136,
-    0.2766,
-    0.3097
-   ],
-   "lambdaHome": 1.6011431879362552,
-   "lambdaAway": 1.5139857664385385,
-   "elo": [
-    1519.1793045181862,
-    1554.093112324124
-   ]
-  },
   {
    "ctx": {
     "home": {
@@ -304,8 +106,8 @@
     0.225,
     0.2793
    ],
-   "lambdaHome": 1.4820468538282126,
-   "lambdaAway": 0.9968450895919183,
+   "lambdaHome": 1.4820773587651448,
+   "lambdaAway": 0.9968212846842699,
    "elo": [
     1711.6171919761289,
     1661.4984607983909
@@ -374,8 +176,8 @@
     0.2214,
     0.1974
    ],
-   "lambdaHome": 1.8809487341924382,
-   "lambdaAway": 1.26462266697761,
+   "lambdaHome": 1.8809828696342294,
+   "lambdaAway": 1.2646030286846184,
    "elo": [
     1592.5944827693704,
     1502.181969482434
@@ -438,8 +240,8 @@
     0.288,
     0.3072
    ],
-   "lambdaHome": 0.9105628977211649,
-   "lambdaAway": 1.1614927992393305,
+   "lambdaHome": 0.910766269145032,
+   "lambdaAway": 1.1614539267407746,
    "elo": [
     1421.684139027673,
     1438.8608510567797
@@ -507,8 +309,8 @@
     0.2606,
     0.4855
    ],
-   "lambdaHome": 1.0512446552663788,
-   "lambdaAway": 1.518973774810314,
+   "lambdaHome": 1.0512264513599385,
+   "lambdaAway": 1.5189798925145304,
    "elo": [
     1500.8396162044442,
     1615.7557779767876
@@ -574,8 +376,8 @@
     0.2807,
     0.3456
    ],
-   "lambdaHome": 1.3134377467261114,
-   "lambdaAway": 1.261819146724227,
+   "lambdaHome": 1.3133810634676728,
+   "lambdaAway": 1.2618147765604473,
    "elo": [
     1495.6659812317937,
     1584.623433026984
@@ -641,15 +443,58 @@
     0.2733,
     0.3906
    ],
-   "lambdaHome": 1.1687756652356291,
-   "lambdaAway": 1.147327002221784,
+   "lambdaHome": 1.1687947841570778,
+   "lambdaAway": 1.147315771692155,
    "elo": [
     1444.240788547132,
     1476.5191512188408
    ]
   },
   {
-   "ctx": null,
+   "ctx": {
+    "home": {
+     "mgr_days": 733.0,
+     "mgr_n": 12.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 2.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 3.0,
+     "post_break": 0.0,
+     "park_gap": null,
+     "unbeaten": 1.0,
+     "winless": 0.0,
+     "h2h_last_gd": null,
+     "bogey": null
+    },
+    "away": {
+     "mgr_days": 161.0,
+     "mgr_n": 12.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 2.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 3.0,
+     "post_break": 0.0,
+     "park_gap": -0.065,
+     "unbeaten": 0.0,
+     "winless": 5.0,
+     "h2h_last_gd": null,
+     "bogey": null
+    },
+    "tags": {
+     "home": [
+      "deep_block",
+      "open_games"
+     ],
+     "away": [
+      "deep_block",
+      "open_games"
+     ]
+    }
+   },
    "home": "Coventry",
    "away": "Ipswich",
    "date": "2026-12-01",
@@ -659,15 +504,57 @@
     0.2459,
     0.2413
    ],
-   "lambdaHome": 2.1744051257298995,
-   "lambdaAway": 1.4440625981865374,
+   "lambdaHome": 2.174227120897715,
+   "lambdaAway": 1.444100652349498,
    "elo": [
     1433.7854741493475,
     1365.0995125157856
    ]
   },
   {
-   "ctx": null,
+   "ctx": {
+    "home": {
+     "mgr_days": 1492.0,
+     "mgr_n": 151.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 3.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 4.0,
+     "post_break": 0.0,
+     "park_gap": 0.011,
+     "unbeaten": 7.0,
+     "winless": 3.0,
+     "h2h_last_gd": -1.0,
+     "bogey": 0.133
+    },
+    "away": {
+     "mgr_days": 690.0,
+     "mgr_n": 69.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 2.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 3.0,
+     "post_break": 0.0,
+     "park_gap": -0.013,
+     "unbeaten": 0.0,
+     "winless": 1.0,
+     "h2h_last_gd": 1.0,
+     "bogey": -0.133
+    },
+    "tags": {
+     "home": [
+      "shot_heavy",
+      "fast_starter"
+     ],
+     "away": [
+      "cagey"
+     ]
+    }
+   },
    "home": "Aston Villa",
    "away": "Everton",
    "date": "2026-12-02",
@@ -677,15 +564,68 @@
     0.2381,
     0.2291
    ],
-   "lambdaHome": 1.5195381093943225,
-   "lambdaAway": 0.9962474894325342,
+   "lambdaHome": 1.5195890957481961,
+   "lambdaAway": 0.9961935956618841,
    "elo": [
     1548.4513629741805,
     1500.8396162044442
    ]
   },
   {
-   "ctx": null,
+   "ctx": {
+    "home": {
+     "mgr_days": 182.0,
+     "mgr_n": 12.0,
+     "games_7d_all": 2.0,
+     "games_14d_all": 3.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 3.0,
+     "post_break": 0.0,
+     "park_gap": -0.004,
+     "unbeaten": 5.0,
+     "winless": 0.0,
+     "h2h_last_gd": 0.0,
+     "bogey": 0.054
+    },
+    "away": {
+     "mgr_days": 884.0,
+     "mgr_n": 88.0,
+     "games_7d_all": 2.0,
+     "games_14d_all": 3.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 3.0,
+     "post_break": 0.0,
+     "park_gap": 0.022,
+     "unbeaten": 0.0,
+     "winless": 1.0,
+     "h2h_last_gd": 0.0,
+     "bogey": -0.054
+    },
+    "tags": {
+     "home": [
+      "dominant",
+      "shot_heavy",
+      "physical",
+      "open_games",
+      "fast_starter",
+      "card_prone"
+     ],
+     "away": [
+      "dominant",
+      "shot_heavy",
+      "clinical",
+      "physical",
+      "tight",
+      "fast_starter",
+      "late_finisher",
+      "card_prone"
+     ]
+    }
+   },
    "home": "Bournemouth",
    "away": "Brighton",
    "date": "2026-12-02",
@@ -695,15 +635,64 @@
     0.242,
     0.3556
    ],
-   "lambdaHome": 1.4524060552060964,
-   "lambdaAway": 1.4545497729993764,
+   "lambdaHome": 1.452414268839303,
+   "lambdaAway": 1.454510301749692,
    "elo": [
     1584.623433026984,
     1592.5944827693704
    ]
   },
   {
-   "ctx": null,
+   "ctx": {
+    "home": {
+     "mgr_days": 523.0,
+     "mgr_n": 50.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 2.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 4.0,
+     "post_break": 0.0,
+     "park_gap": 0.067,
+     "unbeaten": 1.0,
+     "winless": 0.0,
+     "h2h_last_gd": 0.0,
+     "bogey": -0.033
+    },
+    "away": {
+     "mgr_days": 2539.0,
+     "mgr_n": 200.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 3.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 3.0,
+     "post_break": 0.0,
+     "park_gap": 0.1,
+     "unbeaten": 6.0,
+     "winless": 1.0,
+     "h2h_last_gd": 0.0,
+     "bogey": 0.033
+    },
+    "tags": {
+     "home": [
+      "deep_block",
+      "clinical",
+      "counter",
+      "physical",
+      "late_finisher",
+      "card_prone"
+     ],
+     "away": [
+      "shot_heavy",
+      "tight",
+      "cagey",
+      "late_finisher"
+     ]
+    }
+   },
    "home": "Brentford",
    "away": "Arsenal",
    "date": "2026-12-02",
@@ -713,15 +702,63 @@
     0.2464,
     0.5321
    ],
-   "lambdaHome": 0.9618256281708102,
-   "lambdaAway": 1.5765587962591212,
+   "lambdaHome": 0.9618399302433722,
+   "lambdaAway": 1.5764954064299956,
    "elo": [
     1554.093112324124,
     1711.6171919761289
    ]
   },
   {
-   "ctx": null,
+   "ctx": {
+    "home": {
+     "mgr_days": 154.0,
+     "mgr_n": 11.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 11.0,
+     "post_break": 0.0,
+     "park_gap": 0.078,
+     "unbeaten": 0.0,
+     "winless": 2.0,
+     "h2h_last_gd": 2.0,
+     "bogey": 0.092
+    },
+    "away": {
+     "mgr_days": 16.0,
+     "mgr_n": 2.0,
+     "games_7d_all": 2.0,
+     "games_14d_all": 3.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 3.0,
+     "post_break": 0.0,
+     "park_gap": 0.023,
+     "unbeaten": 0.0,
+     "winless": 5.0,
+     "h2h_last_gd": -2.0,
+     "bogey": -0.092
+    },
+    "tags": {
+     "home": [
+      "clinical",
+      "leaky",
+      "open_games",
+      "fast_starter",
+      "late_finisher",
+      "card_prone"
+     ],
+     "away": [
+      "deep_block",
+      "leaky",
+      "open_games"
+     ]
+    }
+   },
    "home": "Chelsea",
    "away": "Crystal Palace",
    "date": "2026-12-02",
@@ -731,15 +768,64 @@
     0.2383,
     0.1996
    ],
-   "lambdaHome": 2.007644093666503,
-   "lambdaAway": 1.1186518713386306,
+   "lambdaHome": 2.007724636891981,
+   "lambdaAway": 1.1186248983985358,
    "elo": [
     1509.5135814595014,
     1421.684139027673
    ]
   },
   {
-   "ctx": null,
+   "ctx": {
+    "home": {
+     "mgr_days": 549.0,
+     "mgr_n": 12.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 2.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 3.0,
+     "post_break": 0.0,
+     "park_gap": -0.076,
+     "unbeaten": 1.0,
+     "winless": 0.0,
+     "h2h_last_gd": null,
+     "bogey": null
+    },
+    "away": {
+     "mgr_days": 149.0,
+     "mgr_n": 11.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 11.0,
+     "post_break": 0.0,
+     "park_gap": 0.045,
+     "unbeaten": 0.0,
+     "winless": 1.0,
+     "h2h_last_gd": null,
+     "bogey": null
+    },
+    "tags": {
+     "home": [
+      "deep_block",
+      "physical",
+      "leaky",
+      "cagey",
+      "card_prone"
+     ],
+     "away": [
+      "dominant",
+      "shot_heavy",
+      "physical",
+      "cagey",
+      "card_prone"
+     ]
+    }
+   },
    "home": "Hull",
    "away": "Nott'm Forest",
    "date": "2026-12-02",
@@ -749,15 +835,66 @@
     0.2667,
     0.3537
    ],
-   "lambdaHome": 1.2027659595401254,
-   "lambdaAway": 0.7704624510901114,
+   "lambdaHome": 1.202763275774096,
+   "lambdaAway": 0.7705963076741432,
    "elo": [
     1438.8608510567797,
     1486.0463817418104
    ]
   },
   {
-   "ctx": null,
+   "ctx": {
+    "home": {
+     "mgr_days": 181.0,
+     "mgr_n": 12.0,
+     "games_7d_all": 2.0,
+     "games_14d_all": 3.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 3.0,
+     "post_break": 0.0,
+     "park_gap": -0.017,
+     "unbeaten": 2.0,
+     "winless": 0.0,
+     "h2h_last_gd": 1.0,
+     "bogey": 0.051
+    },
+    "away": {
+     "mgr_days": 884.0,
+     "mgr_n": 50.0,
+     "games_7d_all": 2.0,
+     "games_14d_all": 3.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 3.0,
+     "post_break": 0.0,
+     "park_gap": 0.041,
+     "unbeaten": 2.0,
+     "winless": 1.0,
+     "h2h_last_gd": -1.0,
+     "bogey": -0.051
+    },
+    "tags": {
+     "home": [
+      "dominant",
+      "shot_heavy",
+      "physical",
+      "set_pieces",
+      "tight",
+      "cagey",
+      "fast_starter",
+      "card_prone"
+     ],
+     "away": [
+      "deep_block",
+      "physical",
+      "cagey",
+      "card_prone"
+     ]
+    }
+   },
    "home": "Liverpool",
    "away": "Sunderland",
    "date": "2026-12-02",
@@ -767,15 +904,62 @@
     0.2045,
     0.1106
    ],
-   "lambdaHome": 1.8958544037012082,
-   "lambdaAway": 0.7728421605699477,
+   "lambdaHome": 1.895954254453914,
+   "lambdaAway": 0.7728271007417936,
    "elo": [
     1615.7557779767876,
     1444.240788547132
    ]
   },
   {
-   "ctx": null,
+   "ctx": {
+    "home": {
+     "mgr_days": 156.0,
+     "mgr_n": 12.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 3.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 3.0,
+     "post_break": 0.0,
+     "park_gap": 0.037,
+     "unbeaten": 1.0,
+     "winless": 4.0,
+     "h2h_last_gd": 1.0,
+     "bogey": -0.012
+    },
+    "away": {
+     "mgr_days": 1247.0,
+     "mgr_n": 50.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 2.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 4.0,
+     "post_break": 0.0,
+     "park_gap": 0.069,
+     "unbeaten": 2.0,
+     "winless": 0.0,
+     "h2h_last_gd": -1.0,
+     "bogey": 0.012
+    },
+    "tags": {
+     "home": [
+      "dominant",
+      "shot_heavy",
+      "set_pieces",
+      "open_games",
+      "late_finisher"
+     ],
+     "away": [
+      "physical",
+      "cagey",
+      "card_prone"
+     ]
+    }
+   },
    "home": "Man City",
    "away": "Leeds",
    "date": "2026-12-02",
@@ -785,15 +969,63 @@
     0.2276,
     0.1363
    ],
-   "lambdaHome": 2.0396793708370895,
-   "lambdaAway": 0.87748670519907,
+   "lambdaHome": 2.0396931186917153,
+   "lambdaAway": 0.8775052346217673,
    "elo": [
     1661.4984607983909,
     1527.9975758094076
    ]
   },
   {
-   "ctx": null,
+   "ctx": {
+    "home": {
+     "mgr_days": 119.0,
+     "mgr_n": 12.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 2.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 3.0,
+     "post_break": 0.0,
+     "park_gap": -0.052,
+     "unbeaten": 2.0,
+     "winless": 3.0,
+     "h2h_last_gd": 1.0,
+     "bogey": 0.044
+    },
+    "away": {
+     "mgr_days": 14.0,
+     "mgr_n": 2.0,
+     "games_7d_all": 2.0,
+     "games_14d_all": 3.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 4.0,
+     "post_break": 0.0,
+     "park_gap": -0.015,
+     "unbeaten": 0.0,
+     "winless": 9.0,
+     "h2h_last_gd": -1.0,
+     "bogey": -0.044
+    },
+    "tags": {
+     "home": [
+      "physical",
+      "open_games",
+      "card_prone"
+     ],
+     "away": [
+      "shot_heavy",
+      "physical",
+      "set_pieces",
+      "leaky",
+      "open_games",
+      "card_prone"
+     ]
+    }
+   },
    "home": "Newcastle",
    "away": "Man United",
    "date": "2026-12-02",
@@ -803,15 +1035,65 @@
     0.2254,
     0.2724
    ],
-   "lambdaHome": 1.84696253062319,
-   "lambdaAway": 1.4117691138982529,
+   "lambdaHome": 1.847001061860145,
+   "lambdaAway": 1.4117517286098273,
    "elo": [
     1502.181969482434,
     1519.1793045181862
    ]
   },
   {
-   "ctx": null,
+   "ctx": {
+    "home": {
+     "mgr_days": 247.0,
+     "mgr_n": 19.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 2.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 4.0,
+     "post_break": 0.0,
+     "park_gap": 0.068,
+     "unbeaten": 1.0,
+     "winless": 0.0,
+     "h2h_last_gd": -1.0,
+     "bogey": 0.038
+    },
+    "away": {
+     "mgr_days": 148.0,
+     "mgr_n": 12.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 2.0,
+     "eu_next4": 0.0,
+     "eu_last3": 0.0,
+     "eu_away_last3": 0.0,
+     "rest_all": 4.0,
+     "post_break": 0.0,
+     "park_gap": 0.119,
+     "unbeaten": 5.0,
+     "winless": 3.0,
+     "h2h_last_gd": 1.0,
+     "bogey": -0.038
+    },
+    "tags": {
+     "home": [
+      "dominant",
+      "shot_heavy",
+      "physical",
+      "set_pieces",
+      "tight",
+      "cagey",
+      "late_finisher"
+     ],
+     "away": [
+      "set_pieces",
+      "tight",
+      "cagey",
+      "card_prone"
+     ]
+    }
+   },
    "home": "Tottenham",
    "away": "Fulham",
    "date": "2026-12-03",
@@ -821,8 +1103,8 @@
     0.2611,
     0.315
    ],
-   "lambdaHome": 1.4045428890511964,
-   "lambdaAway": 1.166349396450832,
+   "lambdaHome": 1.4045287860837241,
+   "lambdaAway": 1.1663077146269965,
    "elo": [
     1476.5191512188408,
     1495.6659812317937
@@ -839,8 +1121,8 @@
     0.2193,
     0.1695
    ],
-   "lambdaHome": 1.8781062175146102,
-   "lambdaAway": 1.0564440950356846,
+   "lambdaHome": 1.8781480879334067,
+   "lambdaAway": 1.056397785842578,
    "elo": [
     1548.4513629741805,
     1421.684139027673
@@ -857,8 +1139,8 @@
     0.2365,
     0.1804
    ],
-   "lambdaHome": 1.1364726840197776,
-   "lambdaAway": 1.0039622988059713,
+   "lambdaHome": 1.1367412825471244,
+   "lambdaAway": 1.0038926550377054,
    "elo": [
     1584.623433026984,
     1438.8608510567797
@@ -875,8 +1157,8 @@
     0.2315,
     0.4965
    ],
-   "lambdaHome": 1.2889230904149978,
-   "lambdaAway": 1.7314757872478566,
+   "lambdaHome": 1.288969031184334,
+   "lambdaAway": 1.731411336143365,
    "elo": [
     1554.093112324124,
     1661.4984607983909
@@ -893,8 +1175,8 @@
     0.2529,
     0.3928
    ],
-   "lambdaHome": 1.5128160805098216,
-   "lambdaAway": 1.7297365437648435,
+   "lambdaHome": 1.512860165365541,
+   "lambdaAway": 1.7297216826811461,
    "elo": [
     1509.5135814595014,
     1615.7557779767876
@@ -911,8 +1193,8 @@
     0.2074,
     0.1442
    ],
-   "lambdaHome": 2.1555525341023563,
-   "lambdaAway": 0.9792516998722348,
+   "lambdaHome": 2.155813358439384,
+   "lambdaAway": 0.97931411425478,
    "elo": [
     1527.9975758094076,
     1365.0995125157856
@@ -929,8 +1211,8 @@
     0.2291,
     0.191
    ],
-   "lambdaHome": 2.282745454785228,
-   "lambdaAway": 1.2668553694108966,
+   "lambdaHome": 2.2827031987955615,
+   "lambdaAway": 1.266618065198211,
    "elo": [
     1519.1793045181862,
     1433.7854741493475
@@ -947,8 +1229,8 @@
     0.2491,
     0.4408
    ],
-   "lambdaHome": 1.199748950866937,
-   "lambdaAway": 1.4301528611218557,
+   "lambdaHome": 1.1997126407225558,
+   "lambdaAway": 1.4301719220634581,
    "elo": [
     1486.0463817418104,
     1592.5944827693704
@@ -965,8 +1247,8 @@
     0.2727,
     0.3334
    ],
-   "lambdaHome": 1.1616589248285756,
-   "lambdaAway": 1.0089977670552932,
+   "lambdaHome": 1.1616588732390483,
+   "lambdaAway": 1.0089748932253195,
    "elo": [
     1500.8396162044442,
     1495.6659812317937
@@ -983,8 +1265,8 @@
     0.2477,
     0.2125
    ],
-   "lambdaHome": 1.6234981129985258,
-   "lambdaAway": 0.9408725589076654,
+   "lambdaHome": 1.6235884324389922,
+   "lambdaAway": 0.9408482815563112,
    "elo": [
     1502.181969482434,
     1444.240788547132
@@ -1001,8 +1283,8 @@
     0.2477,
     0.5581
    ],
-   "lambdaHome": 0.8292167462269091,
-   "lambdaAway": 1.7268079314917852,
+   "lambdaHome": 0.8291893290546581,
+   "lambdaAway": 1.7267873050457392,
    "elo": [
     1476.5191512188408,
     1711.6171919761289
@@ -1010,8 +1292,8 @@
   }
  ],
  "dc": {
-  "rho": -0.06423011794600922,
-  "homeAdv": 0.1975844850689548,
+  "rho": -0.06422577237982043,
+  "homeAdv": 0.19761116046390156,
   "xi": 0.0019,
   "years": 5
  },
@@ -5964,9 +6246,9 @@
      ],
      "score": null,
      "market": [
-      0.6499184929352039,
-      0.2150878831978745,
-      0.13499362386692162
+      0.6498798528070803,
+      0.21308201372615146,
+      0.1370381334667683
      ]
     },
     {
@@ -5980,9 +6262,9 @@
      ],
      "score": null,
      "market": [
-      0.4149686587700045,
-      0.25199030984062404,
-      0.3330410313893715
+      0.41834904404911427,
+      0.25450636586142417,
+      0.32714459008946173
      ]
     },
     {
@@ -6060,9 +6342,9 @@
      ],
      "score": null,
      "market": [
-      0.3404753486251237,
-      0.275009402970572,
-      0.3845152484043043
+      0.3418081333866785,
+      0.2751108224250335,
+      0.38308104418828803
      ]
     },
     {
@@ -6225,9 +6507,9 @@
      ],
      "score": null,
      "market": [
-      0.36731006039013353,
-      0.24871234168877326,
-      0.3839775979210933
+      0.36707537821093444,
+      0.24918451311559725,
+      0.3837401086734683
      ]
     },
     {
@@ -6520,12 +6802,12 @@
    {
     "tag": "clinical",
     "label": "Clinical finishing",
-    "n": 193,
-    "w": 0.47150259067357514,
-    "d": 0.23834196891191708,
-    "l": 0.29015544041450775,
-    "pts": 1.6528497409326426,
-    "exp": 1.611380805400141
+    "n": 194,
+    "w": 0.4690721649484536,
+    "d": 0.23711340206185566,
+    "l": 0.29381443298969073,
+    "pts": 1.6443298969072164,
+    "exp": 1.6110323311492754
    },
    {
     "tag": "counter",
