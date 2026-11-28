@@ -18,7 +18,13 @@ NAMES = dict(travel_km="Travel distance", wind="Wind speed", temp="Temperature",
              ref_homewin="Referee home-win rate", h_elo="Home Elo", a_elo="Away Elo", a_pi="Away pi-rating", h_pi="Home pi-rating", hour="Kickoff hour",
              dow="Day of week", month="Month", game_w="Game-release window", game_window="Game-release window", evening_ko="Evening kickoff",
              home_short_rest="Home side short rest", away_short_rest="Away side short rest", rainy="Rainy day", windy="Windy day", cold="Cold day",
-             xmas="Christmas period", derby="Local derby", d_rest="Rest-day gap", d_games_14d="Fixture-load gap", d_elo="Elo gap")
+             xmas="Christmas period", derby="Local derby", d_rest="Rest-day gap", d_games_14d="Fixture-load gap", d_elo="Elo gap",
+             home_new_mgr="Home side: new manager (45 days)", away_new_mgr="Away side: new manager (45 days)", home_long_mgr="Home manager 4+ years in post", away_long_mgr="Away manager 4+ years in post",
+             home_euro_soon="Home side has Europe within 4 days", away_euro_soon="Away side has Europe within 4 days", home_euro_trip="Home side just back from a European away trip",
+             away_euro_trip="Away side just back from a European away trip", home_post_break="Home side back from an international break", away_post_break="Away side back from an international break",
+             home_vs_lowblock="Home side faces a low block", home_lowblock_struggler="Home side vs low block, usually struggles", home_revenge="Home side revenge game", away_revenge="Away side revenge game",
+             fullmoon="Full moon", fri13="Friday the 13th", clock_change="Clock-change weekend", h_bogey="Home side's bogey-team record", h_unbeaten="Home side unbeaten run", a_unbeaten="Away side unbeaten run",
+             h_winless="Home side winless run", a_winless="Away side winless run", d_games_7d_all="Games in 7 days gap (incl. Europe)")
 MODELS = dict(prior="Always guess the average", mkt="Bookmaker odds", ratings="Elo + pi-ratings", logit="Logistic regression", gbm="Gradient boosting",
               dc="Dixon-Coles", **{"logit+mkt": "Logit + odds", "gbm+mkt": "Boosting + odds"}, ens_nomkt="Our ensemble (no odds)", ens_mkt="Ensemble + odds")
 

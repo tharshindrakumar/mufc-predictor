@@ -29,7 +29,10 @@ def main():
                   f"{int(((dates > ref) & (dates <= ref + pd.Timedelta(days=4))).sum())} in next 4d")
     blocks += [nextgame.news_block("Manchester United", "Man United"), nextgame.news_block(opp(league), opp(league))]
     try:
-        import fpl_xg, odds_api, track
+        import europe, fpl_xg, managers, odds_api, track
+        for f in (managers.main, europe.main):
+            try: blocks.append(f"[{f()}]")
+            except Exception as ex: blocks.append(f"[{f.__module__} skipped: {type(ex).__name__}]")
         blocks.append(f"[{odds_api.main()}; fpl xg: {fpl_xg.main()} new matches]"); blocks.append(track.main())
     except Exception as ex: blocks.append(f"[tracker failed: {ex}]")   # never let the tracker break the briefing
     try:

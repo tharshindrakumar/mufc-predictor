@@ -1,7 +1,7 @@
 """Write the real model numbers the React app shows to web/public/data.json (and docs/quant/data.json if built). Run by run.py daily.
 Contains every upcoming logged fixture with its Dixon-Coles scoring rates, per-club extras, the backtest and the season records."""
 import datetime as dt, json
-import pandas as pd
+import numpy as np, pandas as pd
 import dc, features, track
 from config import *
 
@@ -36,7 +36,14 @@ def main():
     up = up if len(up) else log.sort_values("match_date").tail(10)
     m = dc.fit(df, max(up.match_date.min(), today)); lh, la = dc.lambdas(m, up.home.values, up.away.values)
     elo = pd.read_csv(DATA / "elo_now.csv", index_col=0).elo
-    fixtures = [dict(home=r.home, away=r.away, date=f"{r.match_date:%Y-%m-%d}", gw=None if pd.isna(r.gw) else int(r.gw), p=[float(r.p_h), float(r.p_d), float(r.p_a)],
+    ft = pd.read_csv(DATA / "features.csv", parse_dates=["Date"], low_memory=False) if (DATA / "features.csv").exists() else pd.DataFrame()
+    CTX = ["mgr_days", "mgr_n", "games_7d_all", "games_14d_all", "eu_next4", "eu_last3", "eu_away_last3", "rest_all", "post_break", "park_gap", "unbeaten", "winless", "h2h_last_gd", "bogey"]
+    def ctx(r):
+        q = ft[(ft.Date == r.match_date) & (ft.HomeTeam == r.home) & (ft.AwayTeam == r.away)] if len(ft) else ft
+        if not len(q): return None
+        q = q.iloc[0]; g = lambda p: {c: (None if pd.isna(q[f"{p}_{c}"]) else round(float(q[f"{p}_{c}"]), 3)) for c in CTX if f"{p}_{c}" in q}
+        return dict(home=g("h"), away=g("a"))
+    fixtures = [dict(ctx=ctx(r), home=r.home, away=r.away, date=f"{r.match_date:%Y-%m-%d}", gw=None if pd.isna(r.gw) else int(r.gw), p=[float(r.p_h), float(r.p_d), float(r.p_a)],
                      lambdaHome=float(lh[i]), lambdaAway=float(la[i]), elo=[float(elo.get(r.home, 0)), float(elo.get(r.away, 0))]) for i, r in enumerate(up.itertuples())]
 
     fxx = ROOT / "tracking/fpl_xg.csv"; z = pd.read_csv(fxx) if fxx.exists() else pd.DataFrame()
@@ -44,8 +51,15 @@ def main():
     snaps = sorted((ROOT / "tracking/injuries").glob("*.json")); inj = json.loads(snaps[-1].read_text()) if snaps else []
     fj = json.loads((ROOT / "tracking/formations.json").read_text()) if (ROOT / "tracking/formations.json").exists() else {}
     def avail(t):
-        r = sorted([x for x in inj if x["team"] == t], key=lambda x: -x["minutes"])[:8]
+        r = sorted([x for x in inj if x["team"] == t and x["status"] in ("i", "d", "s")], key=lambda x: -x["minutes"])[:8]
         return [dict(player=x["player"], status=x["status"], chance=x["chance"], news=x["news"]) for x in r]
+    def cards(t): return [dict(player=x["player"], yellows=x["yellows"], banAt=x["ban_at"]) for x in inj if x["team"] == t and x.get("risk")]
+    def rotation(t):
+        if not len(z): return None
+        q = z[(z.home == t) | (z.away == t)].sort_values("kickoff").tail(2)
+        if len(q) < 2: return None
+        xi = [{s.split(":")[0] for s in str(r.home_xi if r.home == t else r.away_xi).split(";")} for r in q.itertuples()]
+        return dict(changes=len(xi[1] - xi[0]), lastGw=int(q.iloc[-1].gw))
     def last(t):
         if not len(z): return None
         q = z[(z.home == t) | (z.away == t)].sort_values("kickoff")
@@ -53,14 +67,22 @@ def main():
         q = q.iloc[-1]; mine = q.home == t
         return dict(gw=int(q.gw), home=q.home, away=q.away, score=[int(q.home_goals), int(q.away_goals)], xg=[None if pd.isna(q.home_xg) else float(q.home_xg), None if pd.isna(q.away_xg) else float(q.away_xg)],
                     xi=[s.split(":")[0] for s in str(q.home_xi if mine else q.away_xi).split(";") if s])
-    clubs = {t: dict(colors=CLUB_COLORS.get(t, LEAGUE_COLORS), elo=float(elo.get(t, 0)), availability=avail(t), lastMatch=last(t)) for t in teams}
+    clubs = {t: dict(colors=CLUB_COLORS.get(t, LEAGUE_COLORS), elo=float(elo.get(t, 0)), availability=avail(t), cards=cards(t), rotation=rotation(t), lastMatch=last(t)) for t in teams}
     formations = {t: {"shape": DEFAULT_FORMATION, "source": "assumed", "note": "default shape, not a prediction", **fj.get(t, {})} for t in teams}
     nj = json.load(open(REPORTS / "niche.json")) if (REPORTS / "niche.json").exists() else None
+    def lowblock(team):
+        d = ft[ft.played & ((ft.HomeTeam == team) | (ft.AwayTeam == team))].copy() if len(ft) else ft
+        if not len(d): return None
+        home = d.HomeTeam == team; d["opp"] = np.where(home, d.a_park_10, d.h_park_10); pw = np.where(home, d.p_h, d.p_a); d["exp"] = 3 * pw + d.p_d
+        d["pts"] = np.where(d.FTHG == d.FTAG, 1, np.where((d.FTHG > d.FTAG) == home, 3, 0)); d = d[d.opp.notna() & d.exp.notna()]
+        rec = lambda m: (lambda x: dict(n=int(len(x)), w=float((x.pts == 3).mean()), d=float((x.pts == 1).mean()), l=float((x.pts == 0).mean()), pts=float(x.pts.mean()), exp=float(x.exp.mean())) if len(x) >= 8 else None)(d[m])
+        return dict(team=team, allLow=rec(d.opp > 0.10), allOther=rec(d.opp <= 0.10), sinceLow=rec((d.opp > 0.10) & (d.Season >= 2022)), sinceOther=rec((d.opp <= 0.10) & (d.Season >= 2022)), extreme=rec(d.opp > 0.25))
+    ab = json.load(open(REPORTS / "ablation.json")) if (REPORTS / "ablation.json").exists() else None
     bt = json.load(open(REPORTS / "backtest.json")); keep = ["prior", "mkt", "ratings", "logit", "gbm", "dc", "ens_nomkt"]
     out = dict(generated=dt.datetime.now().isoformat(timespec="minutes"), favourite=FAVOURITE, leagueColors=LEAGUE_COLORS, assumedColours=sorted(t for t, c in CLUB_COLORS.items() if c.get("src") != "wikipedia"), snapshotDate=snaps[-1].stem if snaps else None,
                fixtures=fixtures, dc=dict(rho=float(m["rho"]), homeAdv=float(m["home"]), xi=dc.XI, years=dc.YEARS), clubs=clubs, formations=formations,
                backtest=dict(n=bt["n"], seasons=bt["seasons"], models={k: bt["table"][k] for k in keep}, calibration=bt["calibration"], weights=bt["weights"]["nomkt"]),
-               gameweeks=gws, seasons=seasons, odd=None if nj is None else dict(n=nj["n_league"], tests=nj["league"]))
+               gameweeks=gws, seasons=seasons, favouriteLowBlock=lowblock(FAVOURITE), ablation=ab, bansRule=dict(target=inj[0]["ban_at"] if inj else None, nextGw=inj[0]["next_gw"] if inj else None), odd=None if nj is None else dict(n=nj["n_league"], tests=nj["league"]))
     for p in (ROOT / "web/public/data.json", ROOT / "docs/quant/data.json"):
         if p.parent.exists(): p.write_text(json.dumps(out, indent=1))
     return out
