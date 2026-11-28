@@ -70,3 +70,16 @@ export function exactAverage(G, homeClub, awayClub, sim) {
   });
   return { redGame: 1 - pNoRed, teams };
 }
+
+// The "average game" as a readable timeline: the likeliest score, each goal given to the likeliest scorer and assister, and the expected number of yellows to the most card-prone players.
+// Deterministic, so it is a summary of the averages, not a random draw. Minutes are evenly spread because there is no event-time data.
+export function typicalGame(agg, goals) {
+  const events = [];
+  agg.teams.forEach((t, side) => {
+    const top = (k, skip) => [...t.players].filter((p) => p.name !== skip).sort((a, b) => b[k] - a[k]);
+    const scorer = top("goal")[0], assister = top("assist", scorer?.name)[0];
+    for (let g = 0; g < goals[side]; g++) events.push({ min: Math.round((90 * (g + 1)) / (goals[side] + 1)) + (side ? 3 : 0), side, type: "goal", player: scorer.name, assist: t.unassisted < 0.5 ? assister.name : null });
+    top("yellow").slice(0, Math.round(t.yellows)).forEach((p, i) => events.push({ min: 30 + 22 * i + (side ? 7 : 0), side, type: "yellow", player: p.name }));
+  });
+  return { goals, events: events.sort((a, b) => a.min - b.min) };
+}

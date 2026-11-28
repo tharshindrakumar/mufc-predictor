@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { mulberry32, scenario, simulate, summary, wdl } from "./model";
-import { simulateGame, exactAverage } from "./sim";
+import { simulateGame, exactAverage, typicalGame } from "./sim";
 
 export const pct = (v, d = 1) => `${(v * 100).toFixed(d)}%`;
 const mixFg = (n) => `color-mix(in srgb, var(--s-fg) ${n}%, transparent)`;
@@ -317,6 +317,14 @@ export function Matchups({ data, sc, cls = "" }) {
 }
 
 /* Simulated match: scorers, assists and cards. A simulation, not a prediction. */
+const eventText = (e) => (e.type === "goal" ? `Goal, ${e.player}${e.assist ? ` (assist ${e.assist})` : " (no assist)"}` : e.type === "yellow" ? `Yellow card, ${e.player}` : `Red card, ${e.player}`);
+function Timeline({ game, home, away }) {
+  return (<>
+    <p className="f-n text-3xl md:text-4xl font-bold leading-tight mb-3" aria-live="polite" aria-atomic="true">{home} {game.goals[0]}-{game.goals[1]} {away}</p>
+    {game.events.length ? <ol className="f-n text-base space-y-1.5">{game.events.map((e, i) => <li key={i} className="flex gap-3"><span className="min-w-28">{e.side === 0 ? home : away}</span><span><b>{e.min}'</b> {eventText(e)}</span></li>)}</ol> : <p className="text-sm">Nothing happened.</p>}
+  </>);
+}
+
 export function MatchSim({ sc, cls = "" }) {
   const { fx, data, res } = sc, H = data.clubs[fx.home], A = data.clubs[fx.away], ok = !!(H?.squad?.length && A?.squad?.length && data.sim);
   const [seed, setSeed] = useState(0); // 0 = the average view; any other value = one simulated game
@@ -324,9 +332,9 @@ export function MatchSim({ sc, cls = "" }) {
   const agg = useMemo(() => (ok ? exactAverage(res.G, H, A, data.sim) : null), [res, ok, fx.home, fx.away]);
   const game = useMemo(() => (ok && seed ? simulateGame(res.G, H, A, data.sim, mulberry32(seed * 7919 + 13)) : null), [res, seed, ok, fx.home, fx.away]);
   if (!ok) return null;
-  const S = summary(res.G), [ph, pd, pa] = wdl(res.G), top = ph >= pd && ph >= pa ? ["h", `${fx.home} win`] : pa >= pd ? ["a", `${fx.away} win`] : ["d", "draw"], best = S.best[top[0]], pc = (v) => `${Math.round(v * 100)}%`;
+  const S = summary(res.G), [ph, pd, pa] = wdl(res.G), top = ph >= pd && ph >= pa ? ["h", `${fx.home} win`] : pa >= pd ? ["a", `${fx.away} win`] : ["d", "draw"], best = S.best[top[0]], pc = (v) => `${Math.round(v * 100)}%`, avg = typicalGame(agg, [best.i, best.j]);
   const bt = data.playerBacktest, skill = bt ? 1 - bt.scorer.brier / bt.scorer.brier_base : null;
-  const teams = [[fx.home, agg.teams[0]], [fx.away, agg.teams[1]]], line = (e) => `${e.min}' ${e.type === "goal" ? `Goal, ${e.player}${e.assist ? ` (assist ${e.assist})` : " (no assist)"}` : e.type === "yellow" ? `Yellow card, ${e.player}` : `Red card, ${e.player}`}`;
+  const teams = [[fx.home, agg.teams[0]], [fx.away, agg.teams[1]]];
   return (
     <section id="matchsim" aria-labelledby="matchsim-h" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
       <h2 id="matchsim-h" className="f-d text-2xl md:text-3xl">Simulated match: scorers, assists and cards</h2>
@@ -334,20 +342,10 @@ export function MatchSim({ sc, cls = "" }) {
       {bt && <p className="text-xs mb-4" style={{ color: mixFg(75) }}>Backtest, GW {bt.gameweeks[0]} to {bt.gameweeks.at(-1)}, {bt.player_matches.toLocaleString()} player-matches ({bt.goals} goals): scorer probabilities beat an even split across the lineup by {(skill * 100).toFixed(1)}% on Brier score ({bt.scorer.brier.toFixed(4)} v {bt.scorer.brier_base.toFixed(4)}), and averaged {pc(bt.scorer.mean_pred)} against {pc(bt.scorer.mean_actual)} actual. Card rates use position averages: individual card history did not beat them.</p>}
       <div className="grid md:grid-cols-2 gap-8">
         <div>
-          <h3 className="f-d text-xl mb-2">The average game <span className="f-n text-xs font-normal" style={{ color: mixFg(75) }}>(exact, over every possible game)</span></h3>
-          <p className="f-n text-3xl md:text-4xl font-bold leading-tight">{fx.home} {best.i}-{best.j} {fx.away}</p>
-          <p className="text-base mt-1 mb-4" style={{ color: mixFg(85) }}>Likeliest result: <b>{top[1]}</b> ({pc(Math.max(ph, pd, pa))}). That exact score: {pc(best.p)}.</p>
-          <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4 mb-4">
-            {teams.map(([name, t]) => { const by = (k) => [...t.players].sort((x, y) => y[k] - x[k])[0]; const g = by("goal"), a = by("assist"); return (
-              <div key={name}>
-                <p className="f-d text-lg">{name}</p>
-                <p className="text-sm" style={{ color: mixFg(75) }}>Likeliest scorer</p>
-                <p className="f-n text-xl font-bold">{g.name} <span className="font-normal text-base">{pc(g.goal)}</span></p>
-                <p className="text-sm mt-1" style={{ color: mixFg(75) }}>Likeliest assist</p>
-                <p className="f-n text-xl font-bold">{a.name} <span className="font-normal text-base">{pc(a.assist)}</span></p>
-              </div>); })}
-          </div>
-          <details className="border-t pt-3" style={{ borderColor: mixFg(25) }}>
+          <h3 className="f-d text-xl mb-2">The average game <span className="f-n text-xs font-normal" style={{ color: mixFg(75) }}>(likeliest score and likeliest players)</span></h3>
+          <Timeline game={avg} home={fx.home} away={fx.away} />
+          <p className="text-sm mt-3" style={{ color: mixFg(85) }}>Likeliest result: <b>{top[1]}</b> ({pc(Math.max(ph, pd, pa))}); that exact score {pc(best.p)}.</p>
+          <details className="border-t pt-3 mt-3" style={{ borderColor: mixFg(25) }}>
             <summary className="f-n text-sm cursor-pointer min-h-10 flex items-center">All percentages and cards (table)</summary>
             <p className="text-sm my-2">Expected goals {res.lh.toFixed(2)} v {res.la.toFixed(2)}. About {pc(Math.max(agg.teams[0].unassisted, agg.teams[1].unassisted) || 0)} of goals have no assist. Chance of a red card: {pc(agg.redGame)}.</p>
             {teams.map(([name, t]) => (
@@ -359,12 +357,9 @@ export function MatchSim({ sc, cls = "" }) {
           </details>
         </div>
         <div>
-          <h3 className="f-d text-lg mb-1">{game ? "One simulated game" : "See one possible game"}</h3>
-          {game ? (<>
-            <p className="f-n text-3xl md:text-4xl font-bold mb-2" aria-live="polite" aria-atomic="true">{fx.home} {game.goals[0]}-{game.goals[1]} {fx.away}</p>
-            {game.events.length ? <ol className="f-n text-base space-y-1.5 mb-3">{game.events.map((e, i) => <li key={i} className="flex gap-2"><span className="min-w-24" style={{ color: mixFg(75) }}>{e.side === 0 ? fx.home : fx.away}</span><span>{line(e)}</span></li>)}</ol> : <p className="text-sm mb-3">Nothing happened.</p>}
-          </>) : <p className="text-sm mb-3">One random game drawn from the same model, with a timeline of goals, assists and cards. Any single game is just one draw: the average on the left is the real output.</p>}
-          <div className="flex flex-wrap gap-2">
+          <h3 className="f-d text-xl mb-2">{game ? "One simulated game" : "See one possible game"}</h3>
+          {game ? <Timeline game={game} home={fx.home} away={fx.away} /> : <p className="text-sm mb-3">One random game drawn from the same model. Any single game is just one draw: the average on the left is the real output.</p>}
+          <div className="flex flex-wrap gap-2 mt-3">
             <button onClick={() => setSeed((s) => s + 1)} className="f-n text-xs border border-[var(--s-line)] px-4 py-2 min-h-10 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">{game ? "Simulate another game" : "Simulate one game"}</button>
             {game && <button onClick={() => setSeed(0)} className="f-n text-xs border border-[var(--s-line)] px-4 py-2 min-h-10 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">Back to the average</button>}
           </div>
