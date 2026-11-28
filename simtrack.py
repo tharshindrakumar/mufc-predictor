@@ -10,7 +10,8 @@ def node():
     return shutil.which("node") or next(iter(sorted(glob.glob(os.path.expanduser("~/.nvm/versions/node/*/bin/node")))[::-1]), None)   # launchd has a short PATH
 
 def freeze(today=None):
-    today = today or dt.date.today().isoformat(); n = node(); data = ROOT / "web/public/data.json"
+    now = dt.datetime.now(dt.timezone.utc); today = today or now.date().isoformat(); n = node(); data = ROOT / "web/public/data.json"
+    if now.hour >= 11: today = (now.date() + dt.timedelta(days=1)).isoformat()   # no kickoff times in the data: after 11:00 UTC a same-day game may have started, so only freeze later days
     if not n or not data.exists(): return 0
     out = subprocess.run([n, "scripts/freeze.mjs", str(data), today], cwd=ROOT / "web", capture_output=True, text=True, timeout=120)
     if out.returncode: return 0
