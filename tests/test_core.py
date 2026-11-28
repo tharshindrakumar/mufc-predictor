@@ -56,4 +56,5 @@ def test_tracker_settles_and_scores_against_market():
                           PSH=[1.8, 3.0], PSD=[3.6, 3.4], PSA=[4.8, 2.4], B365H=np.nan, B365D=np.nan, B365A=np.nan))
     S = track.settle(log, m)
     assert list(S.y) == [0, 2] and np.isclose(S.ll_model.iloc[0], -np.log(.6)) and np.isclose(S[["m_h", "m_d", "m_a"]].sum(axis=1), 1).all()
+    assert "current season" in track.summarise(S) and "historical" in track.summarise(track.settle(log.assign(match_date=log.match_date - pd.DateOffset(years=2)), m.assign(Date=m.Date - pd.DateOffset(years=2))))
     assert "model" in track.summarise(S) and "No settled" in track.summarise(S.iloc[:0], pending=3)

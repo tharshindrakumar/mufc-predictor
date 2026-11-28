@@ -1,15 +1,39 @@
-MU matches with odds: 619; mean residual +0.008 pts/game
-effect = mean points-vs-market difference when flag=1 (or Spearman rho for numeric vars)
-22 tests run: expect ~1.1 'significant' at p<0.05 by pure chance. Trust p_bonferroni.
+# Niche-variable tests vs bookmaker expectation
 
-       variable kind  n_treated/n  effect(pts or rho)      p  p_bonferroni
-          d_elo corr          619             -0.0810 0.0439        0.9667
-           cold flag           84              0.2520 0.0460        1.0000
+## LEAGUE-WIDE (home team's points vs market): 6190 matches with odds, mean residual -0.002 pts/game
+21 tests: expect ~1.1 'significant' at p<0.05 by chance; trust p_bonferroni.
+       variable kind  n_flagged/n  effect(pts or rho)      p  p_bonferroni
+           xmas flag          517             -0.1543 0.0049        0.1037
+          windy flag          213              0.1449 0.0849        1.0000
+          derby flag         1107             -0.0619 0.1175        1.0000
+home_short_rest flag          733              0.0706 0.1302        1.0000
+      travel_km corr         6179              0.0191 0.1324        1.0000
+away_short_rest flag          741             -0.0444 0.3405        1.0000
+           rain corr         4387              0.0095 0.5273        1.0000
+           wind corr         4387              0.0081 0.5934        1.0000
+          month corr         6190             -0.0062 0.6254        1.0000
+      ref_cards corr         5742              0.0052 0.6950        1.0000
+          rainy flag         1494              0.0130 0.7121        1.0000
+         game_w corr         6190              0.0041 0.7497        1.0000
+            dow corr         6190             -0.0037 0.7691        1.0000
+         d_rest corr         6158              0.0037 0.7706        1.0000
+           cold flag          670             -0.0137 0.7767        1.0000
+    d_games_14d corr         6190             -0.0032 0.8036        1.0000
+    game_window flag          428              0.0138 0.8150        1.0000
+           temp corr         4387              0.0035 0.8161        1.0000
+           hour corr         2770              0.0044 0.8166        1.0000
+     evening_ko flag         1014              0.0062 0.8797        1.0000
+    ref_homewin corr         5742             -0.0017 0.8979        1.0000
+
+## MAN UNITED ONLY: 619 matches with odds, mean residual +0.008 pts/game
+20 tests: expect ~1.0 'significant' at p<0.05 by chance; trust p_bonferroni.
+       variable kind  n_flagged/n  effect(pts or rho)      p  p_bonferroni
+           cold flag           84              0.2520 0.0460        0.9201
           windy flag           16             -0.5933 0.0593        1.0000
            temp corr          525             -0.0752 0.0852        1.0000
           rainy flag          211              0.1628 0.1128        1.0000
            hour corr          277              0.0705 0.2419        1.0000
-     gta_window flag           42             -0.2196 0.2663        1.0000
+    game_window flag           42             -0.2196 0.2663        1.0000
             dow corr          619              0.0439 0.2750        1.0000
          game_w corr          619             -0.0396 0.3258        1.0000
       ref_cards corr          603             -0.0390 0.3389        1.0000
@@ -22,6 +46,5 @@ new_manager_60d flag           50              0.1543 0.4145        1.0000
            xmas flag           53             -0.1025 0.5401        1.0000
      mu_interim flag           48              0.0927 0.6169        1.0000
            wind corr          525              0.0161 0.7121        1.0000
-   mu_games_14d corr          619              0.0132 0.7437        1.0000
      evening_ko flag          114              0.0220 0.8642        1.0000
     ref_homewin corr          603             -0.0043 0.9160        1.0000

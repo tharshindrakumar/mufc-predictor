@@ -1,1 +1,1 @@
-No settled predictions yet (19 pending). Predictions are frozen before kickoff and scored after full time.
+No settled predictions yet (20 pending). Predictions are frozen before kickoff and scored after full time.

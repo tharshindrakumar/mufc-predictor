@@ -83,7 +83,12 @@ def backtest(df, n_seasons=5):
     I = pd.Series(imp.importances_mean, index=f).sort_values(ascending=False)
     txt += [f"\nPermutation importance (logloss increase when shuffled; holdout {seasons[-2]}-{seasons[-1]}): top 25 of {len(I)}, "
             f"{int((I <= 0).sum())} features are noise (<=0)", (I.head(25) * 1000).round(2).to_string() + "   (x1e-3)"]
-    (REPORTS / "backtest.txt").write_text("\n".join(txt)); return "\n".join(txt)
+    (REPORTS / "backtest.txt").write_text("\n".join(txt))
+    json.dump(dict(n=int(len(y)), seasons=W["seasons"], table=T.to_dict("index"), weights={k: v for k, v in W.items() if k != "seasons"},
+                   delta_mkt=[float(d.mean()), float(d.std() / np.sqrt(len(d)))], delta_ratings=[float(d2.mean()), float(d2.std() / np.sqrt(len(d2)))],
+                   calibration=cal.reset_index(drop=True).to_dict("list"), importance=I.head(25).to_dict(), n_noise=int((I <= 0).sum()), n_features=int(len(I))),
+              open(REPORTS / "backtest.json", "w"), indent=1)
+    return "\n".join(txt)
 
 def fmt(p): return f"H {p[0]:.1%}  D {p[1]:.1%}  A {p[2]:.1%}"
 
@@ -99,19 +104,25 @@ def team_card(df, team, before):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--opp", required=True); ap.add_argument("--venue", choices=["home", "away"], required=True)
+    ap.add_argument("--opp"); ap.add_argument("--venue", choices=["home", "away"])   # opponent of the focus team, or...
+    ap.add_argument("--home"); ap.add_argument("--away")                              # ...any fixture in the league
+    ap.add_argument("--team", default=TEAM, help="focus team for the headline probability (default: Man United)")
     ap.add_argument("--date", required=True); ap.add_argument("--odds", nargs=3, type=float, help="bookmaker H D A decimal odds (home/draw/away)")
     ap.add_argument("--kickoff", default="15:00"); ap.add_argument("--ref")
     ap.add_argument("--skip-backtest", action="store_true", help="use cached ensemble weights"); ap.add_argument("--backtest", action="store_true")
     a = ap.parse_args()
-    h, aw = (TEAM, a.opp) if a.venue == "home" else (a.opp, TEAM)
+    if a.home and a.away: h, aw = a.home, a.away
+    elif a.opp and a.venue: h, aw = (a.team, a.opp) if a.venue == "home" else (a.opp, a.team)
+    else: raise SystemExit("give --opp and --venue (for --team), or --home and --away")
+    focus = a.team if a.team in (h, aw) else h
     row = dict(Date=a.date, Time=a.kickoff, HomeTeam=h, AwayTeam=aw, Referee=a.ref)
     if a.odds: row.update(dict(zip(["B365H", "B365D", "B365A"], a.odds)))
     pd.DataFrame([row]).to_csv(DATA / "upcoming.csv", index=False)
     try:
         df = features.build()
         up = df[~df.played].tail(1); date = up.Date.iloc[0]
-        if a.opp not in set(df.HomeTeam): raise SystemExit(f"unknown team {a.opp!r}; names: {sorted(set(df.HomeTeam))}")
+        for t in (h, aw):
+            if t not in set(df.HomeTeam): raise SystemExit(f"unknown team {t!r}; names: {sorted(set(df.HomeTeam))}")
         out = [f"# {h} v {aw}  ({a.date}, {a.kickoff})\n"]
         if a.backtest or not (DATA / "weights.json").exists(): out += [backtest(df), ""]
         W = json.load(open(DATA / "weights.json"))
@@ -127,9 +138,9 @@ def main():
         out.append(f"## Ensemble ({'with' if has_mkt else 'NO'} market odds){'' if has_mkt else ' — weaker: supply --odds when available'}")
         for k in w: out.append(f"{k:>10} (w={w[k]:.2f}): {fmt(base[k])}")
         out.append(f"{'ENSEMBLE':>10}        : {fmt(final)}")
-        mi = 0 if a.venue == "home" else 2
-        lg = np.log(final[mi] / (1 - final[mi])) + GTA6_PRIOR_LOGIT * up.game_w.iloc[0]
-        out.append(f"\nMan United win prob (final): {1 / (1 + np.exp(-lg)):.1%}" + ("  [includes manual game-distraction prior]" if GTA6_PRIOR_LOGIT else ""))
+        mi = 0 if focus == h else 2
+        lg = np.log(final[mi] / (1 - final[mi])) + (GTA6_PRIOR_LOGIT * up.game_w.iloc[0] if focus == TEAM else 0)
+        out.append(f"\n{focus} win prob (final): {1 / (1 + np.exp(-lg)):.1%}" + ("  [includes manual game-distraction prior]" if GTA6_PRIOR_LOGIT and focus == TEAM else ""))
         G = dc.grid(lh, la, m["rho"]); i, j = np.unravel_index(G.argmax(), G.shape); tot = np.add.outer(range(dc.MAXG), range(dc.MAXG))
         out.append(f"Expected goals (Dixon-Coles): {h} {lh:.2f} - {la:.2f} {aw} | likeliest {i}-{j} ({G[i, j]:.1%}) | O2.5 {G[tot > 2].sum():.1%}"
                    + (f" (market {up.p_over25.iloc[0]:.1%})" if pd.notna(up.p_over25.iloc[0]) else "") + f" | BTTS {G[1:, 1:].sum():.1%} | {h} clean sheet {G[:, 0].sum():.1%}")
@@ -137,13 +148,13 @@ def main():
         out += ["\n## Context",
                 f"Elo: {h} {r.h_elo:.0f}, {aw} {r.a_elo:.0f} (home +65) | pi-rating home/away-specific: {r.h_pi:+.2f} v {r.a_pi:+.2f} | travel {r.travel_km:.0f} km{' | DERBY' if r.derby else ''}",
                 f"Rest days: {h} {r.h_rest:.0f}, {aw} {r.a_rest:.0f} | league games last 14d: {r.h_games_14d:.0f} v {r.a_games_14d:.0f} (league only; see all-competition line in run.py)",
-                f"MU manager: {r.mu_mgr}, day {r.mu_mgr_days:.0f}{' (interim)' if r.mu_interim else ''}",
+                *([f"MU manager: {r.mu_mgr}, day {r.mu_mgr_days:.0f}{' (interim)' if r.mu_interim else ''}"] if TEAM in (h, aw) else []),
                 f"Game-launch distraction weight: {r.game_w:.2f} (GTA VI {[d for d, n, _ in GAME_RELEASES if n == 'GTA VI'][0]}, window {GAME_WINDOW_DAYS}d) — no statistically supported effect in history (analysis.py)",
                 f"Referee: {a.ref or 'unknown'}" + (f" (hist home-win {r.ref_homewin:.0%}, cards/game {r.ref_cards:.1f})" if pd.notna(r.ref_homewin) else "")]
-        for t in (TEAM, a.opp):
+        for t in (h, aw):
             form, st = team_card(df, t, date)
             out += [f"\n### {t} — last 10 league (oldest→latest): " + ", ".join(form), "  per-game avg: " + ", ".join(f"{k} {v:.1f}" for k, v in st.items())]
-        h2h = df[df.played & (((df.HomeTeam == TEAM) & (df.AwayTeam == a.opp)) | ((df.HomeTeam == a.opp) & (df.AwayTeam == TEAM)))].tail(8)
+        h2h = df[df.played & (((df.HomeTeam == h) & (df.AwayTeam == aw)) | ((df.HomeTeam == aw) & (df.AwayTeam == h)))].tail(8)
         out.append(f"\n### Head-to-head (last {len(h2h)}): " + ", ".join(f"{x.Date:%b%y} {x.HomeTeam} {int(x.FTHG)}-{int(x.FTAG)} {x.AwayTeam}" for x in h2h.itertuples()))
         text = "\n".join(out); print(text)
         (REPORTS / f"{a.date}_{h}_v_{aw}.md".replace(" ", "")).write_text(text)

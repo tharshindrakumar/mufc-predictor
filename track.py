@@ -10,23 +10,34 @@ from nextgame import RENAME, HEADERS
 LOG, SUMMARY = ROOT / "tracking" / "predictions.csv", ROOT / "tracking" / "summary.md"
 KEY = ["match_date", "home", "away"]
 
-def read_log():
-    return pd.read_csv(LOG, parse_dates=["match_date"]) if LOG.exists() else pd.DataFrame(columns=["logged_at", *KEY, "p_h", "p_d", "p_a"])
+def season_of(ts):
+    """Season start year: 2026 means 2026/27 (seasons roll over on 1 July)."""
+    ts = pd.Timestamp(ts); return ts.year if ts.month >= 7 else ts.year - 1
 
-def upcoming(days=7):
-    r = requests.get("https://fixturedownload.com/feed/json/epl-2026", timeout=30, headers=HEADERS); r.raise_for_status()
+def read_log():
+    return pd.read_csv(LOG, parse_dates=["match_date"]).reindex(columns=["logged_at", *KEY, "p_h", "p_d", "p_a", "gw"]) if LOG.exists() else pd.DataFrame(columns=["logged_at", *KEY, "p_h", "p_d", "p_a", "gw"])
+
+def feed():
+    """Whole-season fixture list with gameweek numbers."""
+    r = requests.get(f"https://fixturedownload.com/feed/json/epl-{season_of(pd.Timestamp.now())}", timeout=30, headers=HEADERS); r.raise_for_status()
     d = pd.DataFrame(r.json()); d["when"] = pd.to_datetime(d.DateUtc.str.replace("Z", ""))
-    d["home"], d["away"] = d.HomeTeam.replace(RENAME), d.AwayTeam.replace(RENAME)
+    d["home"], d["away"] = d.HomeTeam.replace(RENAME), d.AwayTeam.replace(RENAME); d["gw"] = d.RoundNumber.astype(int)
+    return d[["when", "home", "away", "gw"]].assign(match_date=lambda x: x.when.dt.normalize())
+
+def upcoming(d, days=7):
+    """Every unplayed fixture of each gameweek that starts within `days`: gameweeks are logged whole."""
     now = pd.Timestamp.utcnow().tz_localize(None)
-    return d[(d.when > now) & (d.when <= now + pd.Timedelta(days=days))][["when", "home", "away"]]
+    return d[d.gw.isin(set(d[(d.when > now) & (d.when <= now + pd.Timedelta(days=days))].gw)) & (d.when > now)]
 
 def log_new(days=7):
     from predict import specs
     import dc
-    fx, old = upcoming(days), read_log()
-    fx = fx.assign(match_date=fx.when.dt.normalize())
+    allfx = feed(); fx = upcoming(allfx, days); old = read_log()
+    if old.gw.isna().any():   # rows logged before gameweeks existed: add the number only, predictions untouched
+        old = old.drop(columns="gw").merge(allfx[[*KEY, "gw"]], on=KEY, how="left")
     fx = fx[~fx.set_index(KEY).index.isin(old.set_index(KEY).index)]
-    if fx.empty: return 0
+    if fx.empty:
+        LOG.parent.mkdir(exist_ok=True); old.to_csv(LOG, index=False); return 0
     pd.DataFrame(dict(Date=fx.match_date, Time=fx.when.dt.strftime("%H:%M"), HomeTeam=fx.home, AwayTeam=fx.away)).to_csv(DATA / "upcoming.csv", index=False)
     try: df = features.build()
     finally: (DATA / "upcoming.csv").unlink(missing_ok=True)
@@ -42,7 +53,7 @@ def log_new(days=7):
     m = dc.fit(df, up.Date.min()); P["dc"] = dc.probs(m, up.HomeTeam.values, up.AwayTeam.values)[0]
     p = sum(W[k] * P[k] for k in W)
     new = pd.DataFrame(dict(logged_at=pd.Timestamp.utcnow().isoformat(timespec="seconds"), match_date=up.Date.values, home=up.HomeTeam.values,
-                            away=up.AwayTeam.values, p_h=p[:, 0].round(4), p_d=p[:, 1].round(4), p_a=p[:, 2].round(4)))
+                            away=up.AwayTeam.values, p_h=p[:, 0].round(4), p_d=p[:, 1].round(4), p_a=p[:, 2].round(4), gw=up.gw.values))
     LOG.parent.mkdir(exist_ok=True); pd.concat([old, new]).to_csv(LOG, index=False)
     return len(new)
 
@@ -58,26 +69,30 @@ def settle(log, matches):
     i = np.arange(len(s))
     s["ll_model"], s["ll_mkt"] = -np.log(np.clip(p[i, y], 1e-9, 1)), -np.log(np.clip(q[i, y], 1e-9, 1))
     s["acc_model"], s["acc_mkt"] = p.argmax(1) == y, q.argmax(1) == y
+    s["season"] = s.match_date.map(season_of)
     return s.dropna(subset=["ll_mkt"])
 
-def summarise(S, pending=0):
-    if S.empty: return f"No settled predictions yet ({pending} pending). Predictions are frozen before kickoff and scored after full time."
-    S = S.assign(week=S.match_date.dt.to_period("W-SUN").astype(str))
-    agg = lambda g: pd.Series(dict(n=len(g), model_ll=g.ll_model.mean(), mkt_ll=g.ll_mkt.mean(), model_acc=g.acc_model.mean(), mkt_acc=g.acc_mkt.mean(),
-                                   model_closer=(g.ll_model < g.ll_mkt).sum()))
+def _block(S):
+    S = S.assign(week=S.gw.map(lambda g: f"GW {int(g):02d}") if "gw" in S and S.gw.notna().all() else S.match_date.dt.to_period("W-SUN").astype(str))
+    agg = lambda g: pd.Series(dict(n=len(g), model_ll=g.ll_model.mean(), mkt_ll=g.ll_mkt.mean(), model_acc=g.acc_model.mean(), mkt_acc=g.acc_mkt.mean(), model_closer=(g.ll_model < g.ll_mkt).sum()))
     wk = S.groupby("week").apply(agg, include_groups=False); wk["winner"] = np.where(wk.model_ll < wk.mkt_ll, "model", "market")
-    d = S.ll_model - S.ll_mkt; mu = S[(S.home == TEAM) | (S.away == TEAM)]
-    t = agg(S)
-    out = [f"# Model vs bookmaker (forward test) — {len(S)} settled, {pending} pending",
-           f"Log loss (lower = better): model {t.model_ll:.3f} vs market {t.mkt_ll:.3f}; accuracy {t.model_acc:.1%} vs {t.mkt_acc:.1%}; "
-           f"model closer on {int(t.model_closer)}/{len(S)} matches.",
-           f"Paired difference (model - market): {d.mean():+.3f} ± {d.std() / np.sqrt(len(d)):.3f} (negative = model better; ignore until n > ~100).",
-           f"Man United only: {len(mu)} matches, model {mu.ll_model.mean():.3f} vs market {mu.ll_mkt.mean():.3f}" if len(mu) else "Man United only: none settled yet.",
-           "\n## By week", wk.round(3).to_string()]
+    d = S.ll_model - S.ll_mkt; mu = S[(S.home == TEAM) | (S.away == TEAM)]; t = agg(S)
+    return [f"Log loss (lower = better): model {t.model_ll:.3f} vs bookmakers {t.mkt_ll:.3f}; accuracy {t.model_acc:.1%} vs {t.mkt_acc:.1%}; model closer on {int(t.model_closer)}/{len(S)} matches.",
+            f"Paired difference (model - bookmakers): {d.mean():+.3f} +/- {d.std() / np.sqrt(len(d)):.3f} (negative = model better; ignore until n > ~100).",
+            f"Man United only: {len(mu)} matches, model {mu.ll_model.mean():.3f} vs bookmakers {mu.ll_mkt.mean():.3f}" if len(mu) else "Man United only: none settled yet.",
+            "By gameweek:", wk.round(3).to_string()]
+
+def summarise(S, pending=0):
+    """One block per season, newest first: the current season is live, earlier ones are kept as history (model v bookmaker)."""
+    if S.empty: return f"No settled predictions yet ({pending} pending). Predictions are frozen before kickoff and scored after full time."
+    cur, out = season_of(pd.Timestamp.now()), []
+    for s, g in sorted(S.groupby("season"), key=lambda kv: -kv[0]):
+        out += [f"# {s}/{str(s + 1)[2:]} ({'current season, live' if s == cur else 'historical'}): {len(g)} settled" + (f", {pending} pending" if s == cur else ""), *_block(g), ""]
     return "\n".join(out)
 
 def main():
-    n = log_new()
+    try: n = log_new()
+    except Exception as ex: n = f"0 (logging failed: {ex})"   # still settle and report on what is already logged
     log = read_log(); matches = pd.read_csv(DATA / "matches.csv", parse_dates=["Date"])
     S = settle(log, matches); text = summarise(S, pending=len(log) - len(S))
     SUMMARY.write_text(text); return f"[tracker] logged {n} new predictions\n{text}"

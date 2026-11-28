@@ -4,9 +4,9 @@ from email.utils import parsedate_to_datetime
 import pandas as pd, requests
 from config import *
 
-FEEDS = {"Premier League": "epl-2026", "Champions League": "champions-league-2026",
-         "Europa League": "europa-league-2026", "Conference League": "conference-league-2026",
-         "FA Cup": "fa-cup-2026", "League Cup": "league-cup-2026"}  # unknown slugs just return nothing
+_Y = pd.Timestamp.now().year if pd.Timestamp.now().month >= 7 else pd.Timestamp.now().year - 1   # season start year
+FEEDS = {"Premier League": f"epl-{_Y}", "Champions League": f"champions-league-{_Y}", "Europa League": f"europa-league-{_Y}",
+         "Conference League": f"conference-league-{_Y}", "FA Cup": f"fa-cup-{_Y}", "League Cup": f"league-cup-{_Y}"}  # unknown slugs just return nothing
 RENAME = {"Man Utd": "Man United", "Spurs": "Tottenham", "Wolverhampton": "Wolves", "Nottingham Forest": "Nott'm Forest",
           "Newcastle United": "Newcastle", "Leeds United": "Leeds", "West Ham United": "West Ham", "Brighton & Hove Albion": "Brighton"}
 HEADERS = {"User-Agent": "Mozilla/5.0 (personal football model)"}

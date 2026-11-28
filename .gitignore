@@ -6,3 +6,5 @@ reports/*
 !reports/backtest.txt
 !reports/niche_variable_tests.txt
 .DS_Store
+!reports/backtest.json
+!reports/niche.json
