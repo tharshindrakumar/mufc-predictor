@@ -89,20 +89,22 @@ function Matrix({ sc }) {
   const ab = (t) => t.slice(0, 3).toUpperCase();
   return (
     <div className="f-n text-xs">
-      <div className="grid" role="table" aria-label="Scoreline probabilities in percent: rows are home goals, columns are away goals" style={{ gridTemplateColumns: `28px repeat(${N}, 1fr)` }}>
-        <span role="columnheader" className="text-xs" style={{ color: mixFg(75) }}>{ab(f.home)}\{ab(f.away)}</span>
-        {[...Array(N)].map((_, j) => <span role="columnheader" key={j} className="text-center font-bold">{j}</span>)}
-        {G.slice(0, N).map((r, i) => (
-          <div key={i} className="contents" role="row">
-            <span role="rowheader" className="font-bold self-center">{i}</span>
+      <table className="w-full text-center border-collapse" aria-label="Scoreline probabilities in percent: rows are home goals, columns are away goals">
+        <thead><tr>
+          <th scope="col" className="text-left font-normal py-1" style={{ color: mixFg(75) }}>{ab(f.home)}\{ab(f.away)}</th>
+          {[...Array(N)].map((_, j) => <th scope="col" key={j} className="font-bold">{j}</th>)}
+        </tr></thead>
+        <tbody>{G.slice(0, N).map((r, i) => (
+          <tr key={i}>
+            <th scope="row" className="font-bold text-left">{i}</th>
             {r.slice(0, N).map((v, j) => (
-              <span role="cell" key={j} className="text-center py-1.5" style={{ background: `color-mix(in srgb, var(--s-accent) ${Math.round((v / max) * 40)}%, transparent)`, outline: i === best[0] && j === best[1] ? "2px solid var(--s-fg)" : "none", outlineOffset: -2 }}>
+              <td key={j} className="py-1.5" style={{ background: `color-mix(in srgb, var(--s-accent) ${Math.round((v / max) * 40)}%, transparent)`, outline: i === best[0] && j === best[1] ? "2px solid var(--s-fg)" : "none", outlineOffset: -2 }}>
                 {v >= 0.01 ? (v * 100).toFixed(1) : ""}
-              </span>
+              </td>
             ))}
-          </div>
-        ))}
-      </div>
+          </tr>
+        ))}</tbody>
+      </table>
       <p className="mt-3" style={{ color: mixFg(70) }}>Cell = % chance of that scoreline. Most likely {best[0]}-{best[1]} ({pct(G[best[0]][best[1]])}). Low-score correction rho = {data.dc.rho.toFixed(3)}.</p>
     </div>
   );
@@ -132,7 +134,7 @@ function Metrics({ data }) {
   const m = data.backtest.models, rows = [["Our ensemble, no odds", m.ens_nomkt], ["Bookmaker odds", m.mkt], ["Always guess the average", m.prior]], c = data.backtest.calibration;
   return (
     <div className="f-n text-xs">
-      <table className="w-full text-left">
+      <table className="w-full text-left" aria-label="Backtest log-loss, Brier score and accuracy by model">
         <thead><tr style={{ color: mixFg(70) }}><th className="pb-1 font-normal">Model</th><th className="font-normal text-right">Brier</th><th className="font-normal text-right">Log-loss</th></tr></thead>
         <tbody>{rows.map(([n, v], i) => (
           <tr key={n} className={i === 0 ? "font-bold" : ""} style={{ borderTop: `1px solid ${mixFg(30)}` }}><td className="py-1.5">{n}</td><td className="text-right">{v.brier.toFixed(3)}</td><td className="text-right">{v.logloss.toFixed(3)}</td></tr>

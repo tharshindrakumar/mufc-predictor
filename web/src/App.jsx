@@ -32,10 +32,10 @@ function ClubGrid({ data, setClub }) {
       <p className="f-n text-xs mb-3 text-[var(--hero-fg)]">Pick a club: the page re-colours and points the sandbox at its next game.</p>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
         {names.map((c) => {
-          const { pop: acc } = palette(data.clubs[c].colors);
+          const { hero: acc } = palette(data.clubs[c].colors);   // the shirt colour identifies the club
           return (
             <button key={c} onClick={() => setClub(c)} aria-label={c === fav ? `${c}, favourite` : c} className={`text-left px-3 py-3 border text-sm flex items-center gap-2 hover:bg-[var(--hero-fg)]/10 ${c === fav ? "border-[var(--hero-fg)] font-bold" : "border-[var(--hero-fg)]/60"}`}>
-              <i className="inline-block w-3 h-3 shrink-0" style={{ background: acc }} />{c === fav ? "★ " : ""}{c}
+              <i className="inline-block w-3.5 h-3.5 shrink-0 border border-[var(--hero-fg)]" style={{ background: acc }} />{c === fav ? "★ " : ""}{c}
             </button>
           );
         })}
