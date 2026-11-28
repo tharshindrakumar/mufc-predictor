@@ -102,6 +102,8 @@ def main():
     chips = "".join(f'<span class="chip">{e(s)}</span>' for s in stack)
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Premier League Forecaster</title><meta name="description" content="Premier League forecasts, built around Man United and scored against the bookmakers.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <a class="skip" href="#main">Skip to content</a>

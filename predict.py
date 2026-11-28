@@ -1,7 +1,7 @@
 """Usage: python predict.py --opp Arsenal --venue away --date 2026-12-19 [--odds H D A] [--kickoff 17:30] [--ref "M Oliver"] [--backtest]
 Ensemble of: market (Shin de-vigged), Elo+pi ratings, regularised logit, gradient boosting (fundamentals / +market), Dixon-Coles.
 Ensemble weights are LEARNED from walk-forward out-of-sample log loss (cached in data/weights.json; --backtest refreshes)."""
-import argparse, json, warnings
+import argparse, datetime as dt, json, re, warnings
 import numpy as np, pandas as pd
 from scipy.optimize import minimize
 from sklearn.ensemble import HistGradientBoostingClassifier
@@ -90,6 +90,8 @@ def backtest(df, n_seasons=5):
               open(REPORTS / "backtest.json", "w"), indent=1)
     return "\n".join(txt)
 
+def safe_name(s): return re.sub(r"[^\w.-]+", "_", s)   # team names come from remote feeds: never let them shape a path
+
 def fmt(p): return f"H {p[0]:.1%}  D {p[1]:.1%}  A {p[2]:.1%}"
 
 def team_card(df, team, before):
@@ -110,7 +112,7 @@ def main():
     ap.add_argument("--date", required=True); ap.add_argument("--odds", nargs=3, type=float, help="bookmaker H D A decimal odds (home/draw/away)")
     ap.add_argument("--kickoff", default="15:00"); ap.add_argument("--ref")
     ap.add_argument("--skip-backtest", action="store_true", help="use cached ensemble weights"); ap.add_argument("--backtest", action="store_true")
-    a = ap.parse_args()
+    a = ap.parse_args(); dt.date.fromisoformat(a.date)   # reject anything that is not YYYY-MM-DD
     if a.home and a.away: h, aw = a.home, a.away
     elif a.opp and a.venue: h, aw = (a.team, a.opp) if a.venue == "home" else (a.opp, a.team)
     else: raise SystemExit("give --opp and --venue (for --team), or --home and --away")
@@ -157,7 +159,7 @@ def main():
         h2h = df[df.played & (((df.HomeTeam == h) & (df.AwayTeam == aw)) | ((df.HomeTeam == aw) & (df.AwayTeam == h)))].tail(8)
         out.append(f"\n### Head-to-head (last {len(h2h)}): " + ", ".join(f"{x.Date:%b%y} {x.HomeTeam} {int(x.FTHG)}-{int(x.FTAG)} {x.AwayTeam}" for x in h2h.itertuples()))
         text = "\n".join(out); print(text)
-        (REPORTS / f"{a.date}_{h}_v_{aw}.md".replace(" ", "")).write_text(text)
+        (REPORTS / safe_name(f"{a.date}_{h}_v_{aw}.md")).write_text(text)
     finally:
         (DATA / "upcoming.csv").unlink(missing_ok=True)   # one-shot input
 

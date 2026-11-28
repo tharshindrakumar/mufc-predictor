@@ -8,3 +8,7 @@ reports/*
 .DS_Store
 !reports/backtest.json
 !reports/niche.json
+.env
+.env.*
+*.key
+*.pem

@@ -9,6 +9,9 @@ git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text
 def main():
     git("add", "--", *[p for p in PATHS if (ROOT / p).exists()])
     if git("diff", "--cached", "--quiet").returncode == 0: return "publish: nothing new"
+    kf = ROOT / "data" / "odds_api.key"
+    if kf.exists() and kf.read_text().strip() and kf.read_text().strip() in git("diff", "--cached").stdout:
+        git("reset", "-q"); return "publish: ABORTED, the API key appears in the staged changes"
     n = len(pd.read_csv(ROOT / "tracking/predictions.csv"))
     c = git("commit", "-m", f"Daily update {dt.date.today():%Y-%m-%d}: {n} predictions logged")
     if c.returncode: return f"publish: commit failed: {c.stderr[-200:]}"

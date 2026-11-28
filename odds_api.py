@@ -26,7 +26,8 @@ def parse(events):
 def main():
     key = os.environ.get("ODDS_API_KEY") or ((DATA / "odds_api.key").read_text().strip() if (DATA / "odds_api.key").exists() else "")
     if not key: return "odds: no key set (optional)"
-    r = requests.get("https://api.the-odds-api.com/v4/sports/soccer_epl/odds/", timeout=30, params=dict(regions="uk,eu", markets="h2h", oddsFormat="decimal", apiKey=key))
+    try: r = requests.get("https://api.the-odds-api.com/v4/sports/soccer_epl/odds/", timeout=30, params=dict(regions="uk,eu", markets="h2h", oddsFormat="decimal", apiKey=key))
+    except requests.RequestException: return "odds: network error"   # the exception text contains the URL, and so the key: never print it
     if r.status_code != 200: return f"odds: request failed ({r.status_code})"
     rows = parse(r.json()); pd.DataFrame(rows).to_csv(DATA / "odds_upcoming.csv", index=False); return f"odds: {len(rows)} fixtures"
 

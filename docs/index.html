@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Premier League Forecaster</title><meta name="description" content="Premier League forecasts, built around Man United and scored against the bookmakers.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#F4F1EA;--ink:#141414;--red:#DA291C}
@@ -58,7 +60,7 @@ footer{border-top:2px solid var(--ink);padding:20px 24px;font-size:14px}
 <p class="note"><span class="tag">NO ODDS</span>Bookmaker odds are excluded from all four models above. Loss: multiclass log loss (Brier score and accuracy are also reported). Weights are softmax-parameterised, fitted with Nelder-Mead and scored leave-one-season-out.
 Odds-aware variants (logistic and boosting with odds) and the raw bookmaker line appear only as comparison rows in the backtest.</p>
 <p class="note">Limits: no lineups, injuries or per-match xG feed (xG is a shot-based proxy); Premier League opponents only.</p>
-<h3>Stack</h3><div class="chips"><span class="chip">Python 3.13 (CI on 3.12)</span><span class="chip">pandas 2.3.0</span><span class="chip">numpy 2.2.5</span><span class="chip">scikit-learn 1.6.1</span><span class="chip">scipy 1.15.3</span><span class="chip">requests 2.32.3</span><span class="chip">pytest</span><span class="chip">CSV and JSON files, append-only prediction log</span><span class="chip">launchd agent, daily at 08:00 local time</span><span class="chip">GitHub Actions: pytest on every push</span><span class="chip">Static HTML generated in Python, no framework</span></div></div></section>
+<h3>Stack</h3><div class="chips"><span class="chip">Python 3.13 (CI on 3.12)</span><span class="chip">pandas 2.3.0</span><span class="chip">numpy 2.2.5</span><span class="chip">scikit-learn 1.6.1</span><span class="chip">scipy 1.15.3</span><span class="chip">requests 2.34.2</span><span class="chip">pytest</span><span class="chip">CSV and JSON files, append-only prediction log</span><span class="chip">launchd agent, daily at 08:00 local time</span><span class="chip">GitHub Actions: pytest on every push</span><span class="chip">Static HTML generated in Python, no framework</span></div></div></section>
 <div class="wrap"><div class="cta"><a class="btn pri" href="dashboard.html">See this week's forecasts</a>
 <div class="links"><a href="dashboard.html">Dashboard</a><a href="quant/">Sandbox</a><a href="#spec">Model Spec</a><a href="https://github.com/tharshindrakumar/mufc-predictor">GitHub</a></div></div></div></main>
 <footer><div class="wrap" style="padding:0">Unofficial fan project, not affiliated with any club. Not betting advice.</div></footer></body></html>
