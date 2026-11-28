@@ -6,6 +6,16 @@ export const pct = (v, d = 1) => `${(v * 100).toFixed(d)}%`;
 const mixFg = (n) => `color-mix(in srgb, var(--s-fg) ${n}%, transparent)`;
 const ZERO = { adv: 0, def: 0, inj: 0 };
 
+/* A closed "Limits" dropdown for every feature: what it cannot do. */
+export function Limits({ items }) {
+  return (
+    <details className="mt-4 text-sm">
+      <summary className="f-n text-xs cursor-pointer min-h-10 flex items-center">Limits of this feature</summary>
+      <ul className="list-disc pl-5 space-y-1 mt-1">{items.map((t) => <li key={t}>{t}</li>)}</ul>
+    </details>
+  );
+}
+
 export function useScenario(data, fx, focus) {
   const [s, setS] = useState(ZERO);
   useEffect(() => setS(ZERO), [fx.home, fx.away]);   // new fixture, back to the fitted baseline
@@ -75,6 +85,7 @@ export function Sandbox({ sc, cls = "" }) {
         </div>
       </div>
       <ContextTable sc={sc} />
+      <Limits items={["The sliders are your assumptions, not something learned from data. The model has no injury or lineup input; the injury slider just scales expected goals by round-number amounts (up to 25% for your side, 15% for the opponent).", "The availability feed is reference only: it does not change the forecast.", "Nothing here beats the bookmakers: in the backtest their odds scored better than this model."]} />
     </div>
   );
 }
@@ -110,6 +121,7 @@ function Matrix({ sc }) {
         ))}</tbody>
       </table>
       <p className="mt-3" style={{ color: mixFg(70) }}>Cell = % chance of that scoreline. The single likeliest is {best[0]}-{best[1]} at only {pct(G[best[0]][best[1]])}, so the likeliest score for each result (above) says more. Low-score correction rho = {data.dc.rho.toFixed(3)}.</p>
+      <Limits items={["Dixon-Coles assumes the two teams' goals are independent Poisson counts, apart from a small correction for 0-0, 1-0, 0-1 and 1-1.", "The grid stops at 10 goals a side, and ratings come from past results only (no squad, tactics or lineup).", "The single likeliest score is usually 1-1 even when it is only about 11% likely, so read the whole grid."]} />
     </div>
   );
 }
@@ -130,6 +142,7 @@ function Monte({ sc }) {
       </div>
       <div className="flex gap-1 mt-1">{K.map((k) => <span key={k} className="flex-1 text-center font-bold">{k > 0 ? `+${k}` : k}</span>)}</div>
       <p className="mt-3" style={{ color: mixFg(70) }}>Goal difference for {focus}, 10,000 simulated matches (clipped to +/-4). Simulated win {pct(winMC)} +/- {pct(se)} v exact {pct(res.mu[0])}.</p>
+      <Limits items={["It samples the same scoreline grid, so it adds no new information, only a different view. With 10,000 runs each percentage still moves by about half a point between runs."]} />
     </div>
   );
 }
@@ -149,6 +162,7 @@ function Metrics({ data }) {
         {c.pred.map((p, i) => <circle key={i} cx={10 + p * 100} cy={110 - c.actual[i] * 100} r={2 + Math.sqrt(c.n[i]) / 6} fill="var(--s-accent)" />)}
       </svg>
       <p className="mt-2" style={{ color: mixFg(70) }}>Chart: across = predicted home-win chance, up = how often it happened; dots on the line mean honest probabilities. Walk-forward, {data.backtest.n.toLocaleString()} matches, seasons {data.backtest.seasons[0]} to {data.backtest.seasons.at(-1)}. Brier is the 3-outcome sum of squares. Bookmakers still lead.</p>
+      <Limits items={["The backtest is walk-forward over 2022 to 2026 (1,630 matches, one league): each match is predicted using only earlier data.", "Bookmaker odds beat every model here, and the ensemble without odds is about as good as plain ratings. Small gaps between models are within noise.", "Good past scores do not guarantee future ones."]} />
     </div>
   );
 }
@@ -196,6 +210,7 @@ export function Gameweeks({ data, cls = "", focus = null }) {
       </div>
       <p className="f-n text-xs mt-3" style={{ color: mixFg(70) }}>Thick bar: model (home win, draw, away win; home win in the accent colour). Thin bar: bookmakers, when their odds are available.</p>
       <SeasonRecord data={data} />
+      <Limits items={["Predictions are frozen before kickoff and settled against Pinnacle odds (Bet365 if missing) from a free results file that can lag by a few days.", "The live record is small: treat it as noise until about 60 matches. The model is not changed mid-season.", "Only the Dixon-Coles part is rebuilt in your browser; the tracked ensemble in the table can differ slightly."]} />
     </section>
   );
 }
@@ -258,6 +273,7 @@ export function OddFactors({ data, cls = "" }) {
           <span className="relative h-3.5 flex items-center"><i className="block h-full" style={{ width: `${X(r.p)}%`, background: "var(--s-accent)" }} /><u className="absolute -top-1 -bottom-1 w-0 border-l" style={{ left: `${X(0.05)}%`, borderColor: mixFg(70) }} /><s className="absolute -top-1 -bottom-1 w-0 border-l-2" style={{ left: `${X(thr)}%`, borderColor: "var(--s-fg)" }} /></span>
         </div>))}</div>
       <p className="text-xs mt-4" style={{ color: mixFg(75) }}>Treat a single raw p-value as a lead, not a finding: with {k} tests, about {(0.05 * k).toFixed(0)} will look significant by chance.</p>
+      <Limits items={["Each test compares results with what the bookmakers expected, then corrects for running many tests at once. Most effects are tiny and none survive that correction.", "A pattern here is a correlation, not a cause, and these factors are for fun: none improved the forecast model."]} />
     </section>
   );
 }
@@ -295,6 +311,7 @@ export function Ablation({ data, cls = "" }) {
           <td className="text-right">{v.logit.diff >= 0 ? "+" : ""}{v.logit.diff.toFixed(4)} ± {v.logit.se.toFixed(4)}</td><td className="text-right">{v.gbm.diff >= 0 ? "+" : ""}{v.gbm.diff.toFixed(4)} ± {v.gbm.se.toFixed(4)}</td></tr>)}
           <tr style={{ borderTop: `2px solid ${mixFg(60)}` }} className="font-bold"><th scope="row" className="text-left py-1.5 pr-3">All together</th><td className="text-right">{a.logit.n_inputs[1] - a.logit.n_inputs[0]}</td><td className="text-right">+{a.logit.diff.toFixed(4)} ± {a.logit.se.toFixed(4)}</td><td className="text-right">+{a.gbm.diff.toFixed(4)} ± {a.gbm.se.toFixed(4)}</td></tr></tbody></table></div>
       <p className="text-sm mt-3"><b>Verdict:</b> none of them helped, and adding them all made the logistic model clearly worse. The live forecast does not use them. They stay as context and as odd factors above.</p>
+      <Limits items={["It only asks whether adding an input improved out-of-sample log loss. With about 1,600 matches, a small real effect could be missed, so 'did not help' does not mean 'has no effect'."]} />
     </section>
   );
 }
@@ -312,6 +329,7 @@ export function Matchups({ data, sc, cls = "" }) {
         <thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Opponent style</th><th scope="col" className="text-right font-normal">Matches</th><th scope="col" className="text-right font-normal">Win / draw / loss</th><th scope="col" className="text-right font-normal">Points</th><th scope="col" className="text-right font-normal">Expected</th><th scope="col" className="text-right font-normal">Gap</th><th scope="col" className="text-left font-normal pl-3">This match</th></tr></thead>
         <tbody>{rows.map((r) => <tr key={r.tag} style={{ borderTop: `1px solid ${mixFg(25)}` }} className={oppTags.includes(r.tag) ? "font-bold" : ""}><th scope="row" className="text-left font-normal py-1.5 pr-3">{r.label}</th><td className="text-right">{r.n}</td><td className="text-right">{pc(r.w)} / {pc(r.d)} / {pc(r.l)}</td><td className="text-right">{r.pts.toFixed(2)}</td><td className="text-right">{r.exp.toFixed(2)}</td><td className="text-right">{gap(r) > 0 ? "+" : ""}{gap(r).toFixed(2)}</td><td className="pl-3">{oppTags.includes(r.tag) ? "Opponent has this tag" : ""}</td></tr>)}</tbody></table></div>
       <p className="text-sm mt-3"><b>Verdict:</b> no style stands out. The biggest shortfall is {worst.label.toLowerCase()} ({gap(worst).toFixed(2)} points a match) and the biggest overperformance is {best.label.toLowerCase()} (+{gap(best).toFixed(2)}); every gap is under {(Math.ceil(big * 10) / 10).toFixed(1)} points. With {rows.length} styles, differences this small are what chance produces, and the earlier "struggles against low blocks" idea (the Deep block row) does not show up.</p>
+      <Limits items={["Tactical tags are proxies built from each team's last 10 matches of shots, goals, corners, fouls and cards, not from tracking or coaching data. A team can carry several tags.", "Each pairing has only a handful of matches, so the records are noisy and are not used by the forecast."]} />
     </section>
   );
 }
@@ -392,6 +410,7 @@ export function MatchSim({ sc, cls = "" }) {
           </div>
         </div>
       </div>
+      <Limits items={["The lineup is a guess (each club's last XI minus injured or suspended players); real lineups come about an hour before kickoff. About 75% of goals come from that XI in the backtest.", "Scorer and assist chances use season rates from the public FPL data. Card chances use position averages, because individual card history did not beat them.", "Minutes are generic until the league-wide minute data is built. There are no penalties, own goals, substitutions or game-state effects, and the exact-game odds ignore minutes.", "The scoreline comes from the model, which the bookmakers beat. This is a simulation, not a prediction."]} />
     </section>
   );
 }
@@ -429,6 +448,7 @@ export function SimTrack({ data, cls = "" }) {
           <div className="overflow-x-auto"><table className="f-n text-xs w-full max-w-3xl"><thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Match</th><th scope="col" className="text-left font-normal">Predicted</th><th scope="col" className="text-left font-normal">Real</th><th scope="col" className="text-left font-normal">Scorers</th><th scope="col" className="text-left font-normal">Assists</th><th scope="col" className="text-left font-normal">Yellows</th></tr></thead>
             <tbody>{t.matches.map((m) => <tr key={`${m.gw}${m.home}`} style={{ borderTop: `1px solid ${mixFg(25)}` }}><th scope="row" className="text-left font-normal py-1 pr-2">{m.home} v {m.away}</th><td>{m.pred_score.join("-")}</td><td>{m.score.join("-")}{m.exact ? " (exact)" : ""}</td><td>{m.goals.hit}/{m.goals.named}</td><td>{m.assists.hit}/{m.assists.named}</td><td>{m.yellow.hit}/{m.yellow.named}</td></tr>)}</tbody></table></div></details>
       </>)}
+      <Limits items={["Early percentages are noise: wait for 30 or more matches.", "Own goals are not counted, and matches where a team plays twice in one gameweek are skipped.", "Games are frozen from the daily snapshot, so a same-day kickoff can be frozen a few hours before it starts.", "The average game is a summary of the likeliest players, not a forecast, so low hit rates are normal."]} />
     </section>
   );
 }

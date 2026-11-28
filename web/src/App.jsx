@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Ablation, Gameweeks, Matchups, MatchSim, OddFactors, SimTrack, Sandbox, Validation, WDLBar, pct, useScenario } from "./Panels";
+import { Ablation, Gameweeks, Matchups, Limits, MatchSim, OddFactors, SimTrack, Sandbox, Validation, WDLBar, pct, useScenario } from "./Panels";
 import { IsoPitch } from "./Visuals";
 import { palette } from "./color";
 
@@ -47,7 +47,7 @@ function ClubGrid({ data, setClub }) {
 
 function ClubVisual({ data, sc, club }) {
   const fx = sc.fx, opp = sc.focus === fx.home ? fx.away : fx.home;
-  if (club === data.favourite) return <div><IsoPitch fm={{ mu: { team: club, ...data.formations[club] }, opp: { team: opp, ...data.formations[opp] } }} /></div>;
+  if (club === data.favourite) return <div><IsoPitch fm={{ mu: { team: club, ...data.formations[club] }, opp: { team: opp, ...data.formations[opp] } }} /><Limits items={["The formations are hand-entered and labelled by source (assumed or last match). They are not model output, and dot positions follow a template for each shape.", "Real shapes change during a match, and the opposition's shape is also an assumption."]} /></div>;
   const lm = data.clubs[club]?.lastMatch;
   return (
     <div className="border border-[var(--hero-fg)]/60 p-5">
@@ -71,6 +71,7 @@ function Ratings({ data, setClub }) {
           <span className={c === data.favourite ? "font-bold" : ""}>{c === data.favourite ? "★ " : ""}{c}</span>
           <span className="flex items-center"><i className="block h-3.5" style={{ width: `${((v.elo - mn) / (mx - mn)) * 100}%`, background: "var(--s-accent)" }} /><b className="f-n text-xs ml-2">{Math.round(v.elo)}</b></span>
         </button>))}</div>
+      <Limits items={["Elo uses results only: no squad, injuries or tactics. K (20), home advantage (+65) and the 20% regression between seasons are fixed settings, not fitted per club.", "Newly promoted clubs start from a default rating, so their first weeks are rough."]} />
     </div>
   );
 }
