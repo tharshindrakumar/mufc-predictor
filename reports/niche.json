@@ -6,7 +6,23 @@
    "n_flagged/n": 517,
    "effect(pts or rho)": -0.15434708158195587,
    "p": 0.004937223305972452,
-   "p_bonferroni": 0.21230060215681545
+   "p_bonferroni": 0.37522897125390636
+  },
+  {
+   "variable": "home_faces_fast_starter",
+   "kind": "flag",
+   "n_flagged/n": 2561,
+   "effect(pts or rho)": 0.060315500726186785,
+   "p": 0.05103019199866045,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "home_faces_late_finisher",
+   "kind": "flag",
+   "n_flagged/n": 2322,
+   "effect(pts or rho)": 0.057604773952045066,
+   "p": 0.06666042767357624,
+   "p_bonferroni": 1.0
   },
   {
    "variable": "windy",
@@ -14,6 +30,14 @@
    "n_flagged/n": 213,
    "effect(pts or rho)": 0.14488641121646617,
    "p": 0.08493195925839062,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "away_faces_counter",
+   "kind": "flag",
+   "n_flagged/n": 787,
+   "effect(pts or rho)": -0.0788351515378703,
+   "p": 0.08914663565059672,
    "p_bonferroni": 1.0
   },
   {
@@ -41,6 +65,38 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "away_faces_deep_block",
+   "kind": "flag",
+   "n_flagged/n": 1931,
+   "effect(pts or rho)": -0.04709403858913416,
+   "p": 0.154539900340737,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "alt_diff",
+   "kind": "corr",
+   "n_flagged/n": 6179,
+   "effect(pts or rho)": 0.017021594521166087,
+   "p": 0.18094985559963553,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "home_faces_card_prone",
+   "kind": "flag",
+   "n_flagged/n": 2204,
+   "effect(pts or rho)": 0.042407060611578576,
+   "p": 0.183625947469771,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "home_faces_shot_heavy",
+   "kind": "flag",
+   "n_flagged/n": 2127,
+   "effect(pts or rho)": 0.04194112349283723,
+   "p": 0.19063256950777777,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "a_winless",
    "kind": "corr",
    "n_flagged/n": 6190,
@@ -65,11 +121,51 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "home_faces_clinical",
+   "kind": "flag",
+   "n_flagged/n": 2033,
+   "effect(pts or rho)": 0.03795342631269333,
+   "p": 0.23775777980245727,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "home_faces_dominant",
+   "kind": "flag",
+   "n_flagged/n": 1885,
+   "effect(pts or rho)": 0.037726221527375335,
+   "p": 0.2522656723037115,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "home_faces_tight",
+   "kind": "flag",
+   "n_flagged/n": 1503,
+   "effect(pts or rho)": 0.040246856900502066,
+   "p": 0.25437055000354025,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "away_new_mgr",
    "kind": "flag",
    "n_flagged/n": 243,
    "effect(pts or rho)": -0.08654053897925058,
    "p": 0.2770858538564544,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "away_faces_open_games",
+   "kind": "flag",
+   "n_flagged/n": 2339,
+   "effect(pts or rho)": -0.03382973477316283,
+   "p": 0.2786063235029387,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "home_faces_counter",
+   "kind": "flag",
+   "n_flagged/n": 757,
+   "effect(pts or rho)": 0.04968800885110008,
+   "p": 0.2858036908472416,
    "p_bonferroni": 1.0
   },
   {
@@ -81,11 +177,27 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "home_faces_set_pieces",
+   "kind": "flag",
+   "n_flagged/n": 2242,
+   "effect(pts or rho)": 0.030534813404932252,
+   "p": 0.3360512359618968,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "away_short_rest",
    "kind": "flag",
    "n_flagged/n": 741,
    "effect(pts or rho)": -0.04439455667048885,
    "p": 0.34052129941594234,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "d_ref_club_perf",
+   "kind": "corr",
+   "n_flagged/n": 3849,
+   "effect(pts or rho)": -0.015344522324093687,
+   "p": 0.34123609665155696,
    "p_bonferroni": 1.0
   },
   {
@@ -105,6 +217,22 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "alt_home",
+   "kind": "corr",
+   "n_flagged/n": 6184,
+   "effect(pts or rho)": 0.010565585473969791,
+   "p": 0.40613403038963786,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "away_faces_dominant",
+   "kind": "flag",
+   "n_flagged/n": 1821,
+   "effect(pts or rho)": 0.026435647515879436,
+   "p": 0.42101920563464973,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "away_long_mgr",
    "kind": "flag",
    "n_flagged/n": 1188,
@@ -121,11 +249,27 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "away_faces_shot_heavy",
+   "kind": "flag",
+   "n_flagged/n": 2018,
+   "effect(pts or rho)": 0.02185824718612863,
+   "p": 0.49667424674783844,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "away_revenge",
    "kind": "flag",
    "n_flagged/n": 404,
    "effect(pts or rho)": 0.038566135323615656,
    "p": 0.5010745963897876,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "kit_clash",
+   "kind": "flag",
+   "n_flagged/n": 417,
+   "effect(pts or rho)": 0.0428001654505302,
+   "p": 0.5068191711697448,
    "p_bonferroni": 1.0
   },
   {
@@ -145,6 +289,14 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "away_faces_clinical",
+   "kind": "flag",
+   "n_flagged/n": 2057,
+   "effect(pts or rho)": -0.0189863706460189,
+   "p": 0.5545032679353622,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "fullmoon",
    "kind": "flag",
    "n_flagged/n": 824,
@@ -158,6 +310,14 @@
    "n_flagged/n": 4387,
    "effect(pts or rho)": 0.008062645623396696,
    "p": 0.5934236952394714,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "away_faces_cagey",
+   "kind": "flag",
+   "n_flagged/n": 2145,
+   "effect(pts or rho)": 0.01664405382199726,
+   "p": 0.6066453384687343,
    "p_bonferroni": 1.0
   },
   {
@@ -182,6 +342,22 @@
    "n_flagged/n": 1185,
    "effect(pts or rho)": 0.01769615731239541,
    "p": 0.6446070302664444,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "home_faces_leaky",
+   "kind": "flag",
+   "n_flagged/n": 2092,
+   "effect(pts or rho)": 0.01442608716584608,
+   "p": 0.6550872217896517,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "home_faces_deep_block",
+   "kind": "flag",
+   "n_flagged/n": 1759,
+   "effect(pts or rho)": 0.014201624304343479,
+   "p": 0.6744842776721675,
    "p_bonferroni": 1.0
   },
   {
@@ -225,6 +401,14 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "home_faces_open_games",
+   "kind": "flag",
+   "n_flagged/n": 2355,
+   "effect(pts or rho)": -0.00990967016983639,
+   "p": 0.7521007906254072,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "dow",
    "kind": "corr",
    "n_flagged/n": 6190,
@@ -254,6 +438,14 @@
    "n_flagged/n": 526,
    "effect(pts or rho)": 0.014828046632145257,
    "p": 0.7879287503616292,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "home_faces_cagey",
+   "kind": "flag",
+   "n_flagged/n": 2117,
+   "effect(pts or rho)": -0.008569978218811012,
+   "p": 0.7912516536669971,
    "p_bonferroni": 1.0
   },
   {
@@ -289,6 +481,30 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "away_faces_set_pieces",
+   "kind": "flag",
+   "n_flagged/n": 2115,
+   "effect(pts or rho)": -0.006619355218437113,
+   "p": 0.8360847068236953,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "away_faces_tight",
+   "kind": "flag",
+   "n_flagged/n": 1476,
+   "effect(pts or rho)": 0.00652957291522244,
+   "p": 0.8533111492606592,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "home_faces_physical",
+   "kind": "flag",
+   "n_flagged/n": 1287,
+   "effect(pts or rho)": -0.006849384399191001,
+   "p": 0.8547000155698112,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "d_games_7d_all",
    "kind": "corr",
    "n_flagged/n": 6190,
@@ -305,11 +521,43 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "away_faces_fast_starter",
+   "kind": "flag",
+   "n_flagged/n": 2520,
+   "effect(pts or rho)": -0.004308666092763001,
+   "p": 0.889004414438921,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "kit_dist",
+   "kind": "corr",
+   "n_flagged/n": 2618,
+   "effect(pts or rho)": 0.0025717722633126568,
+   "p": 0.8953594645614381,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "ref_homewin",
    "kind": "corr",
    "n_flagged/n": 5742,
    "effect(pts or rho)": -0.001693603646020966,
    "p": 0.897906312874247,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "away_faces_leaky",
+   "kind": "flag",
+   "n_flagged/n": 2165,
+   "effect(pts or rho)": 0.003655408783109957,
+   "p": 0.9090456386128497,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "away_faces_late_finisher",
+   "kind": "flag",
+   "n_flagged/n": 2279,
+   "effect(pts or rho)": 0.0034870017152558797,
+   "p": 0.911142162131067,
    "p_bonferroni": 1.0
   },
   {
@@ -329,6 +577,14 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "away_faces_card_prone",
+   "kind": "flag",
+   "n_flagged/n": 2256,
+   "effect(pts or rho)": 0.002267652798963506,
+   "p": 0.9435591769039927,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "away_post_break",
    "kind": "flag",
    "n_flagged/n": 865,
@@ -342,6 +598,14 @@
    "n_flagged/n": 6190,
    "effect(pts or rho)": 0.0006175697809041945,
    "p": 0.9612552413009161,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "away_faces_physical",
+   "kind": "flag",
+   "n_flagged/n": 1355,
+   "effect(pts or rho)": 0.0005331874110455796,
+   "p": 0.9885899254117285,
    "p_bonferroni": 1.0
   }
  ],
@@ -379,6 +643,14 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "opp_dominant",
+   "kind": "flag",
+   "n_flagged/n": 178,
+   "effect(pts or rho)": 0.16687119990267496,
+   "p": 0.12516701416125825,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "hour",
    "kind": "corr",
    "n_flagged/n": 277,
@@ -403,6 +675,30 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "opp_cagey",
+   "kind": "flag",
+   "n_flagged/n": 233,
+   "effect(pts or rho)": 0.10448589256620056,
+   "p": 0.2856013581421309,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "opp_leaky",
+   "kind": "flag",
+   "n_flagged/n": 220,
+   "effect(pts or rho)": 0.10450874713305,
+   "p": 0.28688320416624025,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "opp_open_games",
+   "kind": "flag",
+   "n_flagged/n": 224,
+   "effect(pts or rho)": -0.10839108999931121,
+   "p": 0.29044074229295486,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "opp_lowblock",
    "kind": "flag",
    "n_flagged/n": 199,
@@ -411,11 +707,27 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "opp_set_pieces",
+   "kind": "flag",
+   "n_flagged/n": 221,
+   "effect(pts or rho)": 0.09975416325590286,
+   "p": 0.31900804747587364,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "game_w",
    "kind": "corr",
    "n_flagged/n": 619,
    "effect(pts or rho)": -0.03956064209666955,
    "p": 0.3257784551255601,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "opp_deep_block",
+   "kind": "flag",
+   "n_flagged/n": 188,
+   "effect(pts or rho)": -0.10021116101631417,
+   "p": 0.32861075098928955,
    "p_bonferroni": 1.0
   },
   {
@@ -475,6 +787,22 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "opp_counter",
+   "kind": "flag",
+   "n_flagged/n": 77,
+   "effect(pts or rho)": 0.10978934011919357,
+   "p": 0.44178572903831537,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "opp_shot_heavy",
+   "kind": "flag",
+   "n_flagged/n": 211,
+   "effect(pts or rho)": 0.0791099257082605,
+   "p": 0.4457562483783369,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "short_rest",
    "kind": "flag",
    "n_flagged/n": 84,
@@ -488,6 +816,14 @@
    "n_flagged/n": 309,
    "effect(pts or rho)": 0.07015653300057141,
    "p": 0.4678664920513593,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "opp_late_finisher",
+   "kind": "flag",
+   "n_flagged/n": 233,
+   "effect(pts or rho)": 0.06800086531383123,
+   "p": 0.5015305827574488,
    "p_bonferroni": 1.0
   },
   {
@@ -507,11 +843,43 @@
    "p_bonferroni": 1.0
   },
   {
+   "variable": "opp_card_prone",
+   "kind": "flag",
+   "n_flagged/n": 226,
+   "effect(pts or rho)": -0.04098661900023456,
+   "p": 0.6839891353238409,
+   "p_bonferroni": 1.0
+  },
+  {
    "variable": "wind",
    "kind": "corr",
    "n_flagged/n": 525,
    "effect(pts or rho)": 0.016145935314037647,
    "p": 0.7120590663419301,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "opp_clinical",
+   "kind": "flag",
+   "n_flagged/n": 194,
+   "effect(pts or rho)": 0.036394636917213334,
+   "p": 0.7274660034670851,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "opp_fast_starter",
+   "kind": "flag",
+   "n_flagged/n": 248,
+   "effect(pts or rho)": 0.03399559042412851,
+   "p": 0.7338125405120459,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "opp_tight",
+   "kind": "flag",
+   "n_flagged/n": 151,
+   "effect(pts or rho)": 0.037207704655654726,
+   "p": 0.7520694471022473,
    "p_bonferroni": 1.0
   },
   {
@@ -536,6 +904,14 @@
    "n_flagged/n": 603,
    "effect(pts or rho)": -0.004301774459890317,
    "p": 0.9160457794803579,
+   "p_bonferroni": 1.0
+  },
+  {
+   "variable": "opp_physical",
+   "kind": "flag",
+   "n_flagged/n": 137,
+   "effect(pts or rho)": 0.00911179162372518,
+   "p": 0.935298145795551,
    "p_bonferroni": 1.0
   }
  ],

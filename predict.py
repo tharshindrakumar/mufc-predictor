@@ -25,7 +25,7 @@ NOMKT = ["ratings", "logit", "gbm", "dc"]
 WITHMKT = ["mkt", "ratings", "logit", "gbm", "logit+mkt", "gbm+mkt", "dc"]
 
 # v2 inputs: manager tenure, Europe-aware congestion/rotation, low-block style, bogey/revenge, streaks. USE_V2 is decided by ablate.py (see reports/ablation.json).
-V2_TOKENS = ("mgr_", "games_7d_all", "games_14d_all", "rest_all", "eu_", "post_break", "park_10", "opp_park_10", "vs_lowblock", "vs_other", "park_gap", "bogey", "h2h_last_gd", "unbeaten", "winless")
+V2_TOKENS = ("tag_", "opp_tag_", "vs_tag_", "ref_club", "mgr_", "games_7d_all", "games_14d_all", "rest_all", "eu_", "post_break", "park_10", "opp_park_10", "vs_lowblock", "vs_other", "park_gap", "bogey", "h2h_last_gd", "unbeaten", "winless")
 USE_V2 = False   # ablate.py: no group of v2 inputs improved out-of-sample log loss (all differences >= 0), so the live model stays v1
 def is_v2(c): return re.sub(r"^(d|h|a)_", "", c).startswith(V2_TOKENS)
 def fund_cols(df, v2=None):

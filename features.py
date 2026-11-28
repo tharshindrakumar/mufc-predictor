@@ -139,6 +139,41 @@ def add_europe(L):
     L["rest_all"] = np.minimum(rest, 30); L["post_break"] = ((L.rest_all >= 12) & (L.md > 0)).astype(float)   # back from an international break
     return L
 
+# Tactical tags: a team can carry several at once. Each is a pre-match label from its last 10 league matches, cut at league-wide percentiles
+# (a fixed rule, so the thresholds hardly drift). Football-data has no possession or passing data, so these are shot/goal/card based proxies.
+TAGS = {
+    "deep_block": ("Deep block", lambda L, q: L.park_10 > q(L.park_10, .70)), "dominant": ("Dominates shots", lambda L, q: L.park_10 < q(L.park_10, .30)),
+    "shot_heavy": ("Shoots a lot", lambda L, q: L.sh_10 >= q(L.sh_10, .67)), "clinical": ("Clinical finishing", lambda L, q: L.conv_10 >= q(L.conv_10, .67)),
+    "counter": ("Counter-attacking", lambda L, q: (L.sh_10 <= q(L.sh_10, .40)) & (L.gf_10 >= q(L.gf_10, .50))),
+    "physical": ("Physical and foul-heavy", lambda L, q: (L.foul_10 >= q(L.foul_10, .67)) & (L.yel_10 >= q(L.yel_10, .60))),
+    "set_pieces": ("Corner and set-piece heavy", lambda L, q: L.corn_10 >= q(L.corn_10, .67)),
+    "tight": ("Tight defence", lambda L, q: (L.sota_10 <= q(L.sota_10, .33)) & (L.ga_10 <= q(L.ga_10, .40))), "leaky": ("Leaky defence", lambda L, q: L.sota_10 >= q(L.sota_10, .67)),
+    "open_games": ("Open, high-scoring games", lambda L, q: (L.gf_10 + L.ga_10) >= q(L.gf_10 + L.ga_10, .67)), "cagey": ("Cagey, low-scoring games", lambda L, q: (L.gf_10 + L.ga_10) <= q(L.gf_10 + L.ga_10, .33)),
+    "fast_starter": ("Fast starters", lambda L, q: L.fh_gf_10 >= q(L.fh_gf_10, .67)), "late_finisher": ("Late finishers", lambda L, q: L.sh_gf_10 >= q(L.sh_gf_10, .67)),
+    "card_prone": ("Card-prone", lambda L, q: L.yel_10 >= q(L.yel_10, .67)),
+}
+
+def add_tags(L):
+    q = lambda s, p: s.quantile(p); ok = L.sh_10.notna() & L.sota_10.notna()
+    for k, (_, rule) in TAGS.items(): L[f"tag_{k}"] = rule(L, q).astype(float).where(ok)
+    opp = L[["mid", "team", *[f"tag_{k}" for k in TAGS]]].rename(columns={"team": "opp", **{f"tag_{k}": f"opp_tag_{k}" for k in TAGS}})
+    L = L.merge(opp, on=["mid", "opp"], how="left").sort_values(["team", "date", "mid"]).reset_index(drop=True)
+    for k in TAGS:   # how this team has done (v Elo expectation) against opponents carrying the tag, strictly before the match
+        L[f"vs_tag_{k}"] = L.groupby("team").apply(lambda x, k=k: x.perf.where(x[f"opp_tag_{k}"] == 1).shift(1).expanding(min_periods=5).mean(), include_groups=False).reset_index(level=0, drop=True)
+    return L
+
+def add_referee_club(L, df):
+    """How a club has done (v Elo expectation) under this referee before: the 'this ref always gives them nothing' idea. Blank for upcoming games until a referee is named."""
+    L["ref"] = L.mid.map(df.Referee); g = L.groupby(["team", "ref"])
+    L["ref_club_perf"] = g.perf.transform(lambda s: s.shift(1).expanding(min_periods=3).mean()); L["ref_club_n"] = g.cumcount().clip(upper=30)
+    return L.drop(columns="ref")
+
+def lab(hexcol):
+    """sRGB hex -> CIE Lab, so colour distance matches what the eye sees."""
+    c = np.array([int(hexcol[i:i + 2], 16) / 255 for i in (1, 3, 5)]); c = np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+    xyz = np.array([[.4124, .3576, .1805], [.2126, .7152, .0722], [.0193, .1192, .9505]]) @ c / np.array([.95047, 1, 1.08883]); f = np.where(xyz > .008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+    return np.array([116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])])
+
 def add_style(L):
     """Low-block opponents, the team's record against them, bogey teams, streaks, and revenge games."""
     L["park_10"] = (L.sha_10 - L.sh_10) / (L.sha_10 + L.sh_10)               # > 0: concedes more shots than it takes (sits deep)
@@ -198,6 +233,11 @@ def add_context(df):
     add_market(df)
     # fun calendar factors (tested in analysis.py only; the model never sees them)
     phase = ((df.Date.map(lambda d: d.to_julian_date()) - 2451550.1) / 29.530588853) % 1
+    kit = {t: lab(c["shirt"]) for t, c in CLUB_COLORS.items()}   # today's home shirts, applied to every season: a rough fun variable
+    df["kit_dist"] = [float(np.linalg.norm(kit[h] - kit[a])) if h in kit and a in kit else np.nan for h, a in zip(df.HomeTeam, df.AwayTeam)]
+    df["kit_clash"] = (df.kit_dist < 25).astype(float).where(df.kit_dist.notna())
+    alt = pd.read_csv(DATA / "altitude.csv").set_index("team").m if (DATA / "altitude.csv").exists() else pd.Series(dtype=float)
+    df["alt_home"] = df.HomeTeam.map(alt); df["alt_diff"] = df.alt_home - df.AwayTeam.map(alt)   # metres above the visitors' own ground
     df["fullmoon"] = ((phase - 0.5).abs() < 0.07).astype(int); df["fri13"] = ((df.dow == 4) & (df.Date.dt.day == 13)).astype(int)
     lastsun = lambda y, m: (lambda d: d - pd.Timedelta(days=(d.weekday() + 1) % 7))(pd.Timestamp(y, m + 1, 1) - pd.Timedelta(days=1) if m < 12 else pd.Timestamp(y, 12, 31))
     changes = [lastsun(y, m) for y in range(2009, 2028) for m in (3, 10)]
@@ -226,7 +266,7 @@ def add_context(df):
 
 def build():
     df = load(); df, elo = add_elo(df); add_pi(df)
-    L = team_features(long_table(df)); L = add_managers(L); L = add_europe(L); L = add_style(L)
+    L = team_features(long_table(df)); L = add_managers(L); L = add_europe(L); L = add_style(L); L = add_tags(L); L = add_referee_club(L, df)
     fcols = [c for c in L.columns if c not in RAW]
     for side, flag in (("h", 1), ("a", 0)):
         df = df.join(L[L.home == flag].set_index("mid")[fcols].add_prefix(f"{side}_"))

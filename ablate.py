@@ -6,7 +6,8 @@ import predict
 from config import *
 
 GROUPS = {"managers": ("mgr_",), "europe_rotation": ("games_7d_all", "games_14d_all", "rest_all", "eu_", "post_break"),
-          "style_bogey_revenge": ("park_10", "opp_park_10", "vs_lowblock", "vs_other", "park_gap", "bogey", "h2h_last_gd"), "streaks": ("unbeaten", "winless")}
+          "style_bogey_revenge": ("park_10", "opp_park_10", "vs_lowblock", "vs_other", "park_gap", "bogey", "h2h_last_gd"), "streaks": ("unbeaten", "winless"),
+          "tactical_tags": ("tag_", "opp_tag_", "vs_tag_"), "referee_club": ("ref_club",)}
 
 def main():
     df = pd.read_csv(DATA / "features.csv", parse_dates=["Date"], low_memory=False); played = df[df.played & df.p_h.notna()]

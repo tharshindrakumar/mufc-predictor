@@ -41,6 +41,11 @@ def main():
           "home_euro_soon", "away_euro_soon", "home_euro_trip", "away_euro_trip", "home_post_break", "away_post_break", "home_vs_lowblock", "home_lowblock_struggler",
           "home_revenge", "away_revenge", "fullmoon", "fri13", "clock_change"]
     ln = ["game_w", "temp", "rain", "wind", "hour", "dow", "month", "d_rest", "d_games_14d", "travel_km", "ref_homewin", "ref_cards", "h_bogey", "h_unbeaten", "a_unbeaten", "h_winless", "a_winless", "d_games_7d_all"]
+    from features import TAGS   # tactical tags: does a style matchup move results beyond the bookmakers' view?
+    d["d_ref_club_perf"] = d.h_ref_club_perf - d.a_ref_club_perf
+    for k in TAGS: d[f"home_faces_{k}"] = d[f"a_tag_{k}"]; d[f"away_faces_{k}"] = d[f"h_tag_{k}"]
+    lf += [f"home_faces_{k}" for k in TAGS] + [f"away_faces_{k}" for k in TAGS] + ["kit_clash"]
+    ln += ["kit_dist", "alt_home", "alt_diff", "d_ref_club_perf"]
     txt = ["# Niche-variable tests vs bookmaker expectation\n", run_tests(d, lf, ln, "LEAGUE-WIDE (home team's points vs market)")]
     league_R = run_tests.last
     mu = d[d.mu == 1].copy()
@@ -51,11 +56,12 @@ def main():
     mu["mu_new_mgr"] = mu.mu_mgr_days <= 45
     mu["mu_euro_soon"] = np.where(mu.mu_home == 1, mu.h_eu_next4, mu.a_eu_next4) > 0
     mu["mu_post_break"] = np.where(mu.mu_home == 1, mu.h_post_break, mu.a_post_break) > 0
+    for k in TAGS: mu[f"opp_{k}"] = np.where(mu.mu_home == 1, mu[f"a_tag_{k}"], mu[f"h_tag_{k}"]) > 0
     mu["short_rest"] = (np.where(mu.mu_home == 1, mu.h_rest, mu.a_rest) <= 3).astype(int)
     lb = mu[np.where(mu.mu_home == 1, mu.a_park_10, mu.h_park_10) == np.where(mu.mu_home == 1, mu.a_park_10, mu.h_park_10)]
     mu_note = (f"\nMan United v low-block opponents (shots conceded outweigh shots taken by >10%): {int(lb.opp_lowblock.sum())} matches, "
                f"{lb.resid[lb.opp_lowblock].mean():+.3f} points per match v bookmaker expectation, against {lb.resid[~lb.opp_lowblock].mean():+.3f} v everyone else.")
-    txt += ["\n" + run_tests(mu, ["game_window", "evening_ko", "short_rest", "new_manager_60d", "mu_interim", "rainy", "windy", "cold", "xmas", "home", "opp_lowblock", "mu_new_mgr", "mu_euro_soon", "mu_post_break"],
+    txt += ["\n" + run_tests(mu, ["game_window", "evening_ko", "short_rest", "new_manager_60d", "mu_interim", "rainy", "windy", "cold", "xmas", "home", "opp_lowblock", "mu_new_mgr", "mu_euro_soon", "mu_post_break", *[f"opp_{k}" for k in TAGS]],
                             ["game_w", "mu_mgr_days", "temp", "rain", "wind", "hour", "dow", "month", "ref_homewin", "ref_cards"], "MAN UNITED ONLY"), mu_note]
     import json
     json.dump(dict(league=league_R.to_dict("records"), mu=run_tests.last.to_dict("records"), n_league=int(len(d)), n_mu=int(len(mu))),
