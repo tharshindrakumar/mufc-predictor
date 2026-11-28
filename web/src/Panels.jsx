@@ -317,12 +317,27 @@ export function Matchups({ data, sc, cls = "" }) {
 }
 
 /* Simulated match: scorers, assists and cards. A simulation, not a prediction. */
-const eventText = (e) => (e.type === "goal" ? `Goal, ${e.player}${e.assist ? ` (assist ${e.assist})` : " (no assist)"}` : e.type === "yellow" ? `Yellow card, ${e.player}` : `Red card, ${e.player}`);
+const ICON = { goal: ["Goal", <g key="g"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.6" /><circle cx="8" cy="8" r="2.2" fill="currentColor" /></g>], yellow: ["Yellow card", <rect key="y" x="4" y="1.5" width="8" height="13" rx="1.5" fill="#F2C500" />], red: ["Red card", <rect key="r" x="4" y="1.5" width="8" height="13" rx="1.5" fill="#D62828" />] };
+// Scoreboard like a live-score card: names and score across the top, then one row per player and event type, home on the left, away on the right.
 function Timeline({ game, home, away }) {
-  return (<>
-    <p className="f-n text-3xl md:text-4xl font-bold leading-tight mb-3" aria-live="polite" aria-atomic="true">{home} {game.goals[0]}-{game.goals[1]} {away}</p>
-    {game.events.length ? <ol className="f-n text-base space-y-1.5">{game.events.map((e, i) => <li key={i} className="flex gap-3"><span className="min-w-28">{e.side === 0 ? home : away}</span><span><b>{e.min}'</b> {eventText(e)}</span></li>)}</ol> : <p className="text-sm">Nothing happened.</p>}
-  </>);
+  const rows = [];
+  game.events.forEach((e) => {
+    let r = rows.find((x) => x.side === e.side && x.type === e.type && x.player === e.player);
+    if (!r) rows.push((r = { side: e.side, type: e.type, player: e.player, mins: [], assists: [], first: e.min }));
+    r.mins.push(e.min); if (e.type === "goal") r.assists.push([e.assist || "none", e.min]);
+  });
+  rows.sort((x, y) => x.first - y.first);
+  return (<div className="f-n">
+    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center mb-4">
+      <p className="text-lg md:text-xl font-semibold">{home}</p>
+      <p className="text-4xl md:text-5xl font-bold tabular-nums whitespace-nowrap" aria-live="polite" aria-atomic="true">{game.goals[0]} - {game.goals[1]}</p>
+      <p className="text-lg md:text-xl font-semibold">{away}</p>
+    </div>
+    {rows.length ? <ol className="space-y-2.5">{rows.map((r, i) => {
+      const [label, shape] = ICON[r.type], txt = (<div className={r.side ? "text-right" : "text-left"}><span className="text-base">{r.player} <span className="font-semibold">{r.mins.map((m) => `${m}'`).join(", ")}</span></span>{r.type === "goal" && <span className="block text-xs" style={{ color: mixFg(75) }}>assist: {[...new Set(r.assists.map((a) => a[0]))].map((n) => `${n} ${r.assists.filter((a) => a[0] === n).map((a) => `${a[1]}'`).join(", ")}`).join("; ")}</span>}</div>);
+      return (<li key={i} className="grid grid-cols-[1fr_2rem_1fr] items-start gap-2">{r.side ? <span /> : txt}<svg viewBox="0 0 16 16" className="w-5 h-5 mx-auto mt-0.5" role="img" aria-label={label}>{shape}</svg>{r.side ? txt : <span />}</li>);
+    })}</ol> : <p className="text-sm text-center">Nothing happened.</p>}
+  </div>);
 }
 
 export function MatchSim({ sc, cls = "" }) {
@@ -340,7 +355,7 @@ export function MatchSim({ sc, cls = "" }) {
       <h2 id="matchsim-h" className="f-d text-2xl md:text-3xl">Simulated match: scorers, assists and cards</h2>
       <p className="text-sm mb-1" style={{ color: mixFg(80) }}>A simulation, not a prediction. The scoreline comes from the model above (and follows the sliders). Scorers, assists and cards are then allocated from each player's season rates in the public FPL data, using an assumed lineup (each club's last XI minus injured or suspended players). About {pc(data.sim.cover)} of goals come from that XI; the rest go to substitutes or unexpected starters. Goal and card minutes are generic.</p>
       {bt && <p className="text-xs mb-4" style={{ color: mixFg(75) }}>Backtest, GW {bt.gameweeks[0]} to {bt.gameweeks.at(-1)}, {bt.player_matches.toLocaleString()} player-matches ({bt.goals} goals): scorer probabilities beat an even split across the lineup by {(skill * 100).toFixed(1)}% on Brier score ({bt.scorer.brier.toFixed(4)} v {bt.scorer.brier_base.toFixed(4)}), and averaged {pc(bt.scorer.mean_pred)} against {pc(bt.scorer.mean_actual)} actual. Card rates use position averages: individual card history did not beat them.</p>}
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="grid gap-10 max-w-3xl">
         <div>
           <h3 className="f-d text-xl mb-2">The average game <span className="f-n text-xs font-normal" style={{ color: mixFg(75) }}>(likeliest score and likeliest players)</span></h3>
           <Timeline game={avg} home={fx.home} away={fx.away} />
@@ -358,7 +373,7 @@ export function MatchSim({ sc, cls = "" }) {
         </div>
         <div>
           <h3 className="f-d text-xl mb-2">{game ? "One simulated game" : "See one possible game"}</h3>
-          {game ? <Timeline game={game} home={fx.home} away={fx.away} /> : <p className="text-sm mb-3">One random game drawn from the same model. Any single game is just one draw: the average on the left is the real output.</p>}
+          {game ? <Timeline game={game} home={fx.home} away={fx.away} /> : <p className="text-sm mb-3">One random game drawn from the same model. Any single game is just one draw: the average above is the real output.</p>}
           <div className="flex flex-wrap gap-2 mt-3">
             <button onClick={() => setSeed((s) => s + 1)} className="f-n text-xs border border-[var(--s-line)] px-4 py-2 min-h-10 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">{game ? "Simulate another game" : "Simulate one game"}</button>
             {game && <button onClick={() => setSeed(0)} className="f-n text-xs border border-[var(--s-line)] px-4 py-2 min-h-10 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">Back to the average</button>}
