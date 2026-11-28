@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T12:13",
+ "generated": "2026-11-28T12:24",
  "fixture": {
   "home": "Man United",
   "away": "Brentford",
@@ -109,6 +109,32 @@
    "gbm": 0.0607,
    "dc": 0.321
   }
+ },
+ "lastMatch": {
+  "gw": 11,
+  "home": "Liverpool",
+  "away": "Man United",
+  "score": [
+   4,
+   0
+  ],
+  "xg": [
+   4.35,
+   0.64
+  ],
+  "xi": [
+   "Tielemans",
+   "Lammens",
+   "Dorgu",
+   "De Ligt",
+   "Dalot",
+   "Martinez",
+   "Yoro",
+   "B.Fernandes",
+   "Mbeumo",
+   "Cunha",
+   "Mainoo"
+  ]
  },
  "gameweeks": [
   {

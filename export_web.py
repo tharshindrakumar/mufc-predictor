@@ -13,13 +13,16 @@ def main():
     bt = json.load(open(REPORTS / "backtest.json")); elo = pd.read_csv(DATA / "elo_now.csv", index_col=0).elo
     matches = pd.read_csv(DATA / "matches.csv", parse_dates=["Date"]); S = track.settle(log, matches)
     done = {(x.home, x.away, x.match_date): x for x in S.itertuples()}
+    oddsf = DATA / "odds_upcoming.csv"; odds = {}
+    if oddsf.exists():
+        for q in pd.read_csv(oddsf, parse_dates=["Date"]).itertuples(): odds[(q.HomeTeam, q.AwayTeam, q.Date)] = [float(x) for x in features.shin([q.PSH, q.PSD, q.PSA])]
     gws = []
     for g, x in log.groupby("gw"):
         rows = []
         for q in x.sort_values("match_date").itertuples():
             d = done.get((q.home, q.away, q.match_date))
             rows.append(dict(home=q.home, away=q.away, date=f"{q.match_date:%Y-%m-%d}", p=[float(q.p_h), float(q.p_d), float(q.p_a)],
-                             score=None if d is None else [int(d.FTHG), int(d.FTAG)], market=None if d is None else [float(d.m_h), float(d.m_d), float(d.m_a)]))
+                             score=None if d is None else [int(d.FTHG), int(d.FTAG)], market=odds.get((q.home, q.away, q.match_date)) if d is None else [float(d.m_h), float(d.m_d), float(d.m_a)]))
         gws.append(dict(gw=int(g), matches=rows))
     cur = track.season_of(pd.Timestamp.now()); seasons = []
     for s in sorted(set(log.match_date.map(track.season_of)) | set(S.season), reverse=True):
@@ -40,7 +43,14 @@ def main():
                             ensemble=[float(r.p_h), float(r.p_d), float(r.p_a)], elo=[float(elo.get(r.home, 0)), float(elo.get(r.away, 0))]),
                dc=dict(lambdaHome=lh, lambdaAway=la, rho=float(m["rho"]), homeAdv=float(m["home"]), xi=dc.XI, years=dc.YEARS),
                backtest=dict(n=bt["n"], seasons=bt["seasons"], models={k: bt["table"][k] for k in keep}, calibration=bt["calibration"], weights=bt["weights"]["nomkt"]))
-    out["gameweeks"] = gws; out["seasons"] = seasons; out["formations"] = dict(mu=fm(TEAM), opp=fm(r.away if r.home == TEAM else r.home))
+    fx = ROOT / "tracking/fpl_xg.csv"; last = None
+    if fx.exists():
+        z = pd.read_csv(fx); z = z[(z.home == TEAM) | (z.away == TEAM)].sort_values("kickoff")
+        if len(z):
+            q = z.iloc[-1]; mine = q.home == TEAM
+            last = dict(gw=int(q.gw), home=q.home, away=q.away, score=[int(q.home_goals), int(q.away_goals)], xg=[None if pd.isna(q.home_xg) else float(q.home_xg), None if pd.isna(q.away_xg) else float(q.away_xg)],
+                        xi=[s.split(":")[0] for s in str(q.home_xi if mine else q.away_xi).split(";") if s])
+    out["lastMatch"] = last; out["gameweeks"] = gws; out["seasons"] = seasons; out["formations"] = dict(mu=fm(TEAM), opp=fm(r.away if r.home == TEAM else r.home))
     snaps = sorted((ROOT / "tracking/injuries").glob("*.json")); rows = json.loads(snaps[-1].read_text()) if snaps else []
     pick = lambda t: sorted([dict(player=x["player"], status=x["status"], chance=x["chance"], news=x["news"]) for x in rows if x["team"] == t], key=lambda x: -next((y["minutes"] for y in rows if y["player"] == x["player"] and y["team"] == t), 0))[:8]
     out["availability"] = dict(date=snaps[-1].stem if snaps else None, mu=pick(TEAM), opp=pick(r.away if r.home == TEAM else r.home))

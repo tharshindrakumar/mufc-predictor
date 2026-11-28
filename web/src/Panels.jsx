@@ -53,7 +53,8 @@ export function Sandbox({ sc, cls = "" }) {
             <div className="text-xs mb-4" style={{ color: mixFg(80) }}>
               <p className="font-semibold">Public availability feed, {data.availability.date}</p>
               {[["Man United", data.availability.mu], [opp, data.availability.opp]].map(([t, L]) => <p key={t}>{t}: {L.length ? L.map((x) => `${x.player} (${x.status === "i" ? "injured" : x.status === "s" ? "suspended" : "doubt"}${x.chance != null ? `, ${x.chance}%` : ""})`).join(", ") : "no flagged players"}</p>)}
-              <p style={{ color: mixFg(60) }}>Reference only: the model does not use injuries yet.</p>
+              {data.lastMatch && <p>Last match, GW{data.lastMatch.gw}: {data.lastMatch.home} {data.lastMatch.score[0]}-{data.lastMatch.score[1]} {data.lastMatch.away}{data.lastMatch.xg[0] != null ? `, xG ${data.lastMatch.xg[0].toFixed(2)} v ${data.lastMatch.xg[1].toFixed(2)}` : ""}. United XI: {data.lastMatch.xi.join(", ")}.</p>}
+              <p style={{ color: mixFg(60) }}>Reference only: the model does not use injuries or lineups yet.</p>
             </div>
           )}
           <button onClick={reset} className="f-n text-xs border border-[var(--s-line)] px-3 py-2 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">Reset to fitted baseline</button>
@@ -179,14 +180,14 @@ export function Gameweeks({ data, cls = "" }) {
         {cur.matches.map((m) => (
           <div key={m.home + m.away} className={`grid grid-cols-[1fr_auto_1fr] md:grid-cols-[1fr_2fr_1fr_auto] items-center gap-x-3 gap-y-1 py-2 px-2 ${m.home === "Man United" || m.away === "Man United" ? "outline outline-2 outline-[var(--s-line)]" : "border-b"}`} style={{ borderColor: mixFg(25) }}>
             <span className="text-right font-semibold text-sm">{m.home}</span>
-            <div className="col-span-3 md:col-span-1 order-last md:order-none"><WDLBar p={m.p} h="h-3.5" /></div>
+            <div className="col-span-3 md:col-span-1 order-last md:order-none"><WDLBar p={m.p} h="h-3.5" />{m.market && <div className="mt-1" title="Bookmakers (margin removed)"><WDLBar p={m.market} h="h-1.5" /></div>}</div>
             <span className="font-semibold text-sm">{m.away}</span>
             <span className="f-n text-xs text-right min-w-24 hidden md:block" style={{ color: mixFg(80) }}>{m.score ? `${m.score[0]}-${m.score[1]}` : m.date.slice(5)}</span>
             <span className="f-n text-[11px] md:hidden col-span-3" style={{ color: mixFg(70) }}>{m.date} {m.score ? `| result ${m.score[0]}-${m.score[1]}` : ""} | {pct(m.p[0], 0)} / {pct(m.p[1], 0)} / {pct(m.p[2], 0)}</span>
           </div>
         ))}
       </div>
-      <p className="f-n text-[11px] mt-3" style={{ color: mixFg(70) }}>Bar: home win, draw, away win. Home win shown in the accent colour.</p>
+      <p className="f-n text-[11px] mt-3" style={{ color: mixFg(70) }}>Thick bar: model (home win, draw, away win; home win in the accent colour). Thin bar: bookmakers, when their odds are available.</p>
       <SeasonRecord data={data} />
     </section>
   );
