@@ -1,6 +1,6 @@
 # Premier League Match Predictor (Man United focus)
 
-[![tests](https://github.com/<USER>/<REPO>/actions/workflows/ci.yml/badge.svg)](https://github.com/<USER>/<REPO>/actions)
+[![tests](https://github.com/tharshindrakumar/mufc-predictor/actions/workflows/ci.yml/badge.svg)](https://github.com/tharshindrakumar/mufc-predictor/actions)
 
 An end-to-end forecasting pipeline for every Premier League match, with Manchester United as the flagship case (daily briefing, manager-tenure features, club-specific tests): automated data ingestion, ~110 leakage-controlled
 features, five model families, an ensemble whose weights are learned from walk-forward out-of-sample log loss, and a daily briefing that

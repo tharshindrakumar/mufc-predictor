@@ -50,7 +50,7 @@ STADIUMS = {
     "Wigan": (53.548, -2.654), "Wolves": (52.590, -2.130),
 }
 
-REPO_URL = ""   # set to your GitHub URL to show a source link on the dashboard
+REPO_URL = "https://github.com/tharshindrakumar/mufc-predictor"   # set to your GitHub URL to show a source link on the dashboard
 
 # Formations come from tracking/formations.json (written by set_formation.py). Clubs not listed fall back to this shape, labelled "assumed".
 DEFAULT_FORMATION = "4-4-2"
