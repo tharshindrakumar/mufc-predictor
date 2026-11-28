@@ -33,3 +33,7 @@ test("goal minutes follow a supplied distribution", () => {
   const d = Array(90).fill(0); d[79] = 1; const mins = { goal: d };   // all goals at minute 80
   for (let s = 1; s < 20; s++) simulateGame(G, club, club, { ...sim, minutes: mins }, mulberry32(s)).events.filter((e) => e.type === "goal").forEach((e) => assert.equal(e.min, 80));
 });
+
+test("exact-game probability: score matches the grid and the full game is rarer", () => {
+  for (let s = 1; s < 30; s++) { const g = simulateGame(G, club, club, sim, mulberry32(s)); assert.equal(g.pScore, G[g.goals[0]][g.goals[1]]); assert.ok(g.pGame > 0 && g.pGame <= g.pScore); }
+});

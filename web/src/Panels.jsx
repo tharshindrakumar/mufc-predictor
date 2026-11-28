@@ -350,6 +350,7 @@ function Timeline({ game, home, away }) {
   </div>);
 }
 
+const pctFine = (v) => `${(v * 100).toFixed(v < 0.01 ? 2 : 1)}%`;
 export function MatchSim({ sc, cls = "" }) {
   const { fx, data, res } = sc, H = data.clubs[fx.home], A = data.clubs[fx.away], ok = !!(H?.squad?.length && A?.squad?.length && data.sim);
   const [seed, setSeed] = useState(0); // 0 = the average view; any other value = one simulated game
@@ -383,7 +384,7 @@ export function MatchSim({ sc, cls = "" }) {
         </div>
         <div>
           <h3 className="f-d text-xl mb-2">{game ? "One simulated game" : "See one possible game"}</h3>
-          {game ? <Timeline game={game} home={fx.home} away={fx.away} /> : <p className="text-sm mb-3">One random game drawn from the same model. Any single game is just one draw: the average above is the real output.</p>}
+          {game ? (<><Timeline game={game} home={fx.home} away={fx.away} /><p className="text-sm mt-3" style={{ color: mixFg(85) }}>Chance of exactly this score: <b>{pctFine(game.pScore)}</b> (1 in {Math.round(1 / game.pScore).toLocaleString()}). Chance of exactly this game, with these scorers, assisters and cards in this order: <b>1 in {Math.round(1 / game.pGame).toLocaleString()}</b>. Minutes are not counted.</p></>) : <p className="text-sm mb-3">One random game drawn from the same model. Any single game is just one draw: the average above is the real output.</p>}
           <div className="flex flex-wrap gap-2 mt-3">
             <button onClick={() => setSeed((s) => s + 1)} className="f-n text-xs border border-[var(--s-line)] px-4 py-2 min-h-10 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">{game ? "Simulate another game" : "Simulate one game"}</button>
             {game && <button onClick={() => setSeed(0)} className="f-n text-xs border border-[var(--s-line)] px-4 py-2 min-h-10 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">Back to the average</button>}
