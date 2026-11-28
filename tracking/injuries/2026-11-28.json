@@ -6,7 +6,11 @@
 "chance": 75,
 "news": "Shoulder injury - 75% chance of playing",
 "minutes": 969,
-"selected_pct": 42.7
+"selected_pct": 42.7,
+"yellows": 1,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Arsenal",
@@ -15,7 +19,11 @@
 "chance": 0,
 "news": "Thigh injury - Expected back 20 Dec",
 "minutes": 596,
-"selected_pct": 5.0
+"selected_pct": 5.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Arsenal",
@@ -24,7 +32,11 @@
 "chance": 0,
 "news": "Hamstring injury - Unknown return date",
 "minutes": 100,
-"selected_pct": 0.4
+"selected_pct": 0.4,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Aston Villa",
@@ -33,7 +45,11 @@
 "chance": 0,
 "news": "Knee injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Aston Villa",
@@ -42,7 +58,24 @@
 "chance": 0,
 "news": "Hamstring injury - Expected back 2 Jan",
 "minutes": 158,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Bournemouth",
+"player": "Smith",
+"status": "a",
+"chance": null,
+"news": "",
+"minutes": 933,
+"selected_pct": 0.2,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Bournemouth",
@@ -51,7 +84,24 @@
 "chance": 0,
 "news": "Thigh injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Bournemouth",
+"player": "Tavernier",
+"status": "a",
+"chance": null,
+"news": "",
+"minutes": 930,
+"selected_pct": 34.6,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Bournemouth",
@@ -60,7 +110,11 @@
 "chance": 75,
 "news": "Illness - 75% chance of playing",
 "minutes": 86,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Bournemouth",
@@ -69,7 +123,11 @@
 "chance": 0,
 "news": "Hamstring injury - Unknown return date",
 "minutes": 17,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Bournemouth",
@@ -78,7 +136,24 @@
 "chance": 75,
 "news": "Illness - 75% chance of playing",
 "minutes": 68,
-"selected_pct": 0.7
+"selected_pct": 0.7,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Bournemouth",
+"player": "Silva",
+"status": "a",
+"chance": null,
+"news": "",
+"minutes": 990,
+"selected_pct": 4.4,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Bournemouth",
@@ -87,7 +162,11 @@
 "chance": 0,
 "news": "Ankle injury - Unknown return date",
 "minutes": 18,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brentford",
@@ -96,7 +175,11 @@
 "chance": 0,
 "news": "Knee injury - Expected back 2 Dec",
 "minutes": 241,
-"selected_pct": 0.7
+"selected_pct": 0.7,
+"yellows": 1,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brentford",
@@ -105,7 +188,11 @@
 "chance": 0,
 "news": "Hip injury - Unknown return date",
 "minutes": 2,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brentford",
@@ -114,7 +201,24 @@
 "chance": 0,
 "news": "Hamstring injury - Expected back 2 Dec",
 "minutes": 350,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 1,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Brentford",
+"player": "Janelt",
+"status": "a",
+"chance": 100,
+"news": "",
+"minutes": 891,
+"selected_pct": 1.5,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brentford",
@@ -123,7 +227,11 @@
 "chance": 0,
 "news": "Lack of match fitness - Expected back 5 Dec",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brentford",
@@ -132,7 +240,11 @@
 "chance": 0,
 "news": "Lack of match fitness - Expected back 5 Dec",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brentford",
@@ -141,7 +253,11 @@
 "chance": 0,
 "news": "Suspended until 5 Dec",
 "minutes": 824,
-"selected_pct": 6.2
+"selected_pct": 6.2,
+"yellows": 4,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brentford",
@@ -150,7 +266,11 @@
 "chance": 0,
 "news": "Unspecified injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.5
+"selected_pct": 0.5,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brighton",
@@ -159,7 +279,11 @@
 "chance": 75,
 "news": "Illness - 75% chance of playing",
 "minutes": 848,
-"selected_pct": 0.7
+"selected_pct": 0.7,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brighton",
@@ -168,7 +292,11 @@
 "chance": 0,
 "news": "Suspended until 2 Dec",
 "minutes": 442,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 2,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brighton",
@@ -177,7 +305,24 @@
 "chance": 0,
 "news": "Hamstring injury - Expected back 2 Dec",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Brighton",
+"player": "Gro\u00df",
+"status": "a",
+"chance": null,
+"news": "",
+"minutes": 970,
+"selected_pct": 50.0,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brighton",
@@ -186,7 +331,11 @@
 "chance": 75,
 "news": "Ankle injury - 75% chance of playing",
 "minutes": 10,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brighton",
@@ -195,7 +344,11 @@
 "chance": 0,
 "news": "Unspecified injury - Unknown return date",
 "minutes": 12,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brighton",
@@ -204,7 +357,11 @@
 "chance": 0,
 "news": "Knee injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brighton",
@@ -213,7 +370,11 @@
 "chance": 0,
 "news": "Ankle injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brighton",
@@ -222,7 +383,11 @@
 "chance": 0,
 "news": "Unspecified injury - Unknown return date",
 "minutes": 322,
-"selected_pct": 2.2
+"selected_pct": 2.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Brighton",
@@ -231,7 +396,24 @@
 "chance": 75,
 "news": "Unspecified injury - 75% chance of playing",
 "minutes": 37,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Brighton",
+"player": "Andr\u00e9s",
+"status": "a",
+"chance": 100,
+"news": "",
+"minutes": 540,
+"selected_pct": 0.1,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Chelsea",
@@ -240,7 +422,11 @@
 "chance": 0,
 "news": "Knee injury - Unknown return date",
 "minutes": 292,
-"selected_pct": 3.1
+"selected_pct": 3.1,
+"yellows": 1,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Chelsea",
@@ -249,7 +435,24 @@
 "chance": 0,
 "news": "Back injury - Unknown return date",
 "minutes": 412,
-"selected_pct": 0.5
+"selected_pct": 0.5,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Chelsea",
+"player": "Neto",
+"status": "a",
+"chance": null,
+"news": "",
+"minutes": 854,
+"selected_pct": 4.2,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Chelsea",
@@ -258,7 +461,11 @@
 "chance": 0,
 "news": "Ankle injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Chelsea",
@@ -267,7 +474,11 @@
 "chance": 0,
 "news": "Thigh injury - Unknown return date",
 "minutes": 521,
-"selected_pct": 26.2
+"selected_pct": 26.1,
+"yellows": 1,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Chelsea",
@@ -276,7 +487,11 @@
 "chance": 0,
 "news": "Hamstring injury - Unknown return date",
 "minutes": 634,
-"selected_pct": 4.0
+"selected_pct": 4.0,
+"yellows": 1,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Coventry",
@@ -285,7 +500,11 @@
 "chance": 0,
 "news": "Knee injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Coventry",
@@ -294,7 +513,11 @@
 "chance": 0,
 "news": "Calf injury - Unknown return date",
 "minutes": 360,
-"selected_pct": 0.4
+"selected_pct": 0.4,
+"yellows": 1,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Coventry",
@@ -303,7 +526,11 @@
 "chance": 75,
 "news": "Knee injury - 75% chance of playing",
 "minutes": 326,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Coventry",
@@ -312,7 +539,11 @@
 "chance": 0,
 "news": "Ankle injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Coventry",
@@ -321,7 +552,11 @@
 "chance": 0,
 "news": "Lack of match fitness - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Coventry",
@@ -330,7 +565,11 @@
 "chance": 0,
 "news": "Ankle injury - Unknown return date",
 "minutes": 487,
-"selected_pct": 0.3
+"selected_pct": 0.3,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Coventry",
@@ -339,7 +578,11 @@
 "chance": 75,
 "news": "Unspecified injury - 75% chance of playing",
 "minutes": 647,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 3,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Crystal Palace",
@@ -348,7 +591,11 @@
 "chance": 0,
 "news": "Knee injury - Unknown return date",
 "minutes": 72,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Crystal Palace",
@@ -357,7 +604,11 @@
 "chance": 0,
 "news": "Groin injury - Expected back 29 Nov",
 "minutes": 15,
-"selected_pct": 0.5
+"selected_pct": 0.5,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Crystal Palace",
@@ -366,7 +617,11 @@
 "chance": 0,
 "news": "Suspended until 2 Dec",
 "minutes": 762,
-"selected_pct": 0.3
+"selected_pct": 0.3,
+"yellows": 5,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Crystal Palace",
@@ -375,7 +630,11 @@
 "chance": 0,
 "news": "Suspended until 2 Dec",
 "minutes": 164,
-"selected_pct": 1.1
+"selected_pct": 1.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Crystal Palace",
@@ -384,7 +643,11 @@
 "chance": 0,
 "news": "Calf injury - Expected back 29 Nov",
 "minutes": 189,
-"selected_pct": 0.2
+"selected_pct": 0.2,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Everton",
@@ -393,7 +656,11 @@
 "chance": 0,
 "news": "Suspended until 13 Dec",
 "minutes": 939,
-"selected_pct": 15.2
+"selected_pct": 15.1,
+"yellows": 2,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Fulham",
@@ -402,7 +669,11 @@
 "chance": 0,
 "news": "Achilles injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 1.0
+"selected_pct": 1.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Fulham",
@@ -411,7 +682,24 @@
 "chance": 0,
 "news": "Unspecified injury - Unknown return date",
 "minutes": 190,
-"selected_pct": 0.2
+"selected_pct": 0.2,
+"yellows": 1,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Fulham",
+"player": "Bassey",
+"status": "a",
+"chance": null,
+"news": "",
+"minutes": 990,
+"selected_pct": 1.2,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Fulham",
@@ -420,7 +708,11 @@
 "chance": 0,
 "news": "Hip injury - Expected back 29 Nov",
 "minutes": 41,
-"selected_pct": 0.2
+"selected_pct": 0.2,
+"yellows": 1,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Hull",
@@ -429,7 +721,11 @@
 "chance": 0,
 "news": "Hamstring injury - Unknown return date",
 "minutes": 405,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 1,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Hull",
@@ -438,7 +734,11 @@
 "chance": 50,
 "news": "Groin injury - 50% chance of playing",
 "minutes": 0,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Hull",
@@ -447,7 +747,24 @@
 "chance": 0,
 "news": "Knee injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Hull",
+"player": "McBurnie",
+"status": "a",
+"chance": null,
+"news": "",
+"minutes": 976,
+"selected_pct": 2.3,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Hull",
@@ -456,7 +773,11 @@
 "chance": 75,
 "news": "Thigh injury - 75% chance of playing",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Hull",
@@ -465,7 +786,11 @@
 "chance": 0,
 "news": "Thigh injury - Unknown return date",
 "minutes": 128,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Hull",
@@ -474,7 +799,11 @@
 "chance": 0,
 "news": "Ankle injury - Unknown return date",
 "minutes": 5,
-"selected_pct": 1.0
+"selected_pct": 1.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Hull",
@@ -483,7 +812,11 @@
 "chance": 0,
 "news": "Groin injury - Unknown return date",
 "minutes": 106,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Hull",
@@ -492,7 +825,37 @@
 "chance": 50,
 "news": "Back injury - 50% chance of playing",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Leeds",
+"player": "Bogle",
+"status": "a",
+"chance": null,
+"news": "",
+"minutes": 895,
+"selected_pct": 12.8,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Leeds",
+"player": "Ampadu",
+"status": "a",
+"chance": null,
+"news": "",
+"minutes": 990,
+"selected_pct": 0.7,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Leeds",
@@ -501,7 +864,11 @@
 "chance": 0,
 "news": "Knee injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Liverpool",
@@ -510,7 +877,11 @@
 "chance": 0,
 "news": "Knee injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Liverpool",
@@ -519,7 +890,11 @@
 "chance": 0,
 "news": "Knee injury - Expected back 12 Dec",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Liverpool",
@@ -528,7 +903,11 @@
 "chance": 0,
 "news": "Knee injury - Expected back 12 Dec",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Liverpool",
@@ -537,7 +916,11 @@
 "chance": 0,
 "news": "Calf injury - Expected back 2 Dec",
 "minutes": 601,
-"selected_pct": 5.8
+"selected_pct": 5.8,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Liverpool",
@@ -546,7 +929,24 @@
 "chance": 25,
 "news": "Foot injury - 25% chance of playing",
 "minutes": 341,
-"selected_pct": 0.8
+"selected_pct": 0.8,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Liverpool",
+"player": "Mac Allister",
+"status": "a",
+"chance": null,
+"news": "",
+"minutes": 827,
+"selected_pct": 1.4,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Liverpool",
@@ -555,7 +955,11 @@
 "chance": 75,
 "news": "Knee injury - 75% chance of playing",
 "minutes": 473,
-"selected_pct": 0.6
+"selected_pct": 0.6,
+"yellows": 2,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Liverpool",
@@ -564,7 +968,24 @@
 "chance": 0,
 "news": "Achilles injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Liverpool",
+"player": "Barcola",
+"status": "a",
+"chance": null,
+"news": "",
+"minutes": 650,
+"selected_pct": 4.5,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Man City",
@@ -573,7 +994,11 @@
 "chance": 0,
 "news": "Knee injury - Expected back 2 Dec",
 "minutes": 553,
-"selected_pct": 5.1
+"selected_pct": 5.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Man United",
@@ -582,7 +1007,24 @@
 "chance": 0,
 "news": "Hamstring injury - Expected back 1 Feb",
 "minutes": 232,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Man United",
+"player": "Maguire",
+"status": "a",
+"chance": 100,
+"news": "",
+"minutes": 923,
+"selected_pct": 4.5,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Man United",
@@ -591,7 +1033,11 @@
 "chance": 75,
 "news": "Illness - 75% chance of playing",
 "minutes": 900,
-"selected_pct": 19.9
+"selected_pct": 19.9,
+"yellows": 2,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Man United",
@@ -600,7 +1046,11 @@
 "chance": 0,
 "news": "Hip injury - Unknown return date",
 "minutes": 352,
-"selected_pct": 0.9
+"selected_pct": 0.9,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Man United",
@@ -609,7 +1059,11 @@
 "chance": 0,
 "news": "Knee injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Man United",
@@ -618,7 +1072,11 @@
 "chance": 0,
 "news": "Shin injury - Unknown return date",
 "minutes": 76,
-"selected_pct": 0.9
+"selected_pct": 0.9,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Newcastle",
@@ -627,7 +1085,11 @@
 "chance": 0,
 "news": "Hamstring injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Newcastle",
@@ -636,7 +1098,11 @@
 "chance": 75,
 "news": "Unspecified injury - 75% chance of playing",
 "minutes": 989,
-"selected_pct": 14.8
+"selected_pct": 14.8,
+"yellows": 1,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Newcastle",
@@ -645,7 +1111,37 @@
 "chance": 0,
 "news": "Unspecified injury - Unknown return date",
 "minutes": 278,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 2,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Nott'm Forest",
+"player": "Delap",
+"status": "a",
+"chance": null,
+"news": "",
+"minutes": 851,
+"selected_pct": 1.9,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Nott'm Forest",
+"player": "Murillo",
+"status": "a",
+"chance": 100,
+"news": "",
+"minutes": 1079,
+"selected_pct": 1.9,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Nott'm Forest",
@@ -654,7 +1150,24 @@
 "chance": 0,
 "news": "Knee injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
+},
+{
+"team": "Nott'm Forest",
+"player": "McAtee",
+"status": "a",
+"chance": null,
+"news": "",
+"minutes": 995,
+"selected_pct": 0.1,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Nott'm Forest",
@@ -663,7 +1176,11 @@
 "chance": 0,
 "news": "Muscular injury - Expected back 30 Dec",
 "minutes": 74,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Tottenham",
@@ -672,7 +1189,11 @@
 "chance": 75,
 "news": "Calf injury - 75% chance of playing",
 "minutes": 75,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Tottenham",
@@ -681,7 +1202,11 @@
 "chance": 0,
 "news": "Hamstring injury - Unknown return date",
 "minutes": 355,
-"selected_pct": 0.3
+"selected_pct": 0.3,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Tottenham",
@@ -690,7 +1215,11 @@
 "chance": 0,
 "news": "Knee injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Tottenham",
@@ -699,7 +1228,11 @@
 "chance": 0,
 "news": "Ankle injury - Expected back 6 Dec",
 "minutes": 477,
-"selected_pct": 0.2
+"selected_pct": 0.2,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Tottenham",
@@ -708,7 +1241,11 @@
 "chance": 0,
 "news": "Knee injury - Unknown return date",
 "minutes": 0,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Tottenham",
@@ -717,7 +1254,11 @@
 "chance": 75,
 "news": "Illness - 75% chance of playing",
 "minutes": 169,
-"selected_pct": 0.1
+"selected_pct": 0.1,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Tottenham",
@@ -726,7 +1267,11 @@
 "chance": 0,
 "news": "Ankle injury - Unknown return date",
 "minutes": 16,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Sunderland",
@@ -735,7 +1280,11 @@
 "chance": 0,
 "news": "Hamstring injury - Unknown return date",
 "minutes": 450,
-"selected_pct": 0.8
+"selected_pct": 0.8,
+"yellows": 2,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Sunderland",
@@ -744,7 +1293,11 @@
 "chance": 0,
 "news": "Muscular injury - Unknown return date",
 "minutes": 70,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Sunderland",
@@ -753,7 +1306,11 @@
 "chance": 0,
 "news": "Calf injury - Unknown return date",
 "minutes": 813,
-"selected_pct": 2.0
+"selected_pct": 2.0,
+"yellows": 2,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Sunderland",
@@ -762,7 +1319,11 @@
 "chance": 0,
 "news": "Knee injury - Unknown return date",
 "minutes": 1,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Sunderland",
@@ -771,7 +1332,11 @@
 "chance": 0,
 "news": "Muscular injury - Unknown return date",
 "minutes": 619,
-"selected_pct": 3.7
+"selected_pct": 3.7,
+"yellows": 2,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 },
 {
 "team": "Sunderland",
@@ -780,6 +1345,10 @@
 "chance": 75,
 "news": "Illness - 75% chance of playing",
 "minutes": 107,
-"selected_pct": 0.0
+"selected_pct": 0.0,
+"yellows": 1,
+"risk": false,
+"ban_at": 5,
+"next_gw": 13
 }
 ]
