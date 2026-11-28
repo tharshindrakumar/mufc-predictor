@@ -3,6 +3,7 @@ Contains every upcoming logged fixture with its Dixon-Coles scoring rates, per-c
 import datetime as dt, json
 import numpy as np, pandas as pd
 import dc, features, track
+from features import TAGS
 from config import *
 
 def main():
@@ -42,7 +43,8 @@ def main():
         q = ft[(ft.Date == r.match_date) & (ft.HomeTeam == r.home) & (ft.AwayTeam == r.away)] if len(ft) else ft
         if not len(q): return None
         q = q.iloc[0]; g = lambda p: {c: (None if pd.isna(q[f"{p}_{c}"]) else round(float(q[f"{p}_{c}"]), 3)) for c in CTX if f"{p}_{c}" in q}
-        return dict(home=g("h"), away=g("a"))
+        tg = lambda p: [k for k in TAGS if f"{p}_tag_{k}" in q and q[f"{p}_tag_{k}"] == 1]
+        return dict(home=g("h"), away=g("a"), tags=dict(home=tg("h"), away=tg("a")))
     fixtures = [dict(ctx=ctx(r), home=r.home, away=r.away, date=f"{r.match_date:%Y-%m-%d}", gw=None if pd.isna(r.gw) else int(r.gw), p=[float(r.p_h), float(r.p_d), float(r.p_a)],
                      lambdaHome=float(lh[i]), lambdaAway=float(la[i]), elo=[float(elo.get(r.home, 0)), float(elo.get(r.away, 0))]) for i, r in enumerate(up.itertuples())]
 
@@ -77,12 +79,34 @@ def main():
         d["pts"] = np.where(d.FTHG == d.FTAG, 1, np.where((d.FTHG > d.FTAG) == home, 3, 0)); d = d[d.opp.notna() & d.exp.notna()]
         rec = lambda m: (lambda x: dict(n=int(len(x)), w=float((x.pts == 3).mean()), d=float((x.pts == 1).mean()), l=float((x.pts == 0).mean()), pts=float(x.pts.mean()), exp=float(x.exp.mean())) if len(x) >= 8 else None)(d[m])
         return dict(team=team, allLow=rec(d.opp > 0.10), allOther=rec(d.opp <= 0.10), sinceLow=rec((d.opp > 0.10) & (d.Season >= 2022)), sinceOther=rec((d.opp <= 0.10) & (d.Season >= 2022)), extreme=rec(d.opp > 0.25))
+    def matchups(team):
+        d = ft[ft.played & ((ft.HomeTeam == team) | (ft.AwayTeam == team))].copy() if len(ft) else ft
+        if not len(d): return None
+        home = d.HomeTeam == team; pw = np.where(home, d.p_h, d.p_a); d["exp"] = 3 * pw + d.p_d
+        d["pts"] = np.where(d.FTHG == d.FTAG, 1, np.where((d.FTHG > d.FTAG) == home, 3, 0)); out = []
+        for k, (label, _) in TAGS.items():
+            m = np.where(home, d[f"a_tag_{k}"], d[f"h_tag_{k}"]) == 1; x = d[m & d.exp.notna()]
+            if len(x) >= 12: out.append(dict(tag=k, label=label, n=int(len(x)), w=float((x.pts == 3).mean()), d=float((x.pts == 1).mean()), l=float((x.pts == 0).mean()), pts=float(x.pts.mean()), exp=float(x.exp.mean())))
+        return dict(team=team, rows=out)
     ab = json.load(open(REPORTS / "ablation.json")) if (REPORTS / "ablation.json").exists() else None
+    # match simulator inputs: FPL season rates, assumed lineups (last XI minus injured/suspended), card means from the last 20 league matches
+    import players
+    boot = players.get("bootstrap-static/"); pm = players.meta(boot); players.refresh_live(boot)
+    last_done = max((e["id"] for e in boot["events"] if e["finished"]), default=0); cum = players.cumulative(last_done); pri = players.priors(cum, pm)
+    mm = pd.read_csv(DATA / "matches.csv", parse_dates=["Date"]).sort_values("Date")
+    lg = mm.tail(380); lgy, lgr = float((lg.HY + lg.AY).mean() / 2), float((lg.HR + lg.AR).mean() / 2)   # league average cards per team per match
+    def cardmeans(t):   # 20 matches is noisy: pull the team's own average 40% of the way to the league average
+        x = mm[(mm.HomeTeam == t) | (mm.AwayTeam == t)].tail(20); hm = x.HomeTeam == t
+        return dict(yellowsPerMatch=float(0.6 * np.where(hm, x.HY, x.AY).mean() + 0.4 * lgy), redsPerMatch=float(0.6 * np.where(hm, x.HR, x.AR).mean() + 0.4 * lgr))
+    for t in clubs:
+        clubs[t]["squad"] = players.squad(t, pm, cum, pri, players.last_xi(ROOT / "tracking/fpl_xg.csv", t)); clubs[t].update(cardmeans(t))
+    tg = sum(c["g"] for c in cum.values()); ta = sum(c["a"] for c in cum.values())
+    pbf = REPORTS / "player_backtest.json"; pb = json.load(open(pbf)) if pbf.exists() else None
     bt = json.load(open(REPORTS / "backtest.json")); keep = ["prior", "mkt", "ratings", "logit", "gbm", "dc", "ens_nomkt"]
     out = dict(generated=dt.datetime.now().isoformat(timespec="minutes"), favourite=FAVOURITE, leagueColors=LEAGUE_COLORS, assumedColours=sorted(t for t, c in CLUB_COLORS.items() if c.get("src") != "wikipedia"), snapshotDate=snaps[-1].stem if snaps else None,
                fixtures=fixtures, dc=dict(rho=float(m["rho"]), homeAdv=float(m["home"]), xi=dc.XI, years=dc.YEARS), clubs=clubs, formations=formations,
                backtest=dict(n=bt["n"], seasons=bt["seasons"], models={k: bt["table"][k] for k in keep}, calibration=bt["calibration"], weights=bt["weights"]["nomkt"]),
-               gameweeks=gws, seasons=seasons, favouriteLowBlock=lowblock(FAVOURITE), ablation=ab, bansRule=dict(target=inj[0]["ban_at"] if inj else None, nextGw=inj[0]["next_gw"] if inj else None), odd=None if nj is None else dict(n=nj["n_league"], tests=nj["league"]))
+               gameweeks=gws, seasons=seasons, sim=dict(cover=(pb or {}).get("lineup_goal_share", 0.75), assisted=min(float(ta / tg), 0.80) if tg else 0.75), playerBacktest=pb, favouriteLowBlock=lowblock(FAVOURITE), favouriteMatchups=matchups(FAVOURITE), tagLabels={k: v[0] for k, v in TAGS.items()}, ablation=ab, bansRule=dict(target=inj[0]["ban_at"] if inj else None, nextGw=inj[0]["next_gw"] if inj else None), odd=None if nj is None else dict(n=nj["n_league"], tests=nj["league"]))
     for p in (ROOT / "web/public/data.json", ROOT / "docs/quant/data.json"):
         if p.parent.exists(): p.write_text(json.dumps(out, indent=1))
     return out

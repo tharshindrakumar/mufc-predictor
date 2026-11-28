@@ -1,0 +1,54 @@
+// Match simulator: the scoreline comes from the Dixon-Coles grid; scorers, assists and cards are allocated from each player's season rates and an assumed lineup.
+// Illustrative by design: lineups are unknown until about an hour before kickoff, and goal and card minutes are generic (there is no event-time data).
+import { mulberry32 } from "./model.js";
+
+function poisson(l, rnd) { const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= rnd(); } while (p > L); return k - 1; }
+function picker(weights) { let s = 0; const c = weights.map((w) => (s += w)); return (rnd) => { const u = rnd() * s; let lo = 0, hi = c.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (c[m] < u) lo = m + 1; else hi = m; } return lo; }; }
+
+function prepTeam(club, sim) {
+  const sq = club.squad, st = sq.filter((p) => p.role === "start"), sb = sq.filter((p) => p.role === "sub"), sumS = (k, L) => L.reduce((a, p) => a + p[k], 0) || 1;
+  // a goal goes to the assumed XI with probability `cover` (learned in the backtest: about 75%), otherwise to a substitute or an unexpected starter
+  const mix = (k) => sq.map((p) => (p.role === "start" ? (p[k] / sumS(k, st)) * (sb.length ? sim.cover : 1) : (p[k] / sumS(k, sb)) * (1 - sim.cover)));
+  return { sq, club, scorer: picker(mix("w")), assister: picker(mix("a")), yellow: picker(sq.map((p) => p.y + 1e-9)), red: picker(sq.map((p) => p.r + 1e-9)) };
+}
+const minute = (rnd, second = 0.55) => (rnd() < second ? 46 + Math.floor(rnd() * 45) : 1 + Math.floor(rnd() * 45));
+
+function playOne(G, H, A, sim, rnd, cum) {
+  const u = rnd(); let lo = 0, hi = cum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < u) lo = m + 1; else hi = m; }
+  const n = G.length, goals = [Math.floor(lo / n), lo % n], teams = [H, A], events = [];
+  teams.forEach((T, side) => {
+    for (let g = 0; g < goals[side]; g++) {
+      const s = T.scorer(rnd); let a = null;
+      if (rnd() < sim.assisted) { for (let tries = 0; tries < 6 && (a === null || a === s); tries++) a = T.assister(rnd); if (a === s) a = null; }
+      events.push({ min: minute(rnd), side, type: "goal", p: s, a });
+    }
+    for (let c = poisson(T.club.yellowsPerMatch ?? 2, rnd); c > 0; c--) events.push({ min: minute(rnd, 0.6), side, type: "yellow", p: T.yellow(rnd) });
+    for (let c = poisson(T.club.redsPerMatch ?? 0.06, rnd); c > 0; c--) events.push({ min: minute(rnd, 0.65), side, type: "red", p: T.red(rnd) });
+  });
+  return { goals, events: events.sort((x, y) => x.min - y.min) };
+}
+const cumOf = (G) => { const f = G.flat(); let s = 0; return f.map((v) => (s += v)); };
+
+export function simulateGame(G, homeClub, awayClub, sim, rnd) {
+  const H = prepTeam(homeClub, sim), A = prepTeam(awayClub, sim), r = playOne(G, H, A, sim, rnd, cumOf(G)), T = [H, A];
+  return { goals: r.goals, events: r.events.map((e) => ({ min: e.min, side: e.side, type: e.type, player: T[e.side].sq[e.p].name, assist: e.a == null ? null : T[e.side].sq[e.a].name })) };
+}
+
+// Many games: per-player chance to score, assist or be booked, plus team card totals. Same allocation as a single game.
+export function simulateMany(G, homeClub, awayClub, sim, n = 4000, seed = 11) {
+  const H = prepTeam(homeClub, sim), A = prepTeam(awayClub, sim), T = [H, A], cum = cumOf(G), rnd = mulberry32(seed);
+  const stat = T.map((t) => ({ goal: t.sq.map(() => 0), assist: t.sq.map(() => 0), yellow: t.sq.map(() => 0), red: t.sq.map(() => 0), yellows: 0, goals: 0, unassisted: 0, anyRed: 0 }));
+  let redGames = 0;
+  for (let k = 0; k < n; k++) {
+    const r = playOne(G, H, A, sim, rnd, cum), seen = T.map(() => ({ goal: new Set(), assist: new Set(), yellow: new Set(), red: new Set() })); let reds = 0;
+    r.events.forEach((e) => {
+      const s = stat[e.side], z = seen[e.side];
+      if (e.type === "goal") { s.goals++; z.goal.add(e.p); if (e.a == null) s.unassisted++; else z.assist.add(e.a); }
+      else if (e.type === "yellow") { s.yellows++; z.yellow.add(e.p); } else { z.red.add(e.p); reds++; }
+    });
+    seen.forEach((z, i) => { z.goal.forEach((p) => stat[i].goal[p]++); z.assist.forEach((p) => stat[i].assist[p]++); z.yellow.forEach((p) => stat[i].yellow[p]++); z.red.forEach((p) => stat[i].red[p]++); });
+    if (reds) redGames++;
+  }
+  return { n, redGame: redGames / n, teams: T.map((t, i) => ({ players: t.sq.map((p, j) => ({ name: p.name, pos: p.pos, role: p.role, goal: stat[i].goal[j] / n, assist: stat[i].assist[j] / n, yellow: stat[i].yellow[j] / n })),
+    goals: stat[i].goals / n, yellows: stat[i].yellows / n, unassisted: stat[i].goals ? stat[i].unassisted / stat[i].goals : 0 })) };
+}

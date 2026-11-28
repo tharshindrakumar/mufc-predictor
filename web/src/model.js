@@ -24,7 +24,7 @@ export function scenario(base, { adv, def, inj }) {
   return { lh, la, G, mu: base.muHome ? [h, d, a] : [a, d, h], muXG: base.muHome ? lh : la, oppXG: base.muHome ? la : lh };
 }
 
-const mulberry32 = (a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+export const mulberry32 = (a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
 export function simulate(G, n = 10000, seed = 7) {
   const flat = G.flat(), cum = []; flat.reduce((s, v, i) => (cum[i] = s + v), 0);
@@ -36,4 +36,14 @@ export function simulate(G, n = 10000, seed = 7) {
     gd[diff] = (gd[diff] || 0) + 1; if (diff > 0) h++; else if (diff === 0) d++; else a++;
   }
   return { n, gd, wdl: [h / n, d / n, a / n] };
+}
+
+// Summaries that are more useful than "the single most likely score" (which is nearly always 1-1: about 11% likely, so about 89% it is not).
+export function summary(G) {
+  const best = { h: { p: 0 }, d: { p: 0 }, a: { p: 0 } }, bandH = [0, 0, 0, 0], bandA = [0, 0, 0, 0]; let over25 = 0, btts = 0;
+  G.forEach((r, i) => r.forEach((p, j) => {
+    const k = i > j ? "h" : i === j ? "d" : "a"; if (p > best[k].p) best[k] = { p, i, j };
+    bandH[Math.min(i, 3)] += p; bandA[Math.min(j, 3)] += p; if (i + j > 2) over25 += p; if (i > 0 && j > 0) btts += p;
+  }));
+  return { best, bandH, bandA, over25, btts };
 }

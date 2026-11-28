@@ -13,3 +13,4 @@ reports/*
 *.key
 *.pem
 !reports/ablation.json
+!reports/player_backtest.json

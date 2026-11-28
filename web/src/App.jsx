@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Ablation, Gameweeks, LowBlock, OddFactors, Sandbox, Validation, WDLBar, pct, useScenario } from "./Panels";
+import { Ablation, Gameweeks, Matchups, MatchSim, OddFactors, Sandbox, Validation, WDLBar, pct, useScenario } from "./Panels";
 import { IsoPitch } from "./Visuals";
 import { palette } from "./color";
 
@@ -118,12 +118,13 @@ function Main({ data }) {
               {data.fixtures.map((f, i) => <option key={i} value={i}>GW{f.gw ?? "?"} {f.date}: {f.home} v {f.away}</option>)}</select></label>
         )}
         <Sandbox sc={sc} cls="border border-[var(--ink)]" />
+        <div className="mt-8"><MatchSim sc={sc} cls="border border-[var(--ink)]" /></div>
         <div className="mt-8"><Validation sc={sc} cardCls="border border-[var(--ink)] md:-ml-px first:ml-0" /></div>
         <div className="mt-8"><Gameweeks data={data} focus={league ? null : club} cls="border border-[var(--ink)]" /></div>
         {league && <Ratings data={data} setClub={setClub} />}
         {league && <div className="mt-8"><OddFactors data={data} cls="border border-[var(--ink)]" /></div>}
         {league && <div className="mt-8"><Ablation data={data} cls="border border-[var(--ink)]" /></div>}
-        {fav && <div className="mt-8"><LowBlock data={data} cls="border border-[var(--ink)]" /></div>}
+        {fav && <div className="mt-8"><Matchups data={data} sc={sc} cls="border border-[var(--ink)]" /></div>}
       </section>
       </main>
       <footer className="border-t border-[var(--ink)] px-6 py-6 text-xs f-n text-[var(--ink)]">Unofficial fan project, not affiliated with any club. Not betting advice. Club colours are the 2026/27 home kit shades from Wikipedia's kit data{data.assumedColours?.length ? `, with estimates where it has no usable value (${data.assumedColours.join(", ")})` : ""}; approximate, a styling choice, not official branding. Numbers from the repository model, exported {data.generated.replace("T", " ")}. <a className="underline" href="../dashboard.html">Live scoring dashboard</a></footer>

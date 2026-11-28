@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T22:59",
+ "generated": "2026-11-28T23:17",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -51,6 +51,21 @@
      "winless": 3.0,
      "h2h_last_gd": 0.0,
      "bogey": null
+    },
+    "tags": {
+     "home": [
+      "deep_block",
+      "counter",
+      "physical",
+      "leaky",
+      "open_games",
+      "card_prone"
+     ],
+     "away": [
+      "physical",
+      "fast_starter",
+      "card_prone"
+     ]
     }
    },
    "home": "Ipswich",
@@ -102,6 +117,17 @@
      "winless": 0.0,
      "h2h_last_gd": null,
      "bogey": null
+    },
+    "tags": {
+     "home": [
+      "physical",
+      "cagey",
+      "card_prone"
+     ],
+     "away": [
+      "deep_block",
+      "open_games"
+     ]
     }
    },
    "home": "Leeds",
@@ -153,6 +179,25 @@
      "winless": 0.0,
      "h2h_last_gd": -1.0,
      "bogey": -0.08
+    },
+    "tags": {
+     "home": [
+      "dominant",
+      "shot_heavy",
+      "physical",
+      "set_pieces",
+      "leaky",
+      "open_games",
+      "late_finisher",
+      "card_prone"
+     ],
+     "away": [
+      "clinical",
+      "physical",
+      "fast_starter",
+      "late_finisher",
+      "card_prone"
+     ]
     }
    },
    "home": "Man United",
@@ -204,6 +249,22 @@
      "winless": 4.0,
      "h2h_last_gd": 1.0,
      "bogey": 0.077
+    },
+    "tags": {
+     "home": [
+      "tight",
+      "cagey",
+      "late_finisher"
+     ],
+     "away": [
+      "dominant",
+      "shot_heavy",
+      "clinical",
+      "set_pieces",
+      "open_games",
+      "fast_starter",
+      "late_finisher"
+     ]
     }
    },
    "home": "Arsenal",
@@ -255,6 +316,25 @@
      "winless": 3.0,
      "h2h_last_gd": 2.0,
      "bogey": -0.141
+    },
+    "tags": {
+     "home": [
+      "dominant",
+      "shot_heavy",
+      "clinical",
+      "physical",
+      "tight",
+      "open_games",
+      "fast_starter",
+      "late_finisher",
+      "card_prone"
+     ],
+     "away": [
+      "deep_block",
+      "physical",
+      "late_finisher",
+      "card_prone"
+     ]
     }
    },
    "home": "Brighton",
@@ -306,6 +386,19 @@
      "winless": 0.0,
      "h2h_last_gd": -4.0,
      "bogey": -0.043
+    },
+    "tags": {
+     "home": [
+      "deep_block",
+      "leaky",
+      "open_games"
+     ],
+     "away": [
+      "deep_block",
+      "leaky",
+      "cagey",
+      "card_prone"
+     ]
     }
    },
    "home": "Crystal Palace",
@@ -357,6 +450,24 @@
      "winless": 0.0,
      "h2h_last_gd": 1.0,
      "bogey": 0.018
+    },
+    "tags": {
+     "home": [
+      "cagey",
+      "late_finisher",
+      "card_prone"
+     ],
+     "away": [
+      "dominant",
+      "shot_heavy",
+      "physical",
+      "set_pieces",
+      "tight",
+      "cagey",
+      "fast_starter",
+      "late_finisher",
+      "card_prone"
+     ]
     }
    },
    "home": "Everton",
@@ -408,6 +519,22 @@
      "winless": 0.0,
      "h2h_last_gd": 1.0,
      "bogey": 0.146
+    },
+    "tags": {
+     "home": [
+      "set_pieces",
+      "tight",
+      "cagey",
+      "card_prone"
+     ],
+     "away": [
+      "dominant",
+      "shot_heavy",
+      "physical",
+      "tight",
+      "fast_starter",
+      "card_prone"
+     ]
     }
    },
    "home": "Fulham",
@@ -459,6 +586,22 @@
      "winless": 0.0,
      "h2h_last_gd": -1.0,
      "bogey": 0.116
+    },
+    "tags": {
+     "home": [
+      "physical",
+      "cagey",
+      "card_prone"
+     ],
+     "away": [
+      "dominant",
+      "shot_heavy",
+      "physical",
+      "set_pieces",
+      "tight",
+      "cagey",
+      "late_finisher"
+     ]
     }
    },
    "home": "Sunderland",
@@ -510,6 +653,16 @@
      "winless": 5.0,
      "h2h_last_gd": null,
      "bogey": null
+    },
+    "tags": {
+     "home": [
+      "deep_block",
+      "open_games"
+     ],
+     "away": [
+      "deep_block",
+      "open_games"
+     ]
     }
    },
    "home": "Coventry",
@@ -561,6 +714,15 @@
      "winless": 1.0,
      "h2h_last_gd": 1.0,
      "bogey": -0.133
+    },
+    "tags": {
+     "home": [
+      "shot_heavy",
+      "fast_starter"
+     ],
+     "away": [
+      "cagey"
+     ]
     }
    },
    "home": "Aston Villa",
@@ -612,6 +774,26 @@
      "winless": 1.0,
      "h2h_last_gd": 0.0,
      "bogey": -0.054
+    },
+    "tags": {
+     "home": [
+      "dominant",
+      "shot_heavy",
+      "physical",
+      "open_games",
+      "fast_starter",
+      "card_prone"
+     ],
+     "away": [
+      "dominant",
+      "shot_heavy",
+      "clinical",
+      "physical",
+      "tight",
+      "fast_starter",
+      "late_finisher",
+      "card_prone"
+     ]
     }
    },
    "home": "Bournemouth",
@@ -663,6 +845,22 @@
      "winless": 1.0,
      "h2h_last_gd": 0.0,
      "bogey": 0.033
+    },
+    "tags": {
+     "home": [
+      "deep_block",
+      "clinical",
+      "counter",
+      "physical",
+      "late_finisher",
+      "card_prone"
+     ],
+     "away": [
+      "shot_heavy",
+      "tight",
+      "cagey",
+      "late_finisher"
+     ]
     }
    },
    "home": "Brentford",
@@ -714,6 +912,21 @@
      "winless": 5.0,
      "h2h_last_gd": -2.0,
      "bogey": -0.092
+    },
+    "tags": {
+     "home": [
+      "clinical",
+      "leaky",
+      "open_games",
+      "fast_starter",
+      "late_finisher",
+      "card_prone"
+     ],
+     "away": [
+      "deep_block",
+      "leaky",
+      "open_games"
+     ]
     }
    },
    "home": "Chelsea",
@@ -765,6 +978,22 @@
      "winless": 1.0,
      "h2h_last_gd": null,
      "bogey": null
+    },
+    "tags": {
+     "home": [
+      "deep_block",
+      "physical",
+      "leaky",
+      "cagey",
+      "card_prone"
+     ],
+     "away": [
+      "dominant",
+      "shot_heavy",
+      "physical",
+      "cagey",
+      "card_prone"
+     ]
     }
    },
    "home": "Hull",
@@ -816,6 +1045,24 @@
      "winless": 1.0,
      "h2h_last_gd": -1.0,
      "bogey": -0.051
+    },
+    "tags": {
+     "home": [
+      "dominant",
+      "shot_heavy",
+      "physical",
+      "set_pieces",
+      "tight",
+      "cagey",
+      "fast_starter",
+      "card_prone"
+     ],
+     "away": [
+      "deep_block",
+      "physical",
+      "cagey",
+      "card_prone"
+     ]
     }
    },
    "home": "Liverpool",
@@ -867,6 +1114,20 @@
      "winless": 0.0,
      "h2h_last_gd": -1.0,
      "bogey": 0.012
+    },
+    "tags": {
+     "home": [
+      "dominant",
+      "shot_heavy",
+      "set_pieces",
+      "open_games",
+      "late_finisher"
+     ],
+     "away": [
+      "physical",
+      "cagey",
+      "card_prone"
+     ]
     }
    },
    "home": "Man City",
@@ -918,6 +1179,21 @@
      "winless": 9.0,
      "h2h_last_gd": -1.0,
      "bogey": -0.044
+    },
+    "tags": {
+     "home": [
+      "physical",
+      "open_games",
+      "card_prone"
+     ],
+     "away": [
+      "shot_heavy",
+      "physical",
+      "set_pieces",
+      "leaky",
+      "open_games",
+      "card_prone"
+     ]
     }
    },
    "home": "Newcastle",
@@ -969,6 +1245,23 @@
      "winless": 3.0,
      "h2h_last_gd": 1.0,
      "bogey": -0.038
+    },
+    "tags": {
+     "home": [
+      "dominant",
+      "shot_heavy",
+      "physical",
+      "set_pieces",
+      "tight",
+      "cagey",
+      "late_finisher"
+     ],
+     "away": [
+      "set_pieces",
+      "tight",
+      "cagey",
+      "card_prone"
+     ]
     }
    },
    "home": "Tottenham",
@@ -1052,7 +1345,171 @@
      "Konsa",
      "Bruno G."
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 1,
+     "name": "Raya",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 2e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 4,
+     "name": "Gabriel",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00118,
+     "a": 0.00031,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 5,
+     "name": "J.Timber",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00026,
+     "a": 0.00099,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 8,
+     "name": "Calafiori",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00115,
+     "a": 0.00096,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 13,
+     "name": "Rice",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00083,
+     "a": 0.00219,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 14,
+     "name": "Eze",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00193,
+     "a": 0.00114,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 15,
+     "name": "\u00d8degaard",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00221,
+     "a": 0.00252,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 16,
+     "name": "Madueke",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00205,
+     "a": 0.00229,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 26,
+     "name": "Havertz",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00349,
+     "a": 0.00078,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 31,
+     "name": "Konsa",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00068,
+     "a": 0.00018,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 452,
+     "name": "Bruno G.",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0016,
+     "a": 0.00097,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 557,
+     "name": "Tzolis",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00029,
+     "a": 0.00041,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 10,
+     "name": "White",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00011,
+     "a": 0.00031,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 7,
+     "name": "Lewis-Skelly",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00025,
+     "a": 0.00036,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 17,
+     "name": "Merino",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.0007,
+     "a": 0.0004,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 25,
+     "name": "Gy\u00f6keres",
+     "pos": "FWD",
+     "role": "sub",
+     "w": 0.00084,
+     "a": 0.00037,
+     "y": 0.00043,
+     "r": 3.2e-05
+    }
+   ],
+   "yellowsPerMatch": 1.7089473684210525,
+   "redsPerMatch": 0.026842105263157896
   },
   "Aston Villa": {
    "colors": {
@@ -1105,7 +1562,171 @@
      "Goretzka",
      "Harwood-Bellis"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 34,
+     "name": "Pau",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00061,
+     "a": 0.00027,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 36,
+     "name": "Maatsen",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.0006,
+     "a": 0.00068,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 41,
+     "name": "Buend\u00eda",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00226,
+     "a": 0.00103,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 47,
+     "name": "Kamara",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00052,
+     "a": 0.00058,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 52,
+     "name": "Alysson",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00139,
+     "a": 0.00064,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 53,
+     "name": "Manzambi",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00263,
+     "a": 0.00148,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 166,
+     "name": "N.Jackson",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00419,
+     "a": 0.00111,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 597,
+     "name": "Suzuki",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 2e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 611,
+     "name": "Wan-Bissaka",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00026,
+     "a": 0.00044,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 618,
+     "name": "Goretzka",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.002,
+     "a": 0.00109,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 630,
+     "name": "Harwood-Bellis",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00052,
+     "a": 0.00048,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 37,
+     "name": "Lindel\u00f6f",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00013,
+     "a": 7e-05,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 45,
+     "name": "McGinn",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00088,
+     "a": 0.00032,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 32,
+     "name": "Cash",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00011,
+     "a": 0.0001,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 33,
+     "name": "Mings",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00013,
+     "a": 7e-05,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 54,
+     "name": "Gomes",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00019,
+     "a": 0.00026,
+     "y": 0.00056,
+     "r": 1.4e-05
+    }
+   ],
+   "yellowsPerMatch": 1.8289473684210527,
+   "redsPerMatch": 0.056842105263157895
   },
   "Bournemouth": {
    "colors": {
@@ -1192,7 +1813,171 @@
      "Evanilson",
      "Silva"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 57,
+     "name": "Petrovi\u0107",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 2e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 60,
+     "name": "Hill",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00042,
+     "a": 0.00081,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 61,
+     "name": "Truffert",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00025,
+     "a": 0.00087,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 64,
+     "name": "Smith",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00057,
+     "a": 0.00047,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 67,
+     "name": "Rayan",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00266,
+     "a": 0.00095,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 68,
+     "name": "Tavernier",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00358,
+     "a": 0.00207,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 70,
+     "name": "Kluivert",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00291,
+     "a": 0.00099,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 73,
+     "name": "Adams",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00058,
+     "a": 0.00046,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 75,
+     "name": "Christie",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00188,
+     "a": 0.00147,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 79,
+     "name": "Evanilson",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00523,
+     "a": 0.00094,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 566,
+     "name": "Silva",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00114,
+     "a": 0.00048,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 69,
+     "name": "Scott",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00041,
+     "a": 0.00028,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 71,
+     "name": "Cook",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00022,
+     "a": 0.00028,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 74,
+     "name": "Brooks",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00035,
+     "a": 0.00033,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 72,
+     "name": "Gannon-Doak",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00044,
+     "a": 0.00049,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 78,
+     "name": "Kroupi.Jr",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00037,
+     "a": 0.00052,
+     "y": 0.00056,
+     "r": 1.4e-05
+    }
+   ],
+   "yellowsPerMatch": 2.1889473684210525,
+   "redsPerMatch": 0.056842105263157895
   },
   "Brentford": {
    "colors": {
@@ -1281,7 +2066,171 @@
      "Anthony",
      "Wilson"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 82,
+     "name": "Kelleher",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 3e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 85,
+     "name": "Van den Berg",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00045,
+     "a": 0.00051,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 86,
+     "name": "Lewis-Potter",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00219,
+     "a": 0.00118,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 87,
+     "name": "Ajer",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00046,
+     "a": 0.00033,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 88,
+     "name": "Kayode",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00096,
+     "a": 0.00077,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 95,
+     "name": "O.Dango",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00201,
+     "a": 0.00138,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 96,
+     "name": "Damsgaard",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00104,
+     "a": 0.00268,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 98,
+     "name": "Janelt",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00081,
+     "a": 0.00093,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 102,
+     "name": "Yarmoliuk",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00086,
+     "a": 0.00157,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 105,
+     "name": "Anthony",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00243,
+     "a": 0.0015,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 108,
+     "name": "Wilson",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00372,
+     "a": 0.00101,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 94,
+     "name": "Schade",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00071,
+     "a": 0.00017,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 565,
+     "name": "M.Sangar\u00e9",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00028,
+     "a": 0.00034,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 97,
+     "name": "Jensen",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00028,
+     "a": 0.00046,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 93,
+     "name": "Schuster",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00012,
+     "a": 0.00031,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 620,
+     "name": "Diouf",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00015,
+     "a": 0.00015,
+     "y": 0.00052,
+     "r": 1.5e-05
+    }
+   ],
+   "yellowsPerMatch": 1.8889473684210527,
+   "redsPerMatch": 0.11684210526315789
   },
   "Brighton": {
    "colors": {
@@ -1386,7 +2335,171 @@
      "Vuskovic",
      "Andr\u00e9s"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 109,
+     "name": "Verbruggen",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 0.00016,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 114,
+     "name": "Boscagli",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00026,
+     "a": 0.00122,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 115,
+     "name": "De Cuyper",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.002,
+     "a": 0.00158,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 116,
+     "name": "Dunk",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00019,
+     "a": 0.00031,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 124,
+     "name": "Gro\u00df",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00259,
+     "a": 0.00219,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 125,
+     "name": "Georginio",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.0037,
+     "a": 0.00216,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 127,
+     "name": "Gomez",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00194,
+     "a": 0.00131,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 129,
+     "name": "Ayari",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00261,
+     "a": 0.00074,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 504,
+     "name": "Vuskovic",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00103,
+     "a": 0.00029,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 639,
+     "name": "Andr\u00e9s",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00116,
+     "a": 0.00082,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 113,
+     "name": "F.Kad\u0131o\u011flu",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00037,
+     "a": 0.00037,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 138,
+     "name": "Kostoulas",
+     "pos": "FWD",
+     "role": "sub",
+     "w": 0.00105,
+     "a": 0.0001,
+     "y": 0.00043,
+     "r": 3.2e-05
+    },
+    {
+     "id": 130,
+     "name": "Wieffer",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.0002,
+     "a": 0.00019,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 123,
+     "name": "Hinshelwood",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00168,
+     "a": 0.00026,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 328,
+     "name": "Struijk",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00029,
+     "a": 0.0001,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 600,
+     "name": "Osman",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00044,
+     "a": 0.00038,
+     "y": 0.00056,
+     "r": 1.4e-05
+    }
+   ],
+   "yellowsPerMatch": 2.0389473684210526,
+   "redsPerMatch": 0.08684210526315789
   },
   "Chelsea": {
    "colors": {
@@ -1463,7 +2576,171 @@
      "Emegha",
      "Chavarria"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 28,
+     "name": "Martinez",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 4e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 40,
+     "name": "Rogers",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00272,
+     "a": 0.00141,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 145,
+     "name": "Fofana",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00039,
+     "a": 0.00031,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 149,
+     "name": "Colwill",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00031,
+     "a": 0.0004,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 151,
+     "name": "Acheampong",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00027,
+     "a": 0.00024,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 154,
+     "name": "Palmer",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00224,
+     "a": 0.0012,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 157,
+     "name": "Est\u00eav\u00e3o",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0016,
+     "a": 0.00202,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 159,
+     "name": "Caicedo",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00068,
+     "a": 0.00061,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 161,
+     "name": "Lavia",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0014,
+     "a": 0.00064,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 170,
+     "name": "Emegha",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00389,
+     "a": 0.00048,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 583,
+     "name": "Chavarria",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00027,
+     "a": 0.00075,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 156,
+     "name": "Neto",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00056,
+     "a": 0.00036,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 101,
+     "name": "Henderson",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00031,
+     "a": 0.00031,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 144,
+     "name": "Gusto",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00014,
+     "a": 0.00022,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 560,
+     "name": "Penders",
+     "pos": "GK",
+     "role": "sub",
+     "w": 1e-05,
+     "a": 1e-05,
+     "y": 9e-05,
+     "r": 0.0
+    },
+    {
+     "id": 152,
+     "name": "Palestra",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.0001,
+     "a": 0.00018,
+     "y": 0.00052,
+     "r": 1.5e-05
+    }
+   ],
+   "yellowsPerMatch": 2.1289473684210525,
+   "redsPerMatch": 0.056842105263157895
   },
   "Coventry": {
    "colors": {
@@ -1546,7 +2823,171 @@
      "Gboho",
      "Mfuni"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 91,
+     "name": "Pinnock",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00031,
+     "a": 0.00031,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 110,
+     "name": "Rushworth",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 3e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 173,
+     "name": "Thomas",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00068,
+     "a": 0.00083,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 175,
+     "name": "van Ewijk",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00015,
+     "a": 0.00058,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 183,
+     "name": "Rudoni",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0023,
+     "a": 0.00201,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 184,
+     "name": "Grimes",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00057,
+     "a": 0.00055,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 185,
+     "name": "Sakamoto",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00143,
+     "a": 0.0006,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 188,
+     "name": "Torp",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00124,
+     "a": 0.00116,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 655,
+     "name": "Gboho",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00148,
+     "a": 0.00104,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 656,
+     "name": "Mfuni",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00073,
+     "a": 0.00031,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 194,
+     "name": "Thomas-Asante",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00312,
+     "a": 0.0003,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 176,
+     "name": "Dasilva",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00015,
+     "a": 0.0002,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 575,
+     "name": "Yirenkyi",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00018,
+     "a": 0.00016,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 104,
+     "name": "Onyeka",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00024,
+     "a": 0.00024,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 186,
+     "name": "Mason-Clark",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00042,
+     "a": 0.00032,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 599,
+     "name": "Cherif",
+     "pos": "FWD",
+     "role": "sub",
+     "w": 0.00078,
+     "a": 9e-05,
+     "y": 0.00043,
+     "r": 3.2e-05
+    }
+   ],
+   "yellowsPerMatch": 1.4334928229665072,
+   "redsPerMatch": 0.08138755980861244
   },
   "Crystal Palace": {
    "colors": {
@@ -1617,7 +3058,171 @@
      "Khalaili",
      "Timber"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 153,
+     "name": "Disasi",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00059,
+     "a": 0.00035,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 198,
+     "name": "Henderson",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 2e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 202,
+     "name": "Richards",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00032,
+     "a": 0.00021,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 204,
+     "name": "Mitchell",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00071,
+     "a": 0.00089,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 210,
+     "name": "Wharton",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00067,
+     "a": 0.00135,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 214,
+     "name": "Kamada",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00138,
+     "a": 0.00084,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 222,
+     "name": "Strand Larsen",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00391,
+     "a": 0.00074,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 241,
+     "name": "McNeil",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00115,
+     "a": 0.00111,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 588,
+     "name": "Khalaili",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00128,
+     "a": 0.00104,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 644,
+     "name": "Timber",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00113,
+     "a": 0.00066,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 213,
+     "name": "Lerma",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00254,
+     "a": 0.00073,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 203,
+     "name": "Canvot",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 6e-05,
+     "a": 8e-05,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 199,
+     "name": "Benitez",
+     "pos": "GK",
+     "role": "sub",
+     "w": 1e-05,
+     "a": 1e-05,
+     "y": 9e-05,
+     "r": 0.0
+    },
+    {
+     "id": 224,
+     "name": "Nketiah",
+     "pos": "FWD",
+     "role": "sub",
+     "w": 0.00156,
+     "a": 0.00036,
+     "y": 0.00043,
+     "r": 3.2e-05
+    },
+    {
+     "id": 207,
+     "name": "Mingueza",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00011,
+     "a": 0.00016,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 633,
+     "name": "Ahanor",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00011,
+     "a": 0.0001,
+     "y": 0.00052,
+     "r": 1.5e-05
+    }
+   ],
+   "yellowsPerMatch": 1.7089473684210525,
+   "redsPerMatch": 0.08684210526315789
   },
   "Everton": {
    "colors": {
@@ -1664,7 +3269,171 @@
      "R\u00f6hl",
      "Barry"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 226,
+     "name": "Pickford",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 3e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 230,
+     "name": "Branthwaite",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00041,
+     "a": 0.00031,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 232,
+     "name": "O'Brien",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00059,
+     "a": 0.0004,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 233,
+     "name": "Mykolenko",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00028,
+     "a": 0.00061,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 236,
+     "name": "Dewsbury-Hall",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00168,
+     "a": 0.00131,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 239,
+     "name": "Garner",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00078,
+     "a": 0.00091,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 242,
+     "name": "George",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00101,
+     "a": 0.0015,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 244,
+     "name": "Armstrong",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00101,
+     "a": 0.00087,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 246,
+     "name": "R\u00f6hl",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00056,
+     "a": 0.00072,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 249,
+     "name": "Barry",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00666,
+     "a": 0.0005,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 649,
+     "name": "Maitland-Niles",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00038,
+     "a": 0.00141,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 209,
+     "name": "Johnson",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00059,
+     "a": 0.00028,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 238,
+     "name": "Grealish",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00025,
+     "a": 0.00049,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 247,
+     "name": "Hackney",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00033,
+     "a": 0.0003,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 231,
+     "name": "Keane",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00012,
+     "a": 0.00011,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 245,
+     "name": "Dibling",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00046,
+     "a": 0.00063,
+     "y": 0.00056,
+     "r": 1.4e-05
+    }
+   ],
+   "yellowsPerMatch": 1.9489473684210528,
+   "redsPerMatch": 0.08684210526315789
   },
   "Fulham": {
    "colors": {
@@ -1729,7 +3498,171 @@
      "Charles",
      "Affengruber"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 250,
+     "name": "Leno",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 2e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 256,
+     "name": "Tete",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00032,
+     "a": 0.0007,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 257,
+     "name": "Bassey",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00047,
+     "a": 0.00023,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 261,
+     "name": "Iwobi",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00144,
+     "a": 0.00261,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 264,
+     "name": "Bobb",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0022,
+     "a": 0.00181,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 265,
+     "name": "Berge",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0007,
+     "a": 0.0008,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 268,
+     "name": "King",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00197,
+     "a": 0.00139,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 269,
+     "name": "Sessegnon",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00082,
+     "a": 0.00109,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 271,
+     "name": "Muniz",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00479,
+     "a": 0.00036,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 580,
+     "name": "Charles",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00098,
+     "a": 0.00102,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 650,
+     "name": "Affengruber",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00041,
+     "a": 0.00023,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 569,
+     "name": "Gonzalo",
+     "pos": "FWD",
+     "role": "sub",
+     "w": 0.00123,
+     "a": 0.00022,
+     "y": 0.00043,
+     "r": 3.2e-05
+    },
+    {
+     "id": 254,
+     "name": "Robinson",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00014,
+     "a": 0.00018,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 258,
+     "name": "Castagne",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00024,
+     "a": 0.00028,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 570,
+     "name": "Palacios",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00069,
+     "a": 0.0002,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 635,
+     "name": "Larsson",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00044,
+     "a": 0.00041,
+     "y": 0.00056,
+     "r": 1.4e-05
+    }
+   ],
+   "yellowsPerMatch": 1.8889473684210527,
+   "redsPerMatch": 0.08684210526315789
   },
   "Hull": {
    "colors": {
@@ -1824,7 +3757,171 @@
      "Mendy",
      "Cho"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 279,
+     "name": "Ajayi",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00071,
+     "a": 0.00015,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 280,
+     "name": "Coyle",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00035,
+     "a": 0.00021,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 286,
+     "name": "Belloumi",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00188,
+     "a": 0.00158,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 289,
+     "name": "Crooks",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00073,
+     "a": 0.00068,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 290,
+     "name": "Slater",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00062,
+     "a": 0.00098,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 295,
+     "name": "McBurnie",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00344,
+     "a": 0.00033,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 572,
+     "name": "Tzolakis",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 2e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 576,
+     "name": "Stroud",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00066,
+     "a": 0.00058,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 586,
+     "name": "Mendy",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00086,
+     "a": 0.00018,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 617,
+     "name": "Cho",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00252,
+     "a": 0.00235,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 642,
+     "name": "Thomas",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00111,
+     "a": 0.00159,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 277,
+     "name": "Egan",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00011,
+     "a": 7e-05,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 282,
+     "name": "Giles",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 5e-05,
+     "a": 0.00017,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 585,
+     "name": "Herrington",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 8e-05,
+     "a": 9e-05,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 589,
+     "name": "Gourna-Douath",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00024,
+     "a": 0.00031,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 638,
+     "name": "Norton-Cuffy",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00015,
+     "a": 0.0001,
+     "y": 0.00052,
+     "r": 1.5e-05
+    }
+   ],
+   "yellowsPerMatch": 2.3089473684210526,
+   "redsPerMatch": 0.056842105263157895
   },
   "Ipswich": {
    "colors": {
@@ -1864,7 +3961,171 @@
      "Palacios",
      "Flemming"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 259,
+     "name": "Diop",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.0002,
+     "a": 0.00025,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 267,
+     "name": "Luki\u0107",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00055,
+     "a": 0.00092,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 300,
+     "name": "Walton",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 4e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 304,
+     "name": "O'Shea",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00034,
+     "a": 0.00037,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 305,
+     "name": "Davis",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00131,
+     "a": 0.00064,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 308,
+     "name": "Furlong",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00043,
+     "a": 0.0004,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 562,
+     "name": "Maeda",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00183,
+     "a": 0.00048,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 591,
+     "name": "Enciso",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00207,
+     "a": 0.00204,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 592,
+     "name": "Ouattara",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00047,
+     "a": 0.00066,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 619,
+     "name": "Palacios",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00047,
+     "a": 0.00069,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 640,
+     "name": "Flemming",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00564,
+     "a": 0.00038,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 316,
+     "name": "Emersonn",
+     "pos": "FWD",
+     "role": "sub",
+     "w": 0.00109,
+     "a": 0.0001,
+     "y": 0.00043,
+     "r": 3.2e-05
+    },
+    {
+     "id": 315,
+     "name": "Fatawu",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00027,
+     "a": 0.00055,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 306,
+     "name": "Greaves",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 7e-05,
+     "a": 9e-05,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 571,
+     "name": "Florentino",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00027,
+     "a": 0.00022,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 564,
+     "name": "Scherpen",
+     "pos": "GK",
+     "role": "sub",
+     "w": 1e-05,
+     "a": 1e-05,
+     "y": 9e-05,
+     "r": 0.0
+    }
+   ],
+   "yellowsPerMatch": 1.7989473684210529,
+   "redsPerMatch": 0.11684210526315789
   },
   "Leeds": {
    "colors": {
@@ -1922,7 +4183,171 @@
      "Trafford",
      "Elvedi"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 330,
+     "name": "Bogle",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00155,
+     "a": 0.00089,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 331,
+     "name": "Gudmundsson",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00032,
+     "a": 0.00042,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 332,
+     "name": "Justin",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00048,
+     "a": 0.00104,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 334,
+     "name": "Muharemovi\u0107",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00059,
+     "a": 0.0003,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 336,
+     "name": "Okafor",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00177,
+     "a": 0.00098,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 338,
+     "name": "Ampadu",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00054,
+     "a": 0.00075,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 339,
+     "name": "Longstaff",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0018,
+     "a": 0.0014,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 345,
+     "name": "Tanaka",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0021,
+     "a": 0.00046,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 346,
+     "name": "Calvert-Lewin",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00518,
+     "a": 0.00043,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 385,
+     "name": "Trafford",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 2e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 598,
+     "name": "Elvedi",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00064,
+     "a": 0.00081,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 335,
+     "name": "Stach",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00053,
+     "a": 0.00026,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 260,
+     "name": "Wilson",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00034,
+     "a": 0.0003,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 337,
+     "name": "Aaronson",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00029,
+     "a": 0.00019,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 327,
+     "name": "Bijol",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00015,
+     "a": 8e-05,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 347,
+     "name": "Nmecha",
+     "pos": "FWD",
+     "role": "sub",
+     "w": 0.00111,
+     "a": 0.00022,
+     "y": 0.00043,
+     "r": 3.2e-05
+    }
+   ],
+   "yellowsPerMatch": 1.8889473684210527,
+   "redsPerMatch": 0.056842105263157895
   },
   "Liverpool": {
    "colors": {
@@ -2016,7 +4441,171 @@
      "Araujo",
      "Barcola"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 350,
+     "name": "A.Becker",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 2e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 356,
+     "name": "Virgil",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00059,
+     "a": 0.00036,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 358,
+     "name": "Kerkez",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00028,
+     "a": 0.00042,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 362,
+     "name": "Jacquet",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00052,
+     "a": 0.00034,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 366,
+     "name": "Wirtz",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0021,
+     "a": 0.00212,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 368,
+     "name": "Szoboszlai",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0023,
+     "a": 0.00208,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 369,
+     "name": "Ngumoha",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00246,
+     "a": 0.00272,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 372,
+     "name": "Mac Allister",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0013,
+     "a": 0.00125,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 379,
+     "name": "Isak",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00621,
+     "a": 0.00041,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 579,
+     "name": "Araujo",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00109,
+     "a": 0.00045,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 627,
+     "name": "Barcola",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00255,
+     "a": 0.00187,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 377,
+     "name": "Munoz",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00061,
+     "a": 0.0003,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 371,
+     "name": "Gravenberch",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00027,
+     "a": 0.00023,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 375,
+     "name": "Nyoni",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00031,
+     "a": 0.00032,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 357,
+     "name": "Frimpong",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.0001,
+     "a": 0.00022,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 381,
+     "name": "Koumas",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00057,
+     "a": 0.00027,
+     "y": 0.00056,
+     "r": 1.4e-05
+    }
+   ],
+   "yellowsPerMatch": 2.0089473684210524,
+   "redsPerMatch": 0.056842105263157895
   },
   "Man City": {
    "colors": {
@@ -2063,7 +4652,171 @@
      "Anderson",
      "Bouaddi"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 237,
+     "name": "Ndiaye",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00181,
+     "a": 0.0017,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 384,
+     "name": "Donnarumma",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 2e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 387,
+     "name": "O'Reilly",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00217,
+     "a": 0.00108,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 388,
+     "name": "Gu\u00e9hi",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00094,
+     "a": 0.00087,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 390,
+     "name": "R\u00faben",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00079,
+     "a": 0.00077,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 393,
+     "name": "Khusanov",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00026,
+     "a": 0.0005,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 398,
+     "name": "Foden",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00372,
+     "a": 0.00268,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 400,
+     "name": "Doku",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00167,
+     "a": 0.00258,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 411,
+     "name": "Haaland",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00683,
+     "a": 0.00079,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 481,
+     "name": "Anderson",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00076,
+     "a": 0.00173,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 616,
+     "name": "Bouaddi",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00094,
+     "a": 0.00102,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 391,
+     "name": "Gvardiol",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00025,
+     "a": 0.00029,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 155,
+     "name": "Enzo",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00058,
+     "a": 0.00051,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 399,
+     "name": "Cherki",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00072,
+     "a": 0.00067,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 389,
+     "name": "Matheus N.",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00011,
+     "a": 0.00024,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 395,
+     "name": "Lewis",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00024,
+     "a": 0.00013,
+     "y": 0.00052,
+     "r": 1.5e-05
+    }
+   ],
+   "yellowsPerMatch": 1.6489473684210527,
+   "redsPerMatch": 0.056842105263157895
   },
   "Man United": {
    "colors": {
@@ -2140,7 +4893,171 @@
      "Cunha",
      "Mainoo"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 43,
+     "name": "Tielemans",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00135,
+     "a": 0.00143,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 412,
+     "name": "Lammens",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 3e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 415,
+     "name": "Dorgu",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00277,
+     "a": 0.00114,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 416,
+     "name": "De Ligt",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.0005,
+     "a": 0.00042,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 417,
+     "name": "Dalot",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00039,
+     "a": 0.00048,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 419,
+     "name": "Martinez",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.0004,
+     "a": 0.00097,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 420,
+     "name": "Yoro",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00045,
+     "a": 0.00056,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 426,
+     "name": "B.Fernandes",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00373,
+     "a": 0.0021,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 427,
+     "name": "Mbeumo",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0039,
+     "a": 0.00128,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 428,
+     "name": "Cunha",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00173,
+     "a": 0.00153,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 432,
+     "name": "Mainoo",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00091,
+     "a": 0.0011,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 418,
+     "name": "Maguire",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00011,
+     "a": 0.00014,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 423,
+     "name": "Shaw",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 8e-05,
+     "a": 0.00027,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 431,
+     "name": "Amad",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00063,
+     "a": 0.00025,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 162,
+     "name": "Andrey Santos",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00029,
+     "a": 0.00029,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 422,
+     "name": "Mazraoui",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.0002,
+     "a": 0.00014,
+     "y": 0.00052,
+     "r": 1.5e-05
+    }
+   ],
+   "yellowsPerMatch": 2.0989473684210527,
+   "redsPerMatch": 0.14684210526315788
   },
   "Newcastle": {
    "colors": {
@@ -2199,7 +5116,171 @@
      "Horn\u00ed\u010dek",
      "Dedi\u0107"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 445,
+     "name": "Thiaw",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.0004,
+     "a": 0.00027,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 448,
+     "name": "Burn",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00066,
+     "a": 0.00032,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 449,
+     "name": "Hall",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00049,
+     "a": 0.00088,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 453,
+     "name": "Barnes",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00215,
+     "a": 0.00106,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 457,
+     "name": "J.Murphy",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00101,
+     "a": 0.00178,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 459,
+     "name": "L.Miley",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00056,
+     "a": 0.00087,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 460,
+     "name": "Willock",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00263,
+     "a": 0.00079,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 462,
+     "name": "Steur",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00079,
+     "a": 0.00073,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 465,
+     "name": "Osula",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00279,
+     "a": 0.00066,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 567,
+     "name": "Horn\u00ed\u010dek",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 2e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 593,
+     "name": "Dedi\u0107",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00035,
+     "a": 0.00053,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 464,
+     "name": "Wissa",
+     "pos": "FWD",
+     "role": "sub",
+     "w": 0.00122,
+     "a": 9e-05,
+     "y": 0.00043,
+     "r": 3.2e-05
+    },
+    {
+     "id": 447,
+     "name": "Botman",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00011,
+     "a": 0.00011,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 405,
+     "name": "N.Gonzalez",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00017,
+     "a": 0.00031,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 454,
+     "name": "Elanga",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.0005,
+     "a": 0.00032,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 634,
+     "name": "Fernandez-Pardo",
+     "pos": "FWD",
+     "role": "sub",
+     "w": 0.00086,
+     "a": 0.00018,
+     "y": 0.00043,
+     "r": 3.2e-05
+    }
+   ],
+   "yellowsPerMatch": 2.278947368421053,
+   "redsPerMatch": 0.056842105263157895
   },
   "Nott'm Forest": {
    "colors": {
@@ -2268,7 +5349,171 @@
      "McAtee",
      "Yates"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 167,
+     "name": "Delap",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00381,
+     "a": 0.0008,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 201,
+     "name": "Mu\u00f1oz",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00117,
+     "a": 0.00082,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 467,
+     "name": "Sels",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 5e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 469,
+     "name": "N.Williams",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00088,
+     "a": 0.00098,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 471,
+     "name": "Milenkovi\u0107",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00039,
+     "a": 0.00031,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 472,
+     "name": "Murillo",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00105,
+     "a": 0.0006,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 474,
+     "name": "Jair Cunha",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.0007,
+     "a": 0.00024,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 480,
+     "name": "Gibbs-White",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00252,
+     "a": 0.00231,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 483,
+     "name": "Ndoye",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00277,
+     "a": 0.0017,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 486,
+     "name": "McAtee",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00136,
+     "a": 0.00166,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 489,
+     "name": "Yates",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00165,
+     "a": 0.00086,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 558,
+     "name": "Schlager",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00023,
+     "a": 0.00024,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 473,
+     "name": "Aina",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 9e-05,
+     "a": 0.00025,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 581,
+     "name": "Diomande",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00017,
+     "a": 8e-05,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 491,
+     "name": "Igor Jesus",
+     "pos": "FWD",
+     "role": "sub",
+     "w": 0.00142,
+     "a": 0.00012,
+     "y": 0.00043,
+     "r": 3.2e-05
+    },
+    {
+     "id": 488,
+     "name": "I.Sangar\u00e9",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00035,
+     "a": 0.00026,
+     "y": 0.00056,
+     "r": 1.4e-05
+    }
+   ],
+   "yellowsPerMatch": 1.9489473684210528,
+   "redsPerMatch": 0.026842105263157896
   },
   "Sunderland": {
    "colors": {
@@ -2345,7 +5590,171 @@
      "Isidor",
      "Ahoka"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 529,
+     "name": "Roefs",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 3e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 533,
+     "name": "Mukiele",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00087,
+     "a": 0.00046,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 534,
+     "name": "Hume",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00068,
+     "a": 0.00047,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 536,
+     "name": "Reinildo",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00017,
+     "a": 0.00043,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 539,
+     "name": "O'Nien",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00063,
+     "a": 0.00038,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 541,
+     "name": "Meunier",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00068,
+     "a": 0.00083,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 542,
+     "name": "E.Le F\u00e9e",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00325,
+     "a": 0.00172,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 545,
+     "name": "Sadiki",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0007,
+     "a": 0.00063,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 549,
+     "name": "Talbi",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00147,
+     "a": 0.00134,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 553,
+     "name": "Isidor",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00541,
+     "a": 0.00034,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 613,
+     "name": "Ahoka",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00098,
+     "a": 0.00082,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 551,
+     "name": "N.Angulo",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.0004,
+     "a": 0.00021,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 548,
+     "name": "Rigg",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00037,
+     "a": 0.00022,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 535,
+     "name": "Alderete",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00011,
+     "a": 0.0001,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 646,
+     "name": "Fofana",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00057,
+     "a": 0.00027,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 612,
+     "name": "Methalie",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00014,
+     "a": 0.00012,
+     "y": 0.00052,
+     "r": 1.5e-05
+    }
+   ],
+   "yellowsPerMatch": 2.1589473684210527,
+   "redsPerMatch": 0.14684210526315788
   },
   "Tottenham": {
    "colors": {
@@ -2428,7 +5837,171 @@
      "Solanke",
      "Williams-Barnett"
     ]
-   }
+   },
+   "squad": [
+    {
+     "id": 112,
+     "name": "Van Hecke",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00139,
+     "a": 0.00067,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 496,
+     "name": "Kinsky",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 2e-05,
+     "y": 0.00033,
+     "r": 0.0
+    },
+    {
+     "id": 498,
+     "name": "Senesi",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.0003,
+     "a": 0.00048,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 499,
+     "name": "Pedro Porro",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00096,
+     "a": 0.001,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 506,
+     "name": "Udogie",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00031,
+     "a": 0.00157,
+     "y": 0.00186,
+     "r": 5.3e-05
+    },
+    {
+     "id": 512,
+     "name": "Kudus",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00186,
+     "a": 0.00155,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 515,
+     "name": "Maddison",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00161,
+     "a": 0.00101,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 519,
+     "name": "Gallagher",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00257,
+     "a": 0.00084,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 525,
+     "name": "Fernandes",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00088,
+     "a": 0.00143,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 526,
+     "name": "Solanke",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00507,
+     "a": 0.00037,
+     "y": 0.00155,
+     "r": 0.000115
+    },
+    {
+     "id": 601,
+     "name": "Williams-Barnett",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00345,
+     "a": 0.00221,
+     "y": 0.00201,
+     "r": 5.1e-05
+    },
+    {
+     "id": 455,
+     "name": "Tonali",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.0002,
+     "a": 0.00038,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 503,
+     "name": "Van de Ven",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00021,
+     "a": 9e-05,
+     "y": 0.00052,
+     "r": 1.5e-05
+    },
+    {
+     "id": 522,
+     "name": "Gray",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00026,
+     "a": 0.00015,
+     "y": 0.00056,
+     "r": 1.4e-05
+    },
+    {
+     "id": 401,
+     "name": "Marmoush",
+     "pos": "FWD",
+     "role": "sub",
+     "w": 0.00065,
+     "a": 0.00013,
+     "y": 0.00043,
+     "r": 3.2e-05
+    },
+    {
+     "id": 502,
+     "name": "Robertson",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00012,
+     "a": 0.00043,
+     "y": 0.00052,
+     "r": 1.5e-05
+    }
+   ],
+   "yellowsPerMatch": 2.1589473684210527,
+   "redsPerMatch": 0.056842105263157895
   }
  },
  "formations": {
@@ -2957,6 +6530,63 @@
    "weeks": []
   }
  ],
+ "sim": {
+  "cover": 0.7464114832535885,
+  "assisted": 0.8
+ },
+ "playerBacktest": {
+  "lineup_goal_share": 0.7464114832535885,
+  "player_matches": 1760,
+  "gameweeks": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "goals": 143,
+  "yellows": 241,
+  "scorer": {
+   "brier": 0.06942455837640994,
+   "brier_base": 0.07446360787168625,
+   "mean_pred": 0.08776991174662263,
+   "mean_actual": 0.08125
+  },
+  "yellow": {
+   "brier": 0.12148236365002008,
+   "brier_pos": 0.1181100998585262,
+   "brier_mix": 0.11820208378270555,
+   "brier_base": 0.11713926278420378,
+   "mean_pred": 0.13830643167104106,
+   "mean_actual": 0.13693181818181818
+  },
+  "calibration": {
+   "n": [
+    680,
+    512,
+    409,
+    117,
+    42
+   ],
+   "pred": [
+    0.0256,
+    0.0721,
+    0.1383,
+    0.2441,
+    0.3585
+   ],
+   "actual": [
+    0.0235,
+    0.0547,
+    0.1467,
+    0.2051,
+    0.3571
+   ]
+  }
+ },
  "favouriteLowBlock": {
   "team": "Man United",
   "allLow": {
@@ -3000,27 +6630,188 @@
    "exp": 2.246830200121664
   }
  },
+ "favouriteMatchups": {
+  "team": "Man United",
+  "rows": [
+   {
+    "tag": "deep_block",
+    "label": "Deep block",
+    "n": 188,
+    "w": 0.6117021276595744,
+    "d": 0.22340425531914893,
+    "l": 0.16489361702127658,
+    "pts": 2.0585106382978724,
+    "exp": 2.119976773812705
+   },
+   {
+    "tag": "dominant",
+    "label": "Dominates shots",
+    "n": 178,
+    "w": 0.4044943820224719,
+    "d": 0.25280898876404495,
+    "l": 0.34269662921348315,
+    "pts": 1.4662921348314606,
+    "exp": 1.3390971886740624
+   },
+   {
+    "tag": "shot_heavy",
+    "label": "Shoots a lot",
+    "n": 211,
+    "w": 0.41232227488151657,
+    "d": 0.2559241706161137,
+    "l": 0.33175355450236965,
+    "pts": 1.4928909952606635,
+    "exp": 1.4324381322504531
+   },
+   {
+    "tag": "clinical",
+    "label": "Clinical finishing",
+    "n": 194,
+    "w": 0.4690721649484536,
+    "d": 0.23711340206185566,
+    "l": 0.29381443298969073,
+    "pts": 1.6443298969072164,
+    "exp": 1.6110323311492754
+   },
+   {
+    "tag": "counter",
+    "label": "Counter-attacking",
+    "n": 77,
+    "w": 0.6103896103896104,
+    "d": 0.19480519480519481,
+    "l": 0.19480519480519481,
+    "pts": 2.0259740259740258,
+    "exp": 1.921532515701081
+   },
+   {
+    "tag": "physical",
+    "label": "Physical and foul-heavy",
+    "n": 137,
+    "w": 0.5474452554744526,
+    "d": 0.25547445255474455,
+    "l": 0.19708029197080293,
+    "pts": 1.897810218978102,
+    "exp": 1.8824057665112437
+   },
+   {
+    "tag": "set_pieces",
+    "label": "Corner and set-piece heavy",
+    "n": 221,
+    "w": 0.45248868778280543,
+    "d": 0.27601809954751133,
+    "l": 0.27149321266968324,
+    "pts": 1.6334841628959276,
+    "exp": 1.5610356499876896
+   },
+   {
+    "tag": "tight",
+    "label": "Tight defence",
+    "n": 151,
+    "w": 0.3973509933774834,
+    "d": 0.24503311258278146,
+    "l": 0.3576158940397351,
+    "pts": 1.4370860927152318,
+    "exp": 1.4006455785097451
+   },
+   {
+    "tag": "leaky",
+    "label": "Leaky defence",
+    "n": 220,
+    "w": 0.6545454545454545,
+    "d": 0.20909090909090908,
+    "l": 0.13636363636363635,
+    "pts": 2.172727272727273,
+    "exp": 2.097052858154677
+   },
+   {
+    "tag": "open_games",
+    "label": "Open, high-scoring games",
+    "n": 224,
+    "w": 0.46875,
+    "d": 0.24553571428571427,
+    "l": 0.2857142857142857,
+    "pts": 1.6517857142857142,
+    "exp": 1.7126435624850325
+   },
+   {
+    "tag": "cagey",
+    "label": "Cagey, low-scoring games",
+    "n": 233,
+    "w": 0.5836909871244635,
+    "d": 0.24892703862660945,
+    "l": 0.16738197424892703,
+    "pts": 2.0,
+    "exp": 1.9265346897497524
+   },
+   {
+    "tag": "fast_starter",
+    "label": "Fast starters",
+    "n": 248,
+    "w": 0.45161290322580644,
+    "d": 0.22983870967741934,
+    "l": 0.3185483870967742,
+    "pts": 1.5846774193548387,
+    "exp": 1.5559927076234954
+   },
+   {
+    "tag": "late_finisher",
+    "label": "Late finishers",
+    "n": 233,
+    "w": 0.44206008583690987,
+    "d": 0.22746781115879827,
+    "l": 0.33047210300429186,
+    "pts": 1.553648068669528,
+    "exp": 1.5029343263020178
+   },
+   {
+    "tag": "card_prone",
+    "label": "Card-prone",
+    "n": 226,
+    "w": 0.5221238938053098,
+    "d": 0.24336283185840707,
+    "l": 0.2345132743362832,
+    "pts": 1.8097345132743363,
+    "exp": 1.8274473868651961
+   }
+  ]
+ },
+ "tagLabels": {
+  "deep_block": "Deep block",
+  "dominant": "Dominates shots",
+  "shot_heavy": "Shoots a lot",
+  "clinical": "Clinical finishing",
+  "counter": "Counter-attacking",
+  "physical": "Physical and foul-heavy",
+  "set_pieces": "Corner and set-piece heavy",
+  "tight": "Tight defence",
+  "leaky": "Leaky defence",
+  "open_games": "Open, high-scoring games",
+  "cagey": "Cagey, low-scoring games",
+  "fast_starter": "Fast starters",
+  "late_finisher": "Late finishers",
+  "card_prone": "Card-prone"
+ },
  "ablation": {
   "logit": {
    "base": 0.9926314833501935,
-   "v2": 1.0096725729252864,
-   "diff": 0.01704108957509288,
-   "se": 0.00405821052132462,
+   "v2": 1.0238573570626703,
+   "diff": 0.031225873712476863,
+   "se": 0.005491808048190462,
    "n": 1630,
    "n_inputs": [
     108,
-    162
+    294
    ]
   },
   "gbm": {
    "base": 1.0002597070148478,
-   "v2": 1.0040999598999296,
-   "diff": 0.003840252885081797,
-   "se": 0.0029765510724832542,
+   "v2": 1.002833795629328,
+   "diff": 0.002574088614480173,
+   "se": 0.0038267832024452696,
    "n": 1630,
    "n_inputs": [
     108,
-    162
+    294
    ]
   },
   "groups": {
@@ -3067,6 +6858,28 @@
      "diff": 0.0025107742578918965,
      "se": 0.0015979562456939994
     }
+   },
+   "tactical_tags": {
+    "n_inputs": 126,
+    "logit": {
+     "diff": 0.013072538354569266,
+     "se": 0.003308035974074132
+    },
+    "gbm": {
+     "diff": -0.0001705742624875231,
+     "se": 0.003285385242888031
+    }
+   },
+   "referee_club": {
+    "n_inputs": 6,
+    "logit": {
+     "diff": -0.00020592136014906562,
+     "se": 0.0013593710205050311
+    },
+    "gbm": {
+     "diff": 0.0021921104950983015,
+     "se": 0.001663902316754019
+    }
    }
   }
  },
@@ -3083,7 +6896,23 @@
     "n_flagged/n": 517,
     "effect(pts or rho)": -0.15434708158195587,
     "p": 0.004937223305972452,
-    "p_bonferroni": 0.21230060215681545
+    "p_bonferroni": 0.37522897125390636
+   },
+   {
+    "variable": "home_faces_fast_starter",
+    "kind": "flag",
+    "n_flagged/n": 2561,
+    "effect(pts or rho)": 0.060315500726186785,
+    "p": 0.05103019199866045,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "home_faces_late_finisher",
+    "kind": "flag",
+    "n_flagged/n": 2322,
+    "effect(pts or rho)": 0.057604773952045066,
+    "p": 0.06666042767357624,
+    "p_bonferroni": 1.0
    },
    {
     "variable": "windy",
@@ -3091,6 +6920,14 @@
     "n_flagged/n": 213,
     "effect(pts or rho)": 0.14488641121646617,
     "p": 0.08493195925839062,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "away_faces_counter",
+    "kind": "flag",
+    "n_flagged/n": 787,
+    "effect(pts or rho)": -0.0788351515378703,
+    "p": 0.08914663565059672,
     "p_bonferroni": 1.0
    },
    {
@@ -3118,6 +6955,38 @@
     "p_bonferroni": 1.0
    },
    {
+    "variable": "away_faces_deep_block",
+    "kind": "flag",
+    "n_flagged/n": 1931,
+    "effect(pts or rho)": -0.04709403858913416,
+    "p": 0.154539900340737,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "alt_diff",
+    "kind": "corr",
+    "n_flagged/n": 6179,
+    "effect(pts or rho)": 0.017021594521166087,
+    "p": 0.18094985559963553,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "home_faces_card_prone",
+    "kind": "flag",
+    "n_flagged/n": 2204,
+    "effect(pts or rho)": 0.042407060611578576,
+    "p": 0.183625947469771,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "home_faces_shot_heavy",
+    "kind": "flag",
+    "n_flagged/n": 2127,
+    "effect(pts or rho)": 0.04194112349283723,
+    "p": 0.19063256950777777,
+    "p_bonferroni": 1.0
+   },
+   {
     "variable": "a_winless",
     "kind": "corr",
     "n_flagged/n": 6190,
@@ -3142,11 +7011,51 @@
     "p_bonferroni": 1.0
    },
    {
+    "variable": "home_faces_clinical",
+    "kind": "flag",
+    "n_flagged/n": 2033,
+    "effect(pts or rho)": 0.03795342631269333,
+    "p": 0.23775777980245727,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "home_faces_dominant",
+    "kind": "flag",
+    "n_flagged/n": 1885,
+    "effect(pts or rho)": 0.037726221527375335,
+    "p": 0.2522656723037115,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "home_faces_tight",
+    "kind": "flag",
+    "n_flagged/n": 1503,
+    "effect(pts or rho)": 0.040246856900502066,
+    "p": 0.25437055000354025,
+    "p_bonferroni": 1.0
+   },
+   {
     "variable": "away_new_mgr",
     "kind": "flag",
     "n_flagged/n": 243,
     "effect(pts or rho)": -0.08654053897925058,
     "p": 0.2770858538564544,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "away_faces_open_games",
+    "kind": "flag",
+    "n_flagged/n": 2339,
+    "effect(pts or rho)": -0.03382973477316283,
+    "p": 0.2786063235029387,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "home_faces_counter",
+    "kind": "flag",
+    "n_flagged/n": 757,
+    "effect(pts or rho)": 0.04968800885110008,
+    "p": 0.2858036908472416,
     "p_bonferroni": 1.0
    },
    {
@@ -3158,11 +7067,27 @@
     "p_bonferroni": 1.0
    },
    {
+    "variable": "home_faces_set_pieces",
+    "kind": "flag",
+    "n_flagged/n": 2242,
+    "effect(pts or rho)": 0.030534813404932252,
+    "p": 0.3360512359618968,
+    "p_bonferroni": 1.0
+   },
+   {
     "variable": "away_short_rest",
     "kind": "flag",
     "n_flagged/n": 741,
     "effect(pts or rho)": -0.04439455667048885,
     "p": 0.34052129941594234,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "d_ref_club_perf",
+    "kind": "corr",
+    "n_flagged/n": 3849,
+    "effect(pts or rho)": -0.015344522324093687,
+    "p": 0.34123609665155696,
     "p_bonferroni": 1.0
    },
    {
@@ -3182,6 +7107,22 @@
     "p_bonferroni": 1.0
    },
    {
+    "variable": "alt_home",
+    "kind": "corr",
+    "n_flagged/n": 6184,
+    "effect(pts or rho)": 0.010565585473969791,
+    "p": 0.40613403038963786,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "away_faces_dominant",
+    "kind": "flag",
+    "n_flagged/n": 1821,
+    "effect(pts or rho)": 0.026435647515879436,
+    "p": 0.42101920563464973,
+    "p_bonferroni": 1.0
+   },
+   {
     "variable": "away_long_mgr",
     "kind": "flag",
     "n_flagged/n": 1188,
@@ -3198,11 +7139,27 @@
     "p_bonferroni": 1.0
    },
    {
+    "variable": "away_faces_shot_heavy",
+    "kind": "flag",
+    "n_flagged/n": 2018,
+    "effect(pts or rho)": 0.02185824718612863,
+    "p": 0.49667424674783844,
+    "p_bonferroni": 1.0
+   },
+   {
     "variable": "away_revenge",
     "kind": "flag",
     "n_flagged/n": 404,
     "effect(pts or rho)": 0.038566135323615656,
     "p": 0.5010745963897876,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "kit_clash",
+    "kind": "flag",
+    "n_flagged/n": 417,
+    "effect(pts or rho)": 0.0428001654505302,
+    "p": 0.5068191711697448,
     "p_bonferroni": 1.0
    },
    {
@@ -3222,6 +7179,14 @@
     "p_bonferroni": 1.0
    },
    {
+    "variable": "away_faces_clinical",
+    "kind": "flag",
+    "n_flagged/n": 2057,
+    "effect(pts or rho)": -0.0189863706460189,
+    "p": 0.5545032679353622,
+    "p_bonferroni": 1.0
+   },
+   {
     "variable": "fullmoon",
     "kind": "flag",
     "n_flagged/n": 824,
@@ -3235,6 +7200,14 @@
     "n_flagged/n": 4387,
     "effect(pts or rho)": 0.008062645623396696,
     "p": 0.5934236952394714,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "away_faces_cagey",
+    "kind": "flag",
+    "n_flagged/n": 2145,
+    "effect(pts or rho)": 0.01664405382199726,
+    "p": 0.6066453384687343,
     "p_bonferroni": 1.0
    },
    {
@@ -3259,6 +7232,22 @@
     "n_flagged/n": 1185,
     "effect(pts or rho)": 0.01769615731239541,
     "p": 0.6446070302664444,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "home_faces_leaky",
+    "kind": "flag",
+    "n_flagged/n": 2092,
+    "effect(pts or rho)": 0.01442608716584608,
+    "p": 0.6550872217896517,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "home_faces_deep_block",
+    "kind": "flag",
+    "n_flagged/n": 1759,
+    "effect(pts or rho)": 0.014201624304343479,
+    "p": 0.6744842776721675,
     "p_bonferroni": 1.0
    },
    {
@@ -3302,6 +7291,14 @@
     "p_bonferroni": 1.0
    },
    {
+    "variable": "home_faces_open_games",
+    "kind": "flag",
+    "n_flagged/n": 2355,
+    "effect(pts or rho)": -0.00990967016983639,
+    "p": 0.7521007906254072,
+    "p_bonferroni": 1.0
+   },
+   {
     "variable": "dow",
     "kind": "corr",
     "n_flagged/n": 6190,
@@ -3331,6 +7328,14 @@
     "n_flagged/n": 526,
     "effect(pts or rho)": 0.014828046632145257,
     "p": 0.7879287503616292,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "home_faces_cagey",
+    "kind": "flag",
+    "n_flagged/n": 2117,
+    "effect(pts or rho)": -0.008569978218811012,
+    "p": 0.7912516536669971,
     "p_bonferroni": 1.0
    },
    {
@@ -3366,6 +7371,30 @@
     "p_bonferroni": 1.0
    },
    {
+    "variable": "away_faces_set_pieces",
+    "kind": "flag",
+    "n_flagged/n": 2115,
+    "effect(pts or rho)": -0.006619355218437113,
+    "p": 0.8360847068236953,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "away_faces_tight",
+    "kind": "flag",
+    "n_flagged/n": 1476,
+    "effect(pts or rho)": 0.00652957291522244,
+    "p": 0.8533111492606592,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "home_faces_physical",
+    "kind": "flag",
+    "n_flagged/n": 1287,
+    "effect(pts or rho)": -0.006849384399191001,
+    "p": 0.8547000155698112,
+    "p_bonferroni": 1.0
+   },
+   {
     "variable": "d_games_7d_all",
     "kind": "corr",
     "n_flagged/n": 6190,
@@ -3382,11 +7411,43 @@
     "p_bonferroni": 1.0
    },
    {
+    "variable": "away_faces_fast_starter",
+    "kind": "flag",
+    "n_flagged/n": 2520,
+    "effect(pts or rho)": -0.004308666092763001,
+    "p": 0.889004414438921,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "kit_dist",
+    "kind": "corr",
+    "n_flagged/n": 2618,
+    "effect(pts or rho)": 0.0025717722633126568,
+    "p": 0.8953594645614381,
+    "p_bonferroni": 1.0
+   },
+   {
     "variable": "ref_homewin",
     "kind": "corr",
     "n_flagged/n": 5742,
     "effect(pts or rho)": -0.001693603646020966,
     "p": 0.897906312874247,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "away_faces_leaky",
+    "kind": "flag",
+    "n_flagged/n": 2165,
+    "effect(pts or rho)": 0.003655408783109957,
+    "p": 0.9090456386128497,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "away_faces_late_finisher",
+    "kind": "flag",
+    "n_flagged/n": 2279,
+    "effect(pts or rho)": 0.0034870017152558797,
+    "p": 0.911142162131067,
     "p_bonferroni": 1.0
    },
    {
@@ -3406,6 +7467,14 @@
     "p_bonferroni": 1.0
    },
    {
+    "variable": "away_faces_card_prone",
+    "kind": "flag",
+    "n_flagged/n": 2256,
+    "effect(pts or rho)": 0.002267652798963506,
+    "p": 0.9435591769039927,
+    "p_bonferroni": 1.0
+   },
+   {
     "variable": "away_post_break",
     "kind": "flag",
     "n_flagged/n": 865,
@@ -3419,6 +7488,14 @@
     "n_flagged/n": 6190,
     "effect(pts or rho)": 0.0006175697809041945,
     "p": 0.9612552413009161,
+    "p_bonferroni": 1.0
+   },
+   {
+    "variable": "away_faces_physical",
+    "kind": "flag",
+    "n_flagged/n": 1355,
+    "effect(pts or rho)": 0.0005331874110455796,
+    "p": 0.9885899254117285,
     "p_bonferroni": 1.0
    }
   ]
