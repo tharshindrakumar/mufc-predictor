@@ -49,3 +49,8 @@ STADIUMS = {
     "Watford": (51.650, -0.402), "West Brom": (52.509, -1.964), "West Ham": (51.539, -0.017),
     "Wigan": (53.548, -2.654), "Wolves": (52.590, -2.130),
 }
+
+REPO_URL = ""   # set to your GitHub URL to show a source link on the dashboard
+
+# Formations come from tracking/formations.json (written by set_formation.py). Clubs not listed fall back to this shape, labelled "assumed".
+DEFAULT_FORMATION = "4-4-2"

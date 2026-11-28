@@ -1,8 +1,8 @@
-# Man United Match Predictor
+# Premier League Match Predictor (Man United focus)
 
 [![tests](https://github.com/<USER>/<REPO>/actions/workflows/ci.yml/badge.svg)](https://github.com/<USER>/<REPO>/actions)
 
-An end-to-end football forecasting pipeline for Manchester United's Premier League matches: automated data ingestion, ~110 leakage-controlled
+An end-to-end forecasting pipeline for every Premier League match, with Manchester United as the flagship case (daily briefing, manager-tenure features, club-specific tests): automated data ingestion, ~110 leakage-controlled
 features, five model families, an ensemble whose weights are learned from walk-forward out-of-sample log loss, and a daily briefing that
 detects the next fixture and attaches fresh news. Unofficial fan project, not betting advice.
 
@@ -26,11 +26,22 @@ Every model is trained only on matches before the season it predicts (Dixon-Cole
   beats every single non-market model, but only slightly (0.986 vs 0.988 for ratings alone, within noise).
 - Permutation importance on a held-out period: 56 of 108 features are noise. Elo difference alone carries ~20x the signal of the next feature.
 - Predicted probabilities are well calibrated (e.g. matches predicted 57% home-win were won 58% of the time).
-- Niche-variable tests (`analysis.py`): 22 hypotheses on Man United results *relative to bookmaker expectation*, including a "new blockbuster game
-  release distracts young players" window (GTA V, RDR2, EA FC, GTA VI), weather, kickoff time, rest, referee, manager tenure.
-  None survives Bonferroni correction. The GTA VI effect itself is untestable (no post-release outcomes yet).
+- Niche-variable tests (`analysis.py`): ~20 hypotheses tested on all 6,190 league matches and again on Man United alone, *relative to bookmaker
+  expectation*: a "blockbuster game release distracts players" window (GTA V, RDR2, EA FC, GTA VI), weather, kickoff time, rest, travel, derbies,
+  Christmas, referee, manager tenure. None survives Bonferroni correction (strongest: home teams underperform the market over Christmas, raw p=0.005,
+  corrected p=0.10). The GTA VI effect itself is untestable (no post-release outcomes yet).
 
 Full tables: [`reports/backtest.txt`](reports/backtest.txt), [`reports/niche_variable_tests.txt`](reports/niche_variable_tests.txt).
+
+## Dashboard
+`python dashboard.py` writes a self-contained `docs/index.html` (no JS libraries; light/dark; mobile-friendly; table view under every chart) from the repo's result files;
+`run.py` refreshes it daily. Publish `docs/` with GitHub Pages and put the URL at the top of this README.
+
+## Quant app (React + Tailwind)
+`web/` is a Vite + React + Tailwind v4 single-page app with a live 4-theme comparison switcher, a what-if sandbox (Dixon-Coles scoreline grid and a 10,000-run Monte Carlo in the browser) and the real backtest metrics.
+Theme 03 (Tactical Whiteboard) is the main page; add `?compare` to the URL for the 4-theme switcher. The pitch graphic draws expected formations from `FORMATIONS` in `config.py` (hand-maintained, labelled as assumed).
+Seasons roll over on 1 July: the tracker keeps logging the current season live and earlier seasons stay as history (model v bookmaker) in `tracking/summary.md` and the app.
+`cd web && npm install && npm run build` writes `docs/quant/`; `python export_web.py` (run daily by `run.py`) refreshes `docs/quant/data.json` without a rebuild.
 
 ## Pipeline
 
@@ -40,8 +51,9 @@ features.py   Elo, pi-ratings, rolling form (3/5/10 + EWM), venue splits, H2H, r
               2nd-half goals, referee, travel/derby, Shin de-vigged market + O/U + Asian handicap, manager tenure, game-release windows
 dc.py         Dixon-Coles attack/defence model with exponential time decay and low-score correction
 predict.py    walk-forward backtest -> learned ensemble weights (leave-one-season-out) -> calibrated W/D/L, xG, scoreline, O2.5, BTTS
-analysis.py   hypothesis tests of niche variables against bookmaker-adjusted results
+analysis.py   hypothesis tests of niche variables against bookmaker-adjusted results (league-wide + Man United)
 nextgame.py   next-fixture detection (all competitions) + Google News headlines tagged for injury/suspension/manager/transfer
+dashboard.py  static recruiter-facing dashboard (docs/index.html)
 run.py        one command: refresh -> next game -> prediction -> news briefing (reports/latest.md); cron-friendly
 ```
 
@@ -50,7 +62,8 @@ run.py        one command: refresh -> next game -> prediction -> news briefing (
 pip install -r requirements.txt
 python fetch.py                       # first run downloads weather for ~40 grounds (rate-limited, resumable)
 python run.py --no-weather            # daily briefing for the next league game
-python predict.py --opp Arsenal --venue away --date 2026-12-20 [--odds H D A] [--backtest]
+python predict.py --opp Arsenal --venue away --date 2026-12-20 [--odds H D A] [--backtest]   # Man United fixture
+python predict.py --home Arsenal --away "Man City" --date 2026-11-29 --team Arsenal              # any league fixture
 pip install -r requirements-dev.txt && pytest
 ```
 

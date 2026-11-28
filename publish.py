@@ -1,0 +1,19 @@
+"""Commit and push the files the daily run produces (tracking log, built pages, reports). Code changes are committed by hand, never here."""
+import datetime as dt, subprocess
+import pandas as pd
+from config import ROOT
+
+PATHS = ["tracking", "docs", "reports/backtest.txt", "reports/backtest.json", "reports/niche_variable_tests.txt", "reports/niche.json"]
+git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+
+def main():
+    git("add", "--", *[p for p in PATHS if (ROOT / p).exists()])
+    if git("diff", "--cached", "--quiet").returncode == 0: return "publish: nothing new"
+    n = len(pd.read_csv(ROOT / "tracking/predictions.csv"))
+    c = git("commit", "-m", f"Daily update {dt.date.today():%Y-%m-%d}: {n} predictions logged")
+    if c.returncode: return f"publish: commit failed: {c.stderr[-200:]}"
+    if not git("remote").stdout.strip(): return "publish: committed locally (no remote)"
+    p = git("push"); return "publish: pushed" if p.returncode == 0 else f"publish: push failed: {p.stderr[-200:]}"
+
+if __name__ == "__main__":
+    print(main())

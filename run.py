@@ -31,6 +31,12 @@ def main():
     try:
         import track; blocks.append(track.main())
     except Exception as ex: blocks.append(f"[tracker failed: {ex}]")   # never let the tracker break the briefing
+    try:
+        import dashboard, export_web, injuries; injuries.main(); dashboard.main(); export_web.main()
+    except Exception as ex: blocks.append(f"[dashboard failed: {ex}]")
+    try:
+        import publish; blocks.append(publish.main())
+    except Exception as ex: blocks.append(f"[publish failed: {ex}]")
     text = "\n\n".join(blocks); print("\n" + text)
     (REPORTS / "latest.md").write_text(text)
 
