@@ -1,0 +1,468 @@
+{
+ "generated": "2026-11-28T12:10",
+ "fixture": {
+  "home": "Man United",
+  "away": "Brentford",
+  "date": "2026-11-28",
+  "gw": 12,
+  "muHome": true,
+  "ensemble": [
+   0.4136,
+   0.2766,
+   0.3097
+  ],
+  "elo": [
+   1519.1793045181862,
+   1554.093112324124
+  ]
+ },
+ "dc": {
+  "lambdaHome": 1.6010667187248984,
+  "lambdaAway": 1.5139175631892852,
+  "rho": -0.06420194164144746,
+  "homeAdv": 0.19757132303825833,
+  "xi": 0.0019,
+  "years": 5
+ },
+ "backtest": {
+  "n": 1630,
+  "seasons": [
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "models": {
+   "prior": {
+    "logloss": 1.068,
+    "brier": 0.646,
+    "acc": 0.4442,
+    "mu_logloss": 1.0514
+   },
+   "mkt": {
+    "logloss": 0.9695,
+    "brier": 0.577,
+    "acc": 0.5405,
+    "mu_logloss": 0.9984
+   },
+   "ratings": {
+    "logloss": 0.9878,
+    "brier": 0.5896,
+    "acc": 0.5276,
+    "mu_logloss": 1.0194
+   },
+   "logit": {
+    "logloss": 0.9926,
+    "brier": 0.5923,
+    "acc": 0.5258,
+    "mu_logloss": 1.0156
+   },
+   "gbm": {
+    "logloss": 1.0023,
+    "brier": 0.5975,
+    "acc": 0.519,
+    "mu_logloss": 1.0414
+   },
+   "dc": {
+    "logloss": 0.9938,
+    "brier": 0.5921,
+    "acc": 0.5245,
+    "mu_logloss": 1.0196
+   },
+   "ens_nomkt": {
+    "logloss": 0.9861,
+    "brier": 0.5882,
+    "acc": 0.5227,
+    "mu_logloss": 1.0127
+   }
+  },
+  "calibration": {
+   "n": [
+    181,
+    372,
+    446,
+    348,
+    216,
+    67
+   ],
+   "pred": [
+    0.14343936523869205,
+    0.2782360646559384,
+    0.4202492957603715,
+    0.5703394069089142,
+    0.715772483766021,
+    0.8474803404069223
+   ],
+   "actual": [
+    0.1270718232044199,
+    0.26344086021505375,
+    0.437219730941704,
+    0.5775862068965517,
+    0.6851851851851852,
+    0.8805970149253731
+   ]
+  },
+  "weights": {
+   "ratings": 0.2691,
+   "logit": 0.3491,
+   "gbm": 0.0607,
+   "dc": 0.321
+  }
+ },
+ "gameweeks": [
+  {
+   "gw": 12,
+   "matches": [
+    {
+     "home": "Nott'm Forest",
+     "away": "Chelsea",
+     "date": "2026-11-27",
+     "p": [
+      0.3839,
+      0.2418,
+      0.3742
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Ipswich",
+     "away": "Aston Villa",
+     "date": "2026-11-28",
+     "p": [
+      0.2225,
+      0.2369,
+      0.5405
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Leeds",
+     "away": "Coventry",
+     "date": "2026-11-28",
+     "p": [
+      0.5701,
+      0.2218,
+      0.208
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Man United",
+     "away": "Brentford",
+     "date": "2026-11-28",
+     "p": [
+      0.4136,
+      0.2766,
+      0.3097
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Arsenal",
+     "away": "Man City",
+     "date": "2026-11-29",
+     "p": [
+      0.4956,
+      0.225,
+      0.2793
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Brighton",
+     "away": "Newcastle",
+     "date": "2026-11-29",
+     "p": [
+      0.5812,
+      0.2214,
+      0.1974
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Crystal Palace",
+     "away": "Hull",
+     "date": "2026-11-29",
+     "p": [
+      0.4047,
+      0.288,
+      0.3072
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Everton",
+     "away": "Liverpool",
+     "date": "2026-11-29",
+     "p": [
+      0.2538,
+      0.2606,
+      0.4855
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Fulham",
+     "away": "Bournemouth",
+     "date": "2026-11-29",
+     "p": [
+      0.3736,
+      0.2807,
+      0.3456
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Sunderland",
+     "away": "Tottenham",
+     "date": "2026-11-29",
+     "p": [
+      0.336,
+      0.2733,
+      0.3906
+     ],
+     "score": null,
+     "market": null
+    }
+   ]
+  },
+  {
+   "gw": 13,
+   "matches": [
+    {
+     "home": "Coventry",
+     "away": "Ipswich",
+     "date": "2026-12-01",
+     "p": [
+      0.5127,
+      0.2459,
+      0.2413
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Aston Villa",
+     "away": "Everton",
+     "date": "2026-12-02",
+     "p": [
+      0.5328,
+      0.2381,
+      0.2291
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Bournemouth",
+     "away": "Brighton",
+     "date": "2026-12-02",
+     "p": [
+      0.4023,
+      0.242,
+      0.3556
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Brentford",
+     "away": "Arsenal",
+     "date": "2026-12-02",
+     "p": [
+      0.2214,
+      0.2464,
+      0.5321
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Chelsea",
+     "away": "Crystal Palace",
+     "date": "2026-12-02",
+     "p": [
+      0.562,
+      0.2383,
+      0.1996
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Hull",
+     "away": "Nott'm Forest",
+     "date": "2026-12-02",
+     "p": [
+      0.3794,
+      0.2667,
+      0.3537
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Liverpool",
+     "away": "Sunderland",
+     "date": "2026-12-02",
+     "p": [
+      0.6848,
+      0.2045,
+      0.1106
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Man City",
+     "away": "Leeds",
+     "date": "2026-12-02",
+     "p": [
+      0.6359,
+      0.2276,
+      0.1363
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Newcastle",
+     "away": "Man United",
+     "date": "2026-12-02",
+     "p": [
+      0.5022,
+      0.2254,
+      0.2724
+     ],
+     "score": null,
+     "market": null
+    },
+    {
+     "home": "Tottenham",
+     "away": "Fulham",
+     "date": "2026-12-03",
+     "p": [
+      0.4238,
+      0.2611,
+      0.315
+     ],
+     "score": null,
+     "market": null
+    }
+   ]
+  }
+ ],
+ "seasons": [
+  {
+   "label": "2026/27",
+   "current": true,
+   "logged": 20,
+   "settled": 0,
+   "weeks": []
+  }
+ ],
+ "formations": {
+  "mu": {
+   "team": "Man United",
+   "shape": "4-2-3-1",
+   "source": "assumed",
+   "note": "April 2026 predicted-XI previews; replace with the last match or the confirmed XI",
+   "updated": "2026-11-28"
+  },
+  "opp": {
+   "team": "Brentford",
+   "shape": "4-4-2",
+   "source": "assumed",
+   "note": "default shape, not a prediction"
+  }
+ },
+ "availability": {
+  "date": "2026-11-28",
+  "mu": [
+   {
+    "player": "B.Fernandes",
+    "status": "d",
+    "chance": 75,
+    "news": "Illness - 75% chance of playing"
+   },
+   {
+    "player": "Rashford",
+    "status": "i",
+    "chance": 0,
+    "news": "Hip injury - Unknown return date"
+   },
+   {
+    "player": "Baleba",
+    "status": "i",
+    "chance": 0,
+    "news": "Hamstring injury - Expected back 1 Feb"
+   },
+   {
+    "player": "\u0160e\u0161ko",
+    "status": "i",
+    "chance": 0,
+    "news": "Shin injury - Unknown return date"
+   },
+   {
+    "player": "Ugarte",
+    "status": "i",
+    "chance": 0,
+    "news": "Knee injury - Unknown return date"
+   }
+  ],
+  "opp": [
+   {
+    "player": "Thiago",
+    "status": "s",
+    "chance": 0,
+    "news": "Suspended until 5 Dec"
+   },
+   {
+    "player": "Hickey",
+    "status": "i",
+    "chance": 0,
+    "news": "Hamstring injury - Expected back 2 Dec"
+   },
+   {
+    "player": "Collins",
+    "status": "i",
+    "chance": 0,
+    "news": "Knee injury - Expected back 2 Dec"
+   },
+   {
+    "player": "Henry",
+    "status": "i",
+    "chance": 0,
+    "news": "Hip injury - Unknown return date"
+   },
+   {
+    "player": "Milambo",
+    "status": "i",
+    "chance": 0,
+    "news": "Lack of match fitness - Expected back 5 Dec"
+   },
+   {
+    "player": "Dasilva",
+    "status": "i",
+    "chance": 0,
+    "news": "Lack of match fitness - Expected back 5 Dec"
+   },
+   {
+    "player": "Furo",
+    "status": "i",
+    "chance": 0,
+    "news": "Unspecified injury - Unknown return date"
+   }
+  ]
+ }
+}
