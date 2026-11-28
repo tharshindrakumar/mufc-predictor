@@ -107,7 +107,7 @@ def main():
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<nav><b>Premier League Forecaster</b><div class="links"><a href="dashboard.html">Dashboard</a><a href="quant/">Sandbox</a><a href="#spec">Model Spec</a>{gh}</div></nav>
+<nav><b>Premier League Forecaster</b><div class="links"><a href="quant/">App</a><a href="dashboard.html">Dashboard</a><a href="#spec">Model Spec</a>{gh}</div></nav>
 <main id="main"><div class="wrap"><div class="hero"><div><h1>Every match, called before kickoff</h1>
 <p class="sub">Forecasts for the whole Premier League, built around Man United. Each prediction is saved first, then scored against the bookmakers, win or lose.</p>
 <div class="btns"><a class="btn pri" href="dashboard.html">Open the dashboard</a><a class="btn out" href="#spec">Inspect the model</a></div></div>{match_card(log)}</div>
@@ -127,9 +127,13 @@ Odds-aware variants (logistic and boosting with odds) and the raw bookmaker line
 <p class="note">Limits: no lineups, injuries or per-match xG feed (xG is a shot-based proxy); Premier League opponents only.</p>
 <h3>Stack</h3><div class="chips">{chips}</div></div></section>
 <div class="wrap"><div class="cta"><a class="btn pri" href="dashboard.html">See this week's forecasts</a>
-<div class="links"><a href="dashboard.html">Dashboard</a><a href="quant/">Sandbox</a><a href="#spec">Model Spec</a>{gh}</div></div></div></main>
+<div class="links"><a href="quant/">App</a><a href="dashboard.html">Dashboard</a><a href="#spec">Model Spec</a>{gh}</div></div></div></main>
 <footer><div class="wrap" style="padding:0">Unofficial fan project, not affiliated with any club. Not betting advice.</div></footer></body></html>"""
-    out = ROOT / "docs" / "index.html"; out.parent.mkdir(exist_ok=True); out.write_text(page); print("wrote", out, f"{len(page) / 1024:.0f} KB")
+    out = ROOT / "docs" / "about.html"; out.parent.mkdir(exist_ok=True); out.write_text(page); print("wrote", out, f"{len(page) / 1024:.0f} KB")
+    # The front door is the app (league view with the club switcher); this page is the model spec behind it.
+    (ROOT / "docs" / "index.html").write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Match Quant</title><meta http-equiv="refresh" content="0; url=quant/"><link rel="canonical" href="quant/"><meta name="referrer" content="no-referrer"></head>
+<body><p>Opening <a href="quant/">Match Quant</a>. If nothing happens, <a href="quant/">open the app</a>, see the <a href="about.html">model spec</a> or the <a href="dashboard.html">scoring dashboard</a>.</p></body></html>''')
 
 if __name__ == "__main__":
     main()

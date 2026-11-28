@@ -19,6 +19,7 @@ function TopBar({ data, club, setClub }) {
             <option value={fav}>★ {fav} (favourite)</option>
             {others.map((c) => <option key={c} value={c}>{c}</option>)}
           </select></label>
+        <a className="underline min-h-10 inline-flex items-center" href="../about.html#spec">Model spec</a>
         <a className="underline min-h-10 inline-flex items-center" href="../dashboard.html">Dashboard</a>
       </div>
     </nav>

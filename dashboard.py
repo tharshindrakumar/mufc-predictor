@@ -222,7 +222,7 @@ def main():
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap">
-<header class="top"><b><a href="index.html" style="color:inherit;text-decoration:none">Premier League Forecaster</a></b><span class="pill">{n_pred} predictions logged. Updated {dt.datetime.now():%d %b %Y}</span></header>
+<header class="top"><b><a href="quant/" style="color:inherit;text-decoration:none">Premier League Forecaster</a></b><span class="pill">{n_pred} predictions logged. Updated {dt.datetime.now():%d %b %Y}</span></header>
 <main id="main">
 {hero(j)}
 {fixtures(log, matches, elo)}
