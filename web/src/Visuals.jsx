@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Only ink #0D0D0D, the club accent and cream #F5F0E6 plus alpha mixes of them.
-const INK = "#0D0D0D", RED = "var(--red)", CREAM = "#F5F0E6";
+const INK = "#0D0D0D", RED = "var(--dot, var(--s-accent))", CREAM = "#F5F0E6";
 
 /* 3. Isometric tactical pitch. Click: the camera pans from 3D isometric to a flat top-down view with both full formations in their own halves.
    Formation shapes come from config.py (hand-maintained), 3D-view positions are illustrative: the model has no lineup or shot data. */

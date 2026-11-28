@@ -17,7 +17,7 @@ export function useScenario(data, fx, focus) {
 
 export const WDLBar = ({ p, h = "h-4" }) => (
   <div className={`flex gap-[2px] ${h} w-full`} role="img" aria-label={`Win ${pct(p[0])}, draw ${pct(p[1])}, loss ${pct(p[2])}`}>
-    {[["var(--s-accent)", p[0]], [mixFg(35), p[1]], [mixFg(85), p[2]]].map(([c, v], i) => (
+    {[["var(--s-accent)", p[0]], ["var(--s-draw)", p[1]], ["var(--s-loss)", p[2]]].map(([c, v], i) => (
       <div key={i} style={{ flex: Math.max(v, 0.004), background: c, transition: "flex .25s" }} />
     ))}
   </div>

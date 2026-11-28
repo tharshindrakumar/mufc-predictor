@@ -55,10 +55,17 @@ REPO_URL = "https://github.com/tharshindrakumar/mufc-predictor"   # set to your 
 # Formations come from tracking/formations.json (written by set_formation.py). Clubs not listed fall back to this shape, labelled "assumed".
 DEFAULT_FORMATION = "4-4-2"
 
-# Accent colour per club for the web app's palette swap: a readable colour associated with each club (not official branding; no crests are used).
-# The app adjusts lightness automatically so every accent keeps contrast on both the dark and cream surfaces.
+# Palette per club for the web app's colour swap, taken from each club's traditional home kit and badge colours (my picks: check them against this season's kits).
+# main = shirt/badge colour (tints the dark hero, and the accent on cream sections); pop = bright trim colour for buttons and bars on the dark hero;
+# acc = optional different accent for cream sections (used where the main colour is black). No crests or logos are used.
+# The app adjusts lightness automatically so every palette stays readable (tested).
 FAVOURITE = TEAM
-LEAGUE_ACCENT = "#5B6B7A"   # neutral slate for the league-wide view
-CLUB_COLORS = {"Arsenal": "#EF0107", "Aston Villa": "#95BFE5", "Bournemouth": "#DA291C", "Brentford": "#E30613", "Brighton": "#0057B8", "Chelsea": "#034694",
-               "Coventry": "#5BC2E7", "Crystal Palace": "#1B458F", "Everton": "#003399", "Fulham": "#CC0000", "Hull": "#F5A12D", "Ipswich": "#3A64A3", "Leeds": "#FFCD00",
-               "Liverpool": "#C8102E", "Man City": "#6CABDD", "Man United": "#DA291C", "Newcastle": "#41B6E6", "Nott'm Forest": "#DD0000", "Sunderland": "#EB172B", "Tottenham": "#132257"}
+LEAGUE_COLORS = {"main": "#5B6B7A", "pop": "#6FA8DC"}   # neutral slate for the league-wide view
+CLUB_COLORS = {
+    "Arsenal": {"main": "#EF0107", "pop": "#C9A24B"}, "Aston Villa": {"main": "#670E36", "pop": "#95BFE5"}, "Bournemouth": {"main": "#DA291C", "pop": "#FF6B5E"},
+    "Brentford": {"main": "#E30613", "pop": "#F5C400"}, "Brighton": {"main": "#0057B8", "pop": "#7FB7FF"}, "Chelsea": {"main": "#034694", "pop": "#DBA111"},
+    "Coventry": {"main": "#5BC2E7", "pop": "#7DD3F0"}, "Crystal Palace": {"main": "#1B458F", "pop": "#E8334A"}, "Everton": {"main": "#003399", "pop": "#6F9BFF"},
+    "Fulham": {"main": "#1A1A1A", "pop": "#FF4D4D", "acc": "#CC0000"}, "Hull": {"main": "#F5A12D", "pop": "#F5B94D"}, "Ipswich": {"main": "#3A64A3", "pop": "#8FB4FF"},
+    "Leeds": {"main": "#1D428A", "pop": "#FFCD00"}, "Liverpool": {"main": "#C8102E", "pop": "#F2C94C"}, "Man City": {"main": "#6CABDD", "pop": "#8EC5EE"},
+    "Man United": {"main": "#DA291C", "pop": "#FBE122"}, "Newcastle": {"main": "#1A1A1A", "pop": "#41B6E6", "acc": "#1E7FB8"}, "Nott'm Forest": {"main": "#DD0000", "pop": "#FF7A7A"},
+    "Sunderland": {"main": "#EB172B", "pop": "#FF6B73"}, "Tottenham": {"main": "#132257", "pop": "#8FA8F2"}}

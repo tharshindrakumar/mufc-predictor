@@ -1,7 +1,10 @@
 {
- "generated": "2026-11-28T12:31",
+ "generated": "2026-11-28T12:40",
  "favourite": "Man United",
- "leagueAccent": "#5B6B7A",
+ "leagueColors": {
+  "main": "#5B6B7A",
+  "pop": "#6FA8DC"
+ },
  "snapshotDate": "2026-11-28",
  "fixtures": [
   {
@@ -336,7 +339,10 @@
  },
  "clubs": {
   "Arsenal": {
-   "accent": "#EF0107",
+   "colors": {
+    "main": "#EF0107",
+    "pop": "#C9A24B"
+   },
    "elo": 1711.6171919761289,
    "availability": [
     {
@@ -386,7 +392,10 @@
    }
   },
   "Aston Villa": {
-   "accent": "#95BFE5",
+   "colors": {
+    "main": "#670E36",
+    "pop": "#95BFE5"
+   },
    "elo": 1548.4513629741805,
    "availability": [
     {
@@ -430,7 +439,10 @@
    }
   },
   "Bournemouth": {
-   "accent": "#DA291C",
+   "colors": {
+    "main": "#DA291C",
+    "pop": "#FF6B5E"
+   },
    "elo": 1584.623433026984,
    "availability": [
     {
@@ -492,7 +504,10 @@
    }
   },
   "Brentford": {
-   "accent": "#E30613",
+   "colors": {
+    "main": "#E30613",
+    "pop": "#F5C400"
+   },
    "elo": 1554.093112324124,
    "availability": [
     {
@@ -566,7 +581,10 @@
    }
   },
   "Brighton": {
-   "accent": "#0057B8",
+   "colors": {
+    "main": "#0057B8",
+    "pop": "#7FB7FF"
+   },
    "elo": 1592.5944827693704,
    "availability": [
     {
@@ -646,7 +664,10 @@
    }
   },
   "Chelsea": {
-   "accent": "#034694",
+   "colors": {
+    "main": "#034694",
+    "pop": "#DBA111"
+   },
    "elo": 1509.5135814595014,
    "availability": [
     {
@@ -708,7 +729,10 @@
    }
   },
   "Coventry": {
-   "accent": "#5BC2E7",
+   "colors": {
+    "main": "#5BC2E7",
+    "pop": "#7DD3F0"
+   },
    "elo": 1433.7854741493477,
    "availability": [],
    "lastMatch": {
@@ -739,7 +763,10 @@
    }
   },
   "Crystal Palace": {
-   "accent": "#1B458F",
+   "colors": {
+    "main": "#1B458F",
+    "pop": "#E8334A"
+   },
    "elo": 1421.684139027673,
    "availability": [
     {
@@ -801,7 +828,10 @@
    }
   },
   "Everton": {
-   "accent": "#003399",
+   "colors": {
+    "main": "#003399",
+    "pop": "#6F9BFF"
+   },
    "elo": 1500.8396162044442,
    "availability": [
     {
@@ -839,7 +869,11 @@
    }
   },
   "Fulham": {
-   "accent": "#CC0000",
+   "colors": {
+    "main": "#1A1A1A",
+    "pop": "#FF4D4D",
+    "acc": "#CC0000"
+   },
    "elo": 1495.6659812317937,
    "availability": [
     {
@@ -889,7 +923,10 @@
    }
   },
   "Hull": {
-   "accent": "#F5A12D",
+   "colors": {
+    "main": "#F5A12D",
+    "pop": "#F5B94D"
+   },
    "elo": 1438.8608510567797,
    "availability": [],
    "lastMatch": {
@@ -920,7 +957,10 @@
    }
   },
   "Ipswich": {
-   "accent": "#3A64A3",
+   "colors": {
+    "main": "#3A64A3",
+    "pop": "#8FB4FF"
+   },
    "elo": 1365.0995125157856,
    "availability": [],
    "lastMatch": {
@@ -951,7 +991,10 @@
    }
   },
   "Leeds": {
-   "accent": "#FFCD00",
+   "colors": {
+    "main": "#1D428A",
+    "pop": "#FFCD00"
+   },
    "elo": 1527.9975758094076,
    "availability": [
     {
@@ -989,7 +1032,10 @@
    }
   },
   "Liverpool": {
-   "accent": "#C8102E",
+   "colors": {
+    "main": "#C8102E",
+    "pop": "#F2C94C"
+   },
    "elo": 1615.7557779767876,
    "availability": [
     {
@@ -1063,7 +1109,10 @@
    }
   },
   "Man City": {
-   "accent": "#6CABDD",
+   "colors": {
+    "main": "#6CABDD",
+    "pop": "#8EC5EE"
+   },
    "elo": 1661.4984607983909,
    "availability": [
     {
@@ -1101,7 +1150,10 @@
    }
   },
   "Man United": {
-   "accent": "#DA291C",
+   "colors": {
+    "main": "#DA291C",
+    "pop": "#FBE122"
+   },
    "elo": 1519.1793045181862,
    "availability": [
     {
@@ -1163,7 +1215,11 @@
    }
   },
   "Newcastle": {
-   "accent": "#41B6E6",
+   "colors": {
+    "main": "#1A1A1A",
+    "pop": "#41B6E6",
+    "acc": "#1E7FB8"
+   },
    "elo": 1502.181969482434,
    "availability": [
     {
@@ -1213,7 +1269,10 @@
    }
   },
   "Nott'm Forest": {
-   "accent": "#DD0000",
+   "colors": {
+    "main": "#DD0000",
+    "pop": "#FF7A7A"
+   },
    "elo": 1486.0463817418104,
    "availability": [
     {
@@ -1257,7 +1316,10 @@
    }
   },
   "Sunderland": {
-   "accent": "#EB172B",
+   "colors": {
+    "main": "#EB172B",
+    "pop": "#FF6B73"
+   },
    "elo": 1444.240788547132,
    "availability": [
     {
@@ -1325,7 +1387,10 @@
    }
   },
   "Tottenham": {
-   "accent": "#132257",
+   "colors": {
+    "main": "#132257",
+    "pop": "#8FA8F2"
+   },
    "elo": 1476.5191512188408,
    "availability": [
     {

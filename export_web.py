@@ -53,10 +53,10 @@ def main():
         q = q.iloc[-1]; mine = q.home == t
         return dict(gw=int(q.gw), home=q.home, away=q.away, score=[int(q.home_goals), int(q.away_goals)], xg=[None if pd.isna(q.home_xg) else float(q.home_xg), None if pd.isna(q.away_xg) else float(q.away_xg)],
                     xi=[s.split(":")[0] for s in str(q.home_xi if mine else q.away_xi).split(";") if s])
-    clubs = {t: dict(accent=CLUB_COLORS.get(t, LEAGUE_ACCENT), elo=float(elo.get(t, 0)), availability=avail(t), lastMatch=last(t)) for t in teams}
+    clubs = {t: dict(colors=CLUB_COLORS.get(t, LEAGUE_COLORS), elo=float(elo.get(t, 0)), availability=avail(t), lastMatch=last(t)) for t in teams}
     formations = {t: {"shape": DEFAULT_FORMATION, "source": "assumed", "note": "default shape, not a prediction", **fj.get(t, {})} for t in teams}
     bt = json.load(open(REPORTS / "backtest.json")); keep = ["prior", "mkt", "ratings", "logit", "gbm", "dc", "ens_nomkt"]
-    out = dict(generated=dt.datetime.now().isoformat(timespec="minutes"), favourite=FAVOURITE, leagueAccent=LEAGUE_ACCENT, snapshotDate=snaps[-1].stem if snaps else None,
+    out = dict(generated=dt.datetime.now().isoformat(timespec="minutes"), favourite=FAVOURITE, leagueColors=LEAGUE_COLORS, snapshotDate=snaps[-1].stem if snaps else None,
                fixtures=fixtures, dc=dict(rho=float(m["rho"]), homeAdv=float(m["home"]), xi=dc.XI, years=dc.YEARS), clubs=clubs, formations=formations,
                backtest=dict(n=bt["n"], seasons=bt["seasons"], models={k: bt["table"][k] for k in keep}, calibration=bt["calibration"], weights=bt["weights"]["nomkt"]),
                gameweeks=gws, seasons=seasons)

@@ -1,20 +1,20 @@
 import { useEffect, useState } from "react";
 import { Gameweeks, Sandbox, Validation, WDLBar, pct, useScenario } from "./Panels";
 import { IsoPitch } from "./Visuals";
-import { accentFor } from "./color";
+import { palette } from "./color";
 
 const SUB = "Dixon-Coles scoring rates, Elo and pi-ratings, and a learned ensemble, tested against the bookmakers every gameweek. Pick a club to see its next fixture.";
 const Cta = ({ href, onClick, children, cls }) => <a href={href} onClick={onClick} className={`inline-block px-5 py-3 font-bold text-sm cursor-pointer ${cls}`}>{children}</a>;
-const PRI = "bg-[var(--red)] text-[var(--on-red)]", SEC = "border border-[var(--cream)]";
+const PRI = "bg-[var(--pop)] text-[var(--on-pop)]", SEC = "border border-[var(--cream)]";
 
 function TopBar({ data, club, setClub }) {
   const fav = data.favourite, others = Object.keys(data.clubs).filter((c) => c !== fav).sort();
   return (
-    <nav aria-label="Club focus" className="sticky top-0 z-50 bg-[#0D0D0D] text-[#F5F0E6] border-b border-[#F5F0E6]/25">
+    <nav aria-label="Club focus" className="sticky top-0 z-50 bg-[var(--hero)] text-[#F5F0E6] border-b border-[#F5F0E6]/25">
       <div className="max-w-6xl mx-auto px-4 py-2 flex items-center gap-3 flex-wrap f-n text-xs md:text-sm">
         <button onClick={() => setClub("League")} className="font-bold tracking-wide hover:underline">MATCH QUANT</button>
         <label className="flex items-center gap-2 ml-auto"><span className="hidden sm:inline">Focus</span>
-          <select value={club} onChange={(e) => setClub(e.target.value)} className="bg-[#0D0D0D] border border-[#F5F0E6]/40 px-2 py-1.5 text-[#F5F0E6]">
+          <select value={club} onChange={(e) => setClub(e.target.value)} className="bg-[var(--hero)] border border-[#F5F0E6]/40 px-2 py-1.5 text-[#F5F0E6]">
             <option value="League">League overview</option>
             <option value={fav}>★ {fav} (favourite)</option>
             {others.map((c) => <option key={c} value={c}>{c}</option>)}
@@ -32,7 +32,7 @@ function ClubGrid({ data, setClub }) {
       <p className="f-n text-xs mb-3 text-[var(--cream)]/70">Pick a club: the page re-colours and points the sandbox at its next game.</p>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
         {names.map((c) => {
-          const { acc } = accentFor(data.clubs[c].accent);
+          const { pop: acc } = palette(data.clubs[c].colors);
           return (
             <button key={c} onClick={() => setClub(c)} className={`text-left px-3 py-2.5 border text-sm flex items-center gap-2 hover:bg-[var(--cream)]/10 ${c === fav ? "border-[var(--cream)] font-bold" : "border-[var(--cream)]/30"}`}>
               <i className="inline-block w-3 h-3 shrink-0" style={{ background: acc }} />{c === fav ? "★ " : ""}{c}
@@ -81,16 +81,17 @@ function Main({ data }) {
   const fx = league ? data.fixtures[fxi] : data.fixtures.find((f) => f.home === club || f.away === club) || data.fixtures[0];
   const focus = league ? fx.home : club, opp = focus === fx.home ? fx.away : fx.home;
   const sc = useScenario(data, fx, focus);
-  const { acc, on } = accentFor(league ? data.leagueAccent : data.clubs[club].accent);
+  const pal = palette(league ? data.leagueColors : data.clubs[club].colors);
   useEffect(() => {
-    document.documentElement.style.setProperty("--red", acc); document.documentElement.style.setProperty("--on-red", on);
+    const r = document.documentElement.style;
+    r.setProperty("--hero", pal.hero); r.setProperty("--acc", pal.acc); r.setProperty("--pop", pal.pop); r.setProperty("--on-pop", pal.onPop); r.setProperty("--on-acc", pal.onAcc); r.setProperty("--dot", pal.dot); r.setProperty("--pal-draw", pal.draw); r.setProperty("--pal-loss", pal.loss);
     history.replaceState(null, "", league ? location.pathname : `?club=${encodeURIComponent(club)}`);
-  }, [club, acc, on, league]);
+  }, [club, pal.hero, pal.acc, pal.pop, pal.onPop, pal.onAcc, pal.draw, pal.loss, pal.dot, league]);
   const m = data.backtest.models, cur = data.seasons[0];
   return (
     <div data-theme="3" className="f-b min-h-screen bg-[var(--cream)]">
       <TopBar data={data} club={club} setClub={setClub} />
-      <section className="surf-ink bg-[var(--ink)] text-[var(--cream)]" style={{ backgroundImage: "linear-gradient(color-mix(in srgb, var(--cream) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--cream) 6%, transparent) 1px, transparent 1px)", backgroundSize: "48px 48px" }}>
+      <section className="surf-ink bg-[var(--hero)] text-[var(--cream)]" style={{ backgroundImage: "linear-gradient(color-mix(in srgb, var(--cream) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--cream) 6%, transparent) 1px, transparent 1px)", backgroundSize: "48px 48px" }}>
         <div className="max-w-6xl mx-auto px-6 pt-12 pb-16 grid md:grid-cols-[1fr_1.1fr] gap-10 items-center">
           <div>
             {fav && <p className="inline-block border border-[var(--cream)] px-3 py-1 f-n text-xs mb-4">★ Favourite club: full tactical board</p>}
