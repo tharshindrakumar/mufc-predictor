@@ -54,3 +54,11 @@ REPO_URL = "https://github.com/tharshindrakumar/mufc-predictor"   # set to your 
 
 # Formations come from tracking/formations.json (written by set_formation.py). Clubs not listed fall back to this shape, labelled "assumed".
 DEFAULT_FORMATION = "4-4-2"
+
+# Accent colour per club for the web app's palette swap: a readable colour associated with each club (not official branding; no crests are used).
+# The app adjusts lightness automatically so every accent keeps contrast on both the dark and cream surfaces.
+FAVOURITE = TEAM
+LEAGUE_ACCENT = "#5B6B7A"   # neutral slate for the league-wide view
+CLUB_COLORS = {"Arsenal": "#EF0107", "Aston Villa": "#95BFE5", "Bournemouth": "#DA291C", "Brentford": "#E30613", "Brighton": "#0057B8", "Chelsea": "#034694",
+               "Coventry": "#5BC2E7", "Crystal Palace": "#1B458F", "Everton": "#003399", "Fulham": "#CC0000", "Hull": "#F5A12D", "Ipswich": "#3A64A3", "Leeds": "#FFCD00",
+               "Liverpool": "#C8102E", "Man City": "#6CABDD", "Man United": "#DA291C", "Newcastle": "#41B6E6", "Nott'm Forest": "#DD0000", "Sunderland": "#EB172B", "Tottenham": "#132257"}
