@@ -1,5 +1,5 @@
 """Commit and push the files the daily run produces (tracking log, built pages, reports). Code changes are committed by hand, never here."""
-import datetime as dt, subprocess
+import datetime as dt, os, subprocess
 import pandas as pd
 from config import ROOT
 
@@ -9,8 +9,9 @@ git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text
 def main():
     git("add", "--", *[p for p in PATHS if (ROOT / p).exists()])
     if git("diff", "--cached", "--quiet").returncode == 0: return "publish: nothing new"
-    kf = ROOT / "data" / "odds_api.key"
-    if kf.exists() and kf.read_text().strip() and kf.read_text().strip() in git("diff", "--cached").stdout:
+    secrets = [f.read_text().strip() for f in (ROOT / "data").glob("*.key") if f.read_text().strip()] + [os.environ[k] for k in ("ODDS_API_KEY", "APIFOOTBALL_KEY") if os.environ.get(k)]
+    staged = git("diff", "--cached").stdout
+    if any(k in staged for k in secrets):
         git("reset", "-q"); return "publish: ABORTED, the API key appears in the staged changes"
     n = len(pd.read_csv(ROOT / "tracking/predictions.csv"))
     c = git("commit", "-m", f"Daily update {dt.date.today():%Y-%m-%d}: {n} predictions logged")

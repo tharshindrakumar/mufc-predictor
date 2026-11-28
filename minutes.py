@@ -3,10 +3,11 @@ One request per match (the free plan has no batch lookup), so a full season take
 The free plan allows about 100 requests a day and, as far as I know, only older seasons, which is fine: goal timing is stable. Progress is cached, so each run adds a few more matches."""
 import json, os, time
 import requests
-from config import DATA
+from config import DATA, ROOT
 
-BASE, SEASONS, BUDGET, MIN_GOALS = "https://v3.football.api-sports.io", [2023, 2022, 2021], 90, 300
-CACHE, OUT = DATA / "minutes_events.json", DATA / "minutes.json"
+BASE, SEASONS, MIN_GOALS = "https://v3.football.api-sports.io", [2023, 2022, 2021], 300
+BUDGET = int(os.environ.get("MINUTES_BUDGET", 90))   # requests per run; the free plan allows about 100 a day, so extra daily runs set 0
+CACHE, OUT = ROOT / "tracking" / "minutes_events.json", DATA / "minutes.json"   # the cache is tracked in git so a fresh machine (the cloud job) keeps the progress
 
 def parse(fixtures):
     """{fixture id: [[type, minute], ...]}; type goal / yellow / red. Stoppage time folds into minute 45 or 90."""
