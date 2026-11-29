@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { grid, wdl, simulate, scenario } from "../src/model.js";
+import { averageScore, topScores, grid, wdl, simulate, scenario } from "../src/model.js";
 
 const base = { lambdaHome: 1.601, lambdaAway: 1.514, rho: -0.0642, muHome: true };
 
@@ -19,4 +19,11 @@ test("Monte Carlo is unbiased: mean of 30 runs within 4 standard errors of exact
 test("scenario: more injuries lower United's win probability, a stronger defence does too", () => {
   const b = scenario(base, { adv: 0, def: 0, inj: 0 }).mu[0];
   assert.ok(scenario(base, { adv: 0, def: 0, inj: 0.6 }).mu[0] < b && scenario(base, { adv: 0, def: 1, inj: 0 }).mu[0] < b);
+});
+
+test("average score: likeliest score of the likeliest result, a near-even match shows its draw, top scores are sorted", () => {
+  const fav = grid(2.2, 0.8, -0.05), even = grid(1.3, 1.3, -0.05);
+  assert.equal(averageScore(fav).k, "h"); assert.ok(averageScore(fav).i > averageScore(fav).j);
+  assert.equal(averageScore(even).k, "d"); assert.equal(averageScore(even).i, averageScore(even).j);
+  const t3 = topScores(fav); assert.ok(t3[0].p >= t3[1].p && t3[1].p >= t3[2].p && t3.length === 3);
 });

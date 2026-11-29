@@ -47,3 +47,13 @@ export function summary(G) {
   }));
   return { best, bandH, bandA, over25, btts };
 }
+
+// The score the "average game" shows: the likeliest score inside the likeliest result, except a near-even match (win chances within 5 points) shows its likeliest draw.
+export function averageScore(G) {
+  const [h, d, a] = wdl(G), best = summary(G).best, k = Math.abs(h - a) < 0.05 ? "d" : h >= d && h >= a ? "h" : a >= d ? "a" : "d";
+  return { k, i: best[k].i, j: best[k].j, p: best[k].p, wdl: [h, d, a] };
+}
+// The n likeliest exact scores, with their chances.
+export function topScores(G, n = 3) {
+  return G.flatMap((r, i) => r.map((p, j) => ({ i, j, p }))).sort((x, y) => y.p - x.p).slice(0, n);
+}
