@@ -8,9 +8,13 @@ const Cta = ({ href, onClick, children, cls }) => <a href={href} onClick={onClic
 const PRI = "bg-[var(--pop)] text-[var(--on-pop)]", SEC = "border border-[var(--hero-fg)]";
 
 function TopBar({ data, club, setClub }) {
-  const fav = data.favourite, others = Object.keys(data.clubs).filter((c) => c !== fav).sort();
+  const fav = data.favourite, others = Object.keys(data.clubs).filter((c) => c !== fav).sort(), ref = useRef(null);
+  useEffect(() => { // the tab bar sticks just under this bar on wide screens, so it needs the height
+    const set = () => document.documentElement.style.setProperty("--topbar-h", `${ref.current?.offsetHeight || 56}px`); set();
+    const ro = new ResizeObserver(set); ro.observe(ref.current); return () => ro.disconnect();
+  }, []);
   return (
-    <nav aria-label="Club focus" className="sticky top-0 z-50 bg-[var(--hero)] text-[var(--hero-fg)] border-b border-[var(--hero-fg)]/25">
+    <nav ref={ref} aria-label="Club focus" className="md:sticky top-0 z-50 bg-[var(--hero)] text-[var(--hero-fg)] border-b border-[var(--hero-fg)]/25">
       <div className="max-w-6xl mx-auto px-4 py-2 flex items-center gap-3 flex-wrap f-n text-sm md:text-sm">
         <button onClick={() => setClub("League")} className="font-bold tracking-wide hover:underline min-h-10 px-1">MATCH QUANT</button>
         <label className="flex items-center gap-2 ml-auto"><span className="hidden sm:inline">Focus</span>
@@ -123,10 +127,11 @@ function Main({ data }) {
         </div>
       </section>
       <section className="surf-cream max-w-6xl mx-auto px-6 py-10 text-[var(--ink)]">
-        <div ref={tabsRef} role="tablist" aria-label="Sections" className="flex flex-wrap gap-2 mb-8 scroll-mt-16">
+        <div ref={tabsRef} className="md:scroll-mt-[var(--topbar-h)]" aria-hidden="true" />
+        <div role="tablist" aria-label="Sections" className="sticky top-0 md:top-[var(--topbar-h)] z-40 bg-[var(--cream)] flex gap-2 py-3 mb-8 overflow-x-auto border-b border-[var(--ink)]/30 -mx-6 px-6">
           {TABS.map(([k, label]) => (
-            <button key={k} id={`tab-${k}`} role="tab" aria-selected={tab === k} aria-controls={`panel-${k}`} tabIndex={tab === k ? 0 : -1} onClick={() => go(k, false)} onKeyDown={onKey}
-              className={`f-n text-sm px-4 min-h-11 border border-[var(--ink)] ${tab === k ? "bg-[var(--ink)] text-[var(--cream)] font-bold" : "hover:bg-[var(--ink)]/10"}`}>{label}</button>))}
+            <button key={k} id={`tab-${k}`} role="tab" aria-selected={tab === k} aria-controls={`panel-${k}`} tabIndex={tab === k ? 0 : -1} onClick={() => go(k, tabsRef.current?.getBoundingClientRect().top < 0)} onKeyDown={onKey}
+              className={`f-n text-sm px-4 min-h-11 shrink-0 border border-[var(--ink)] ${tab === k ? "bg-[var(--ink)] text-[var(--cream)] font-bold" : "hover:bg-[var(--ink)]/10"}`}>{label}</button>))}
         </div>
         <div id="panel-match" role="tabpanel" aria-labelledby="tab-match" hidden={tab !== "match"} className="space-y-8">
           {league && <Edges data={data} cls="border border-[var(--ink)]" />}

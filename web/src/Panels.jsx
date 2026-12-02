@@ -67,7 +67,7 @@ export function Sandbox({ sc, cls = "" }) {
             <details className="text-sm mb-4" style={{ color: mixFg(80) }}>
               <summary className="font-semibold cursor-pointer min-h-10 flex items-center">Injuries, bans and last match (public feed, {data.snapshotDate})</summary>
               {[[focus, av], [opp, avOpp]].map(([t, L]) => <p key={t}>{t}: {L.length ? L.map((x) => `${x.player} (${x.status === "i" ? "injured" : x.status === "s" ? "suspended" : "doubt"}${x.chance != null ? `, ${x.chance}%` : ""})`).join(", ") : "no flagged players"}</p>)}
-              {[[focus, cardsA], [opp, cardsB]].some(([, L]) => L.length) && <p>One booking from a ban ({data.bansRule?.target} yellows{data.bansRule?.nextGw && data.bansRule.nextGw <= 19 ? " before GW19" : ""}): {[[focus, cardsA], [opp, cardsB]].filter(([, L]) => L.length).map(([t, L]) => `${t}: ${L.map((x) => `${x.player} (${x.yellows})`).join(", ")}`).join("; ")}. A booking would rule the player out of the following game.</p>}
+              {[[focus, cardsA], [opp, cardsB]].some(([, L]) => L.length) && <p>One booking from a ban ({data.bansRule?.target} yellows{data.bansRule?.nextGw && data.bansRule.nextGw <= 19 ? " before GW19" : ""}): {[[focus, cardsA], [opp, cardsB]].filter(([, L]) => L.length).map(([t, L]) => `${t}: ${L.map((x) => `${x.player} (${x.yellows})`).join(", ")}`).join("; ")}.</p>}
               {lm && <p>Last match, GW{lm.gw}: {lm.home} {lm.score[0]}-{lm.score[1]} {lm.away}{lm.xg[0] != null ? `, xG ${lm.xg[0].toFixed(2)} v ${lm.xg[1].toFixed(2)}` : ""}. {focus} XI: {lm.xi.join(", ")}.</p>}
               <p style={{ color: mixFg(60) }}>Reference only: the fitted forecast does not use injuries or lineups. The missing-starter sliders apply the measured average effect.</p>
             </details>
@@ -199,19 +199,20 @@ export function Gameweeks({ data, cls = "", focus = null }) {
         </div>
       </div>
       <p className="text-sm mb-4" style={{ color: mixFg(70) }}>Model probabilities saved before kickoff (no bookmaker odds used). {settled.length ? `${hit} of ${settled.length} played matches called correctly by the top pick.` : "Results appear after full time."}</p>
-      <div className="grid gap-1.5">
+      <div className="hidden md:grid grid-cols-[1fr_2fr_1fr_auto] gap-x-3 px-2 pb-1 f-n text-sm" style={{ color: mixFg(70) }} aria-hidden="true"><span className="text-right">Home</span><span>Forecast: home win, draw, away win</span><span>Away</span><span className="text-right min-w-24">Result / forecast</span></div>
+      <div className="grid gap-2">
         {cur.matches.map((m) => (
-          <div key={m.home + m.away} className={`grid grid-cols-[1fr_auto_1fr] md:grid-cols-[1fr_2fr_1fr_auto] items-center gap-x-3 gap-y-1 py-2 px-2 ${focus && (m.home === focus || m.away === focus) ? "outline outline-2 outline-[var(--s-line)]" : "border-b"}`} style={{ borderColor: mixFg(25) }}>
-            <span className="text-right font-semibold text-sm">{m.home}</span>
-            <div className="col-span-3 md:col-span-1 order-last md:order-none"><WDLBar p={m.p} h="h-3.5" />{m.market && <div className="mt-1" title="Bookmakers (margin removed)"><WDLBar p={m.market} h="h-1.5" /></div>}</div>
-            <span className="font-semibold text-sm">{m.away}</span>
+          <div key={m.home + m.away} className={`grid grid-cols-[1fr_auto_1fr] md:grid-cols-[1fr_2fr_1fr_auto] items-center gap-x-3 gap-y-2 py-3 px-2 ${focus && (m.home === focus || m.away === focus) ? "outline outline-2 outline-[var(--s-line)]" : "border-b"}`} style={{ borderColor: mixFg(25) }}>
+            <span className="text-right font-semibold">{m.home}</span>
+            <div className="col-span-3 md:col-span-1 order-last md:order-none"><WDLBar p={m.p} h="h-4" />{m.market && <div className="mt-1" title="Bookmakers (margin removed)"><WDLBar p={m.market} h="h-1.5" /></div>}</div>
+            <span className="font-semibold">{m.away}</span>
             <span className="f-n text-sm text-right min-w-24 hidden md:block" style={{ color: mixFg(85) }}>{m.score ? `${m.score[0]}-${m.score[1]}` : m.date.slice(5)}<br />{pct(m.p[0], 0)} / {pct(m.p[1], 0)} / {pct(m.p[2], 0)}</span>
             <span className="f-n text-sm md:hidden col-span-3" style={{ color: mixFg(70) }}>{m.date} {m.score ? `| result ${m.score[0]}-${m.score[1]}` : ""} | {pct(m.p[0], 0)} / {pct(m.p[1], 0)} / {pct(m.p[2], 0)}</span>
           </div>
         ))}
       </div>
       <p className="f-n text-sm mt-3" style={{ color: mixFg(70) }}>Thick bar: model (home win, draw, away win; home win in the accent colour). Thin bar: bookmakers, when their odds are available.</p>
-      <SeasonRecord data={data} />
+      <details className="mt-6"><summary className="f-d text-xl cursor-pointer min-h-10 flex items-center">Model v bookmaker, season by season</summary><SeasonRecord data={data} /></details>
       <Limits items={["Predictions are frozen before kickoff and settled against Pinnacle odds (Bet365 if missing) from a free results file that can lag by a few days.", "The live record is small: treat it as noise until about 60 matches. The model is not changed mid-season.", "Only the Dixon-Coles part is rebuilt in your browser; the tracked ensemble in the table can differ slightly."]} />
     </section>
   );
@@ -226,7 +227,7 @@ function SeasonRecord({ data }) {
   return (
     <div className="mt-8 pt-6" style={{ borderTop: `1px solid ${mixFg(30)}` }}>
       <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
-        <h3 className="f-d text-xl">Model v bookmaker, season by season</h3>
+        <p className="f-n text-sm font-semibold">Season</p>
         <div className="flex gap-1 flex-wrap" role="group" aria-label="Season">
           {S.map((x, k) => <button key={x.label} aria-pressed={k === i} onClick={() => setI(k)} className={`f-n text-sm px-3 py-2 min-h-9 border border-[var(--s-line)] ${k === i ? "bg-[var(--s-fg)] text-[var(--s-bg)] font-bold" : ""}`}>{x.label} {x.current ? "live" : "history"}</button>)}
         </div>
@@ -328,11 +329,11 @@ export function Matchups({ data, sc, cls = "" }) {
   return (
     <section id="matchups" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
       <h2 className="f-d text-2xl md:text-3xl">How do {M.team} do against each style?</h2>
-      <p className="text-sm mb-4" style={{ color: mixFg(80) }}>Each opponent carries any number of style tags from its last 10 matches (football-data has no possession or passing data, so these are shot, goal, corner and card based). The gap compares points won with what the bookmakers expected.</p>
+      <p className="text-sm mb-4" style={{ color: mixFg(80) }}>Style tags come from each opponent's last 10 matches. The gap is points won minus what the bookmakers expected.</p>
       <div className="overflow-x-auto"><table className="f-n text-sm w-full" aria-label="Record against each opponent style">
         <thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Opponent style</th><th scope="col" className="text-right font-normal">Matches</th><th scope="col" className="text-right font-normal">Win / draw / loss</th><th scope="col" className="text-right font-normal">Points</th><th scope="col" className="text-right font-normal">Expected</th><th scope="col" className="text-right font-normal">Gap</th><th scope="col" className="text-left font-normal pl-3">This match</th></tr></thead>
         <tbody>{rows.map((r) => <tr key={r.tag} style={{ borderTop: `1px solid ${mixFg(25)}` }} className={oppTags.includes(r.tag) ? "font-bold" : ""}><th scope="row" className="text-left font-normal py-1.5 pr-3">{r.label}</th><td className="text-right">{r.n}</td><td className="text-right">{pc(r.w)} / {pc(r.d)} / {pc(r.l)}</td><td className="text-right">{r.pts.toFixed(2)}</td><td className="text-right">{r.exp.toFixed(2)}</td><td className="text-right">{gap(r) > 0 ? "+" : ""}{gap(r).toFixed(2)}</td><td className="pl-3">{oppTags.includes(r.tag) ? "Opponent has this tag" : ""}</td></tr>)}</tbody></table></div>
-      <p className="text-sm mt-3"><b>Verdict:</b> no style stands out. The biggest shortfall is {worst.label.toLowerCase()} ({gap(worst).toFixed(2)} points a match) and the biggest overperformance is {best.label.toLowerCase()} (+{gap(best).toFixed(2)}); every gap is under {(Math.ceil(big * 10) / 10).toFixed(1)} points. With {rows.length} styles, differences this small are what chance produces, and the earlier "struggles against low blocks" idea (the Deep block row) does not show up.</p>
+      <p className="text-sm mt-3"><b>Verdict:</b> no style stands out. Worst: {worst.label.toLowerCase()} ({gap(worst).toFixed(2)} points a match). Best: {best.label.toLowerCase()} (+{gap(best).toFixed(2)}). With {rows.length} styles, gaps this small are chance, and "struggles against low blocks" does not show up.</p>
       <Limits items={["Tactical tags are proxies built from each team's last 10 matches of shots, goals, corners, fouls and cards, not from tracking or coaching data. A team can carry several tags.", "Each pairing has only a handful of matches, so the records are noisy and are not used by the forecast."]} />
     </section>
   );
@@ -386,8 +387,8 @@ export function MatchSim({ sc, cls = "" }) {
   return (
     <section id="matchsim" aria-labelledby="matchsim-h" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
       <h2 id="matchsim-h" className="f-d text-2xl md:text-3xl">Simulated match: scorers, assists and cards</h2>
-      <p className="text-sm mb-1" style={{ color: mixFg(80) }}>A simulation, not a prediction. The scoreline comes from the model above (and follows the sliders). Scorers, assists and cards are then allocated from each player's season rates in the public FPL data, using an assumed lineup (each club's last XI minus injured or suspended players). About {pc(data.sim.cover)} of goals come from that XI; the rest go to substitutes or unexpected starters. Goal and card minutes follow the league-wide timing of real events when available, otherwise they are generic.</p>
-      {bt && <p className="text-sm mb-4" style={{ color: mixFg(75) }}>Backtest, GW {bt.gameweeks[0]} to {bt.gameweeks.at(-1)}, {bt.player_matches.toLocaleString()} player-matches ({bt.goals} goals): scorer probabilities beat an even split across the lineup by {(skill * 100).toFixed(1)}% on Brier score ({bt.scorer.brier.toFixed(4)} v {bt.scorer.brier_base.toFixed(4)}), and averaged {pc(bt.scorer.mean_pred)} against {pc(bt.scorer.mean_actual)} actual. Card rates use position averages: individual card history did not beat them.</p>}
+      <p className="text-sm mb-1" style={{ color: mixFg(80) }}>A simulation, not a prediction. The score comes from the model above and follows the sliders. Scorers, assists and cards are then handed out from season rates and an assumed lineup (the last XI minus injured or suspended players).</p>
+      {bt && <details className="text-sm mb-4" style={{ color: mixFg(80) }}><summary className="f-n cursor-pointer min-h-10 flex items-center">How the player layer was tested</summary><p>GW {bt.gameweeks[0]} to {bt.gameweeks.at(-1)}, {bt.player_matches.toLocaleString()} player-matches ({bt.goals} goals): scorer probabilities beat an even split across the lineup by {(skill * 100).toFixed(1)}% on Brier score ({bt.scorer.brier.toFixed(4)} v {bt.scorer.brier_base.toFixed(4)}) and averaged {pc(bt.scorer.mean_pred)} against {pc(bt.scorer.mean_actual)} actual. About {pc(data.sim.cover)} of goals come from the assumed XI. Card rates use position averages, because individual card history did not beat them.</p></details>}
       <div className="grid gap-10 max-w-3xl">
         <div>
           <h3 className="f-d text-xl mb-2">The average game <span className="f-n text-sm font-normal" style={{ color: mixFg(75) }}>(likeliest score and likeliest players)</span></h3>
