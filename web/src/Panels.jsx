@@ -478,3 +478,22 @@ export function Edges({ data, cls = "" }) {
     </section>
   );
 }
+
+/* Finished matches with the score next to our frozen forecast and average game (FPL provisional results, refreshed by the daily job). */
+export function Results({ data, focus = null, cls = "" }) {
+  const all = data.results || [], rows = (focus ? all.filter((r) => r.home === focus || r.away === focus) : all).slice(0, 10); if (!rows.length) return null;
+  const L = ["home win", "draw", "away win"], sign = (a, b) => (a > b) - (a < b), p = (v) => `${Math.round(v * 100)}%`;
+  return (
+    <section id="results" aria-labelledby="results-h" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
+      <h2 id="results-h" className="f-d text-2xl md:text-3xl">Played: result against our forecast</h2>
+      <p className="text-sm mb-3" style={{ color: mixFg(80) }}>Scores come from the public FPL feed and the forecast was frozen before kickoff. Updated when the daily job runs, so it is not live.</p>
+      <div className="overflow-x-auto"><table className="f-n text-sm w-full">
+        <thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Match</th><th scope="col" className="text-left font-normal">Result</th><th scope="col" className="text-left font-normal">Forecast (home/draw/away)</th><th scope="col" className="text-left font-normal">Forecast backed</th><th scope="col" className="text-left font-normal">Average game</th></tr></thead>
+        <tbody>{rows.map((r) => <tr key={r.gw + r.home} style={{ borderTop: `1px solid ${mixFg(25)}` }}>
+          <th scope="row" className="text-left font-normal py-1.5 pr-3">{r.home} v {r.away}</th><td className="pr-3 font-bold">{r.score[0]}-{r.score[1]}</td>
+          <td className="pr-3">{r.p ? r.p.map(p).join(" / ") : "n/a"}</td><td className="pr-3">{r.p ? `${L[r.pick]}: ${r.pick === r.actual ? "right" : "wrong"}` : "n/a"}</td>
+          <td>{r.avg ? `${r.avg[0]}-${r.avg[1]}: ${r.avg[0] === r.score[0] && r.avg[1] === r.score[1] ? "exact" : sign(r.avg[0], r.avg[1]) === sign(r.score[0], r.score[1]) ? "result right" : "wrong"}` : "n/a"}</td></tr>)}</tbody></table></div>
+      <Limits items={["Not live: scores arrive when the daily job runs, so a match can be missing for hours after full time. A provisional result can still change (for example a goal reassigned) before the official record.", "Only matches with a forecast frozen before kickoff show one; older matches show n/a. One match says little about the model: see the forward test for the record against the bookmakers."]} />
+    </section>
+  );
+}

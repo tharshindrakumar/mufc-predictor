@@ -18,6 +18,25 @@ def travel(clubs, n=4):
     full = [v["total"] for v in out.values() if len(v["trips"]) == n]
     return out, (round(float(np.mean(full))) if full else None)
 
+def recent_results(n=20):
+    """Finished matches (FPL provisional results, same day) next to our frozen forecast and the average game. Empty if the feed is unreachable."""
+    try:
+        import fpl_xg; from nextgame import RENAME
+        b = fpl_xg.get("bootstrap-static/"); t = {x["id"]: RENAME.get(x["name"], x["name"]) for x in b["teams"]}; fxs = fpl_xg.get("fixtures/")
+    except Exception: return []
+    lg = track.read_log(); P = {(r.home, r.away): (r.p_h, r.p_d, r.p_a) for r in lg.itertuples()}
+    sp = {}
+    sf = ROOT / "tracking/sim_predictions.jsonl"
+    if sf.exists():
+        for line in sf.read_text().splitlines():
+            if line.strip(): r = json.loads(line); sp[(r["home"], r["away"])] = r["goals"]
+    out = []
+    for f in sorted((f for f in fxs if (f.get("finished") or f.get("finished_provisional")) and f["team_h_score"] is not None), key=lambda f: f["kickoff_time"], reverse=True)[:n]:
+        h, a = t[f["team_h"]], t[f["team_a"]]; hg, ag = f["team_h_score"], f["team_a_score"]; res = 0 if hg > ag else 1 if hg == ag else 2; p = P.get((h, a))
+        out.append(dict(gw=f["event"], date=f["kickoff_time"][:10], home=h, away=a, score=[hg, ag], actual=res, p=[float(x) for x in p] if p else None,
+                        pick=int(np.argmax(p)) if p else None, avg=sp.get((h, a))))
+    return out
+
 def main():
     df = features.load(); log = track.read_log(); today = utc_today()
     matches = pd.read_csv(DATA / "matches.csv", parse_dates=["Date"]); S = track.settle(log, matches)
@@ -134,7 +153,7 @@ def main():
     pbf = REPORTS / "player_backtest.json"; pb = json.load(open(pbf)) if pbf.exists() else None
     bt = json.load(open(REPORTS / "backtest.json")); keep = ["prior", "mkt", "ratings", "logit", "gbm", "dc", "ens_nomkt"]
     stf = ROOT / "tracking/sim_track.json"
-    out = dict(travelAvg=tr_avg, simTrack=(json.loads(stf.read_text()) if stf.exists() else None), generated=dt.datetime.now().isoformat(timespec="minutes"), favourite=FAVOURITE, leagueColors=LEAGUE_COLORS, assumedColours=sorted(t for t, c in CLUB_COLORS.items() if c.get("src") != "wikipedia"), snapshotDate=snaps[-1].stem if snaps else None,
+    out = dict(results=recent_results(), travelAvg=tr_avg, simTrack=(json.loads(stf.read_text()) if stf.exists() else None), generated=dt.datetime.now().isoformat(timespec="minutes"), favourite=FAVOURITE, leagueColors=LEAGUE_COLORS, assumedColours=sorted(t for t, c in CLUB_COLORS.items() if c.get("src") != "wikipedia"), snapshotDate=snaps[-1].stem if snaps else None,
                fixtures=fixtures, dc=dict(rho=float(m["rho"]), homeAdv=float(m["home"]), xi=dc.XI, years=dc.YEARS), clubs=clubs, formations=formations,
                backtest=dict(n=bt["n"], seasons=bt["seasons"], models={k: bt["table"][k] for k in keep}, calibration=bt["calibration"], weights=bt["weights"]["nomkt"]),
                gameweeks=gws, seasons=seasons, sim=dict(minutes=(json.loads((DATA / "minutes.json").read_text()) if (DATA / "minutes.json").exists() else None), cover=(pb or {}).get("lineup_goal_share", 0.75), assisted=min(float(ta / tg), 0.80) if tg else 0.75), playerBacktest=pb, favouriteLowBlock=lowblock(FAVOURITE), favouriteMatchups=matchups(FAVOURITE), tagLabels={k: v[0] for k, v in TAGS.items()}, ablation=ab, bansRule=dict(target=inj[0]["ban_at"] if inj else None, nextGw=inj[0]["next_gw"] if inj else None), odd=None if nj is None else dict(n=nj["n_league"], tests=nj["league"]))

@@ -1,5 +1,361 @@
 {
- "travelAvg": 396,
+ "results": [
+  {
+   "gw": 13,
+   "date": "2026-12-01",
+   "home": "Coventry",
+   "away": "Ipswich",
+   "score": [
+    2,
+    0
+   ],
+   "actual": 0,
+   "p": [
+    0.5127,
+    0.2459,
+    0.2413
+   ],
+   "pick": 0,
+   "avg": [
+    2,
+    1
+   ]
+  },
+  {
+   "gw": 12,
+   "date": "2026-11-29",
+   "home": "Arsenal",
+   "away": "Man City",
+   "score": [
+    2,
+    2
+   ],
+   "actual": 1,
+   "p": [
+    0.4956,
+    0.225,
+    0.2793
+   ],
+   "pick": 0,
+   "avg": [
+    1,
+    0
+   ]
+  },
+  {
+   "gw": 12,
+   "date": "2026-11-29",
+   "home": "Brighton",
+   "away": "Newcastle",
+   "score": [
+    0,
+    1
+   ],
+   "actual": 2,
+   "p": [
+    0.5812,
+    0.2214,
+    0.1974
+   ],
+   "pick": 0,
+   "avg": [
+    2,
+    1
+   ]
+  },
+  {
+   "gw": 12,
+   "date": "2026-11-29",
+   "home": "Crystal Palace",
+   "away": "Hull",
+   "score": [
+    2,
+    3
+   ],
+   "actual": 2,
+   "p": [
+    0.4047,
+    0.288,
+    0.3072
+   ],
+   "pick": 0,
+   "avg": [
+    0,
+    1
+   ]
+  },
+  {
+   "gw": 12,
+   "date": "2026-11-29",
+   "home": "Fulham",
+   "away": "Bournemouth",
+   "score": [
+    1,
+    2
+   ],
+   "actual": 2,
+   "p": [
+    0.3736,
+    0.2807,
+    0.3456
+   ],
+   "pick": 0,
+   "avg": [
+    1,
+    0
+   ]
+  },
+  {
+   "gw": 12,
+   "date": "2026-11-29",
+   "home": "Sunderland",
+   "away": "Tottenham",
+   "score": [
+    0,
+    2
+   ],
+   "actual": 2,
+   "p": [
+    0.336,
+    0.2733,
+    0.3906
+   ],
+   "pick": 2,
+   "avg": [
+    1,
+    0
+   ]
+  },
+  {
+   "gw": 12,
+   "date": "2026-11-29",
+   "home": "Everton",
+   "away": "Liverpool",
+   "score": [
+    1,
+    1
+   ],
+   "actual": 1,
+   "p": [
+    0.2538,
+    0.2606,
+    0.4855
+   ],
+   "pick": 2,
+   "avg": [
+    0,
+    1
+   ]
+  },
+  {
+   "gw": 12,
+   "date": "2026-11-28",
+   "home": "Ipswich",
+   "away": "Aston Villa",
+   "score": [
+    2,
+    2
+   ],
+   "actual": 1,
+   "p": [
+    0.2225,
+    0.2369,
+    0.5405
+   ],
+   "pick": 2,
+   "avg": [
+    1,
+    2
+   ]
+  },
+  {
+   "gw": 12,
+   "date": "2026-11-28",
+   "home": "Leeds",
+   "away": "Coventry",
+   "score": [
+    3,
+    0
+   ],
+   "actual": 0,
+   "p": [
+    0.5701,
+    0.2218,
+    0.208
+   ],
+   "pick": 0,
+   "avg": [
+    2,
+    1
+   ]
+  },
+  {
+   "gw": 12,
+   "date": "2026-11-28",
+   "home": "Man United",
+   "away": "Brentford",
+   "score": [
+    0,
+    4
+   ],
+   "actual": 2,
+   "p": [
+    0.4136,
+    0.2766,
+    0.3097
+   ],
+   "pick": 0,
+   "avg": [
+    2,
+    1
+   ]
+  },
+  {
+   "gw": 12,
+   "date": "2026-11-27",
+   "home": "Nott'm Forest",
+   "away": "Chelsea",
+   "score": [
+    3,
+    2
+   ],
+   "actual": 0,
+   "p": [
+    0.3839,
+    0.2418,
+    0.3742
+   ],
+   "pick": 0,
+   "avg": null
+  },
+  {
+   "gw": 11,
+   "date": "2026-11-23",
+   "home": "Brentford",
+   "away": "Everton",
+   "score": [
+    4,
+    0
+   ],
+   "actual": 0,
+   "p": null,
+   "pick": null,
+   "avg": null
+  },
+  {
+   "gw": 11,
+   "date": "2026-11-22",
+   "home": "Liverpool",
+   "away": "Man United",
+   "score": [
+    4,
+    0
+   ],
+   "actual": 0,
+   "p": null,
+   "pick": null,
+   "avg": null
+  },
+  {
+   "gw": 11,
+   "date": "2026-11-22",
+   "home": "Hull",
+   "away": "Brighton",
+   "score": [
+    2,
+    0
+   ],
+   "actual": 0,
+   "p": null,
+   "pick": null,
+   "avg": null
+  },
+  {
+   "gw": 11,
+   "date": "2026-11-21",
+   "home": "Newcastle",
+   "away": "Arsenal",
+   "score": [
+    2,
+    2
+   ],
+   "actual": 1,
+   "p": null,
+   "pick": null,
+   "avg": null
+  },
+  {
+   "gw": 11,
+   "date": "2026-11-21",
+   "home": "Aston Villa",
+   "away": "Sunderland",
+   "score": [
+    0,
+    0
+   ],
+   "actual": 1,
+   "p": null,
+   "pick": null,
+   "avg": null
+  },
+  {
+   "gw": 11,
+   "date": "2026-11-21",
+   "home": "Bournemouth",
+   "away": "Nott'm Forest",
+   "score": [
+    2,
+    0
+   ],
+   "actual": 0,
+   "p": null,
+   "pick": null,
+   "avg": null
+  },
+  {
+   "gw": 11,
+   "date": "2026-11-21",
+   "home": "Chelsea",
+   "away": "Leeds",
+   "score": [
+    1,
+    4
+   ],
+   "actual": 2,
+   "p": null,
+   "pick": null,
+   "avg": null
+  },
+  {
+   "gw": 11,
+   "date": "2026-11-21",
+   "home": "Coventry",
+   "away": "Crystal Palace",
+   "score": [
+    3,
+    2
+   ],
+   "actual": 0,
+   "p": null,
+   "pick": null,
+   "avg": null
+  },
+  {
+   "gw": 11,
+   "date": "2026-11-21",
+   "home": "Tottenham",
+   "away": "Ipswich",
+   "score": [
+    2,
+    0
+   ],
+   "actual": 0,
+   "p": null,
+   "pick": null,
+   "avg": null
+  }
+ ],
+ "travelAvg": 421,
  "simTrack": {
   "n": 9,
   "pending": 20,
@@ -380,7 +736,7 @@
    }
   ]
  },
- "generated": "2026-12-03T00:04",
+ "generated": "2026-12-03T08:16",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -1676,13 +2032,8 @@
    "redsPerMatch": 0.026842105263157896,
    "missingStarters": 0,
    "travel": {
-    "total": 31,
+    "total": 174,
     "trips": [
-     {
-      "opp": "Brentford",
-      "date": "2026-12-02",
-      "mi": 9
-     },
      {
       "opp": "Tottenham",
       "date": "2026-12-06",
@@ -1697,6 +2048,11 @@
       "opp": "Fulham",
       "date": "2026-12-30",
       "mi": 7
+     },
+     {
+      "opp": "Hull",
+      "date": "2027-01-16",
+      "mi": 152
      }
     ]
    }
@@ -2776,13 +3132,8 @@
    "redsPerMatch": 0.08684210526315789,
    "missingStarters": 1,
    "travel": {
-    "total": 322,
+    "total": 289,
     "trips": [
-     {
-      "opp": "Bournemouth",
-      "date": "2026-12-02",
-      "mi": 77
-     },
      {
       "opp": "Nott'm Forest",
       "date": "2026-12-05",
@@ -2797,6 +3148,11 @@
       "opp": "Tottenham",
       "date": "2026-12-29",
       "mi": 51
+     },
+     {
+      "opp": "Brentford",
+      "date": "2027-01-18",
+      "mi": 44
      }
     ]
    }
@@ -3565,13 +3921,8 @@
    "redsPerMatch": 0.08684210526315789,
    "missingStarters": 0,
    "travel": {
-    "total": 375,
+    "total": 554,
     "trips": [
-     {
-      "opp": "Chelsea",
-      "date": "2026-12-02",
-      "mi": 7
-     },
      {
       "opp": "Aston Villa",
       "date": "2026-12-05",
@@ -3586,6 +3937,11 @@
       "opp": "Brentford",
       "date": "2027-01-02",
       "mi": 11
+     },
+     {
+      "opp": "Liverpool",
+      "date": "2027-01-16",
+      "mi": 185
      }
     ]
    }
@@ -3814,13 +4170,8 @@
    "redsPerMatch": 0.08684210526315789,
    "missingStarters": 0,
    "travel": {
-    "total": 439,
+    "total": 453,
     "trips": [
-     {
-      "opp": "Aston Villa",
-      "date": "2026-12-02",
-      "mi": 78
-     },
      {
       "opp": "Brighton",
       "date": "2026-12-13",
@@ -3835,6 +4186,11 @@
       "opp": "Leeds",
       "date": "2027-01-01",
       "mi": 62
+     },
+     {
+      "opp": "Coventry",
+      "date": "2027-01-16",
+      "mi": 92
      }
     ]
    }
@@ -4833,13 +5189,8 @@
    "redsPerMatch": 0.056842105263157895,
    "missingStarters": 1,
    "travel": {
-    "total": 232,
+    "total": 363,
     "trips": [
-     {
-      "opp": "Man City",
-      "date": "2026-12-02",
-      "mi": 33
-     },
      {
       "opp": "Liverpool",
       "date": "2026-12-12",
@@ -4854,6 +5205,11 @@
       "opp": "Hull",
       "date": "2026-12-29",
       "mi": 49
+     },
+     {
+      "opp": "Tottenham",
+      "date": "2027-01-17",
+      "mi": 163
      }
     ]
    }
@@ -5314,6 +5670,16 @@
      "r": 2.4e-05
     },
     {
+     "id": 397,
+     "name": "Semenyo",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00025,
+     "a": 0.00057,
+     "y": 0.00057,
+     "r": 2.4e-05
+    },
+    {
      "id": 387,
      "name": "O'Reilly",
      "pos": "DEF",
@@ -5330,16 +5696,6 @@
      "role": "sub",
      "w": 0.001,
      "a": 0.00076,
-     "y": 0.00057,
-     "r": 2.4e-05
-    },
-    {
-     "id": 406,
-     "name": "Kova\u010di\u0107",
-     "pos": "MID",
-     "role": "sub",
-     "w": 0.00033,
-     "a": 0.00042,
      "y": 0.00057,
      "r": 2.4e-05
     }
@@ -5615,13 +5971,8 @@
    "redsPerMatch": 0.14684210526315788,
    "missingStarters": 1,
    "travel": {
-    "total": 641,
+    "total": 601,
     "trips": [
-     {
-      "opp": "Newcastle",
-      "date": "2026-12-02",
-      "mi": 108
-     },
      {
       "opp": "Crystal Palace",
       "date": "2026-12-13",
@@ -5636,6 +5987,11 @@
       "opp": "Brighton",
       "date": "2027-01-02",
       "mi": 203
+     },
+     {
+      "opp": "Aston Villa",
+      "date": "2027-01-16",
+      "mi": 68
      }
     ]
    }
@@ -5971,16 +6327,6 @@
    },
    "squad": [
     {
-     "id": 167,
-     "name": "Delap",
-     "pos": "FWD",
-     "role": "start",
-     "w": 0.00356,
-     "a": 0.00076,
-     "y": 0.00165,
-     "r": 0.000103
-    },
-    {
      "id": 201,
      "name": "Mu\u00f1oz",
      "pos": "DEF",
@@ -6081,6 +6427,16 @@
      "r": 8.8e-05
     },
     {
+     "id": 490,
+     "name": "Wood",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00549,
+     "a": 0.00042,
+     "y": 0.00165,
+     "r": 0.000103
+    },
+    {
      "id": 483,
      "name": "Ndoye",
      "pos": "MID",
@@ -6135,13 +6491,8 @@
    "redsPerMatch": 0.026842105263157896,
    "missingStarters": 0,
    "travel": {
-    "total": 403,
+    "total": 397,
     "trips": [
-     {
-      "opp": "Hull",
-      "date": "2026-12-02",
-      "mi": 64
-     },
      {
       "opp": "Sunderland",
       "date": "2026-12-13",
@@ -6156,6 +6507,11 @@
       "opp": "Newcastle",
       "date": "2026-12-30",
       "mi": 142
+     },
+     {
+      "opp": "Man City",
+      "date": "2027-01-16",
+      "mi": 58
      }
     ]
    }
@@ -6414,13 +6770,8 @@
    "redsPerMatch": 0.14684210526315788,
    "missingStarters": 2,
    "travel": {
-    "total": 358,
+    "total": 479,
     "trips": [
-     {
-      "opp": "Liverpool",
-      "date": "2026-12-02",
-      "mi": 121
-     },
      {
       "opp": "Newcastle",
       "date": "2026-12-06",
@@ -6435,6 +6786,11 @@
       "opp": "Man United",
       "date": "2026-12-30",
       "mi": 107
+     },
+     {
+      "opp": "Chelsea",
+      "date": "2027-01-16",
+      "mi": 242
      }
     ]
    }
