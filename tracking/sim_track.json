@@ -2,6 +2,7 @@
  "n": 9,
  "pending": 20,
  "exact": 0,
+ "gd": 1,
  "result": 2,
  "goals": {
   "named": 13,
@@ -38,6 +39,7 @@
     1
    ],
    "exact": false,
+   "gd": false,
    "result": false,
    "goals": {
     "named": 2,
@@ -77,6 +79,7 @@
     1
    ],
    "exact": false,
+   "gd": false,
    "result": true,
    "goals": {
     "named": 2,
@@ -116,6 +119,7 @@
     2
    ],
    "exact": false,
+   "gd": false,
    "result": false,
    "goals": {
     "named": 2,
@@ -155,6 +159,7 @@
     0
    ],
    "exact": false,
+   "gd": false,
    "result": false,
    "goals": {
     "named": 1,
@@ -194,6 +199,7 @@
     0
    ],
    "exact": false,
+   "gd": false,
    "result": false,
    "goals": {
     "named": 1,
@@ -233,6 +239,7 @@
     1
    ],
    "exact": false,
+   "gd": false,
    "result": false,
    "goals": {
     "named": 1,
@@ -272,6 +279,7 @@
     1
    ],
    "exact": false,
+   "gd": true,
    "result": true,
    "goals": {
     "named": 1,
@@ -311,6 +319,7 @@
     1
    ],
    "exact": false,
+   "gd": false,
    "result": false,
    "goals": {
     "named": 2,
@@ -350,6 +359,7 @@
     0
    ],
    "exact": false,
+   "gd": false,
    "result": false,
    "goals": {
     "named": 1,

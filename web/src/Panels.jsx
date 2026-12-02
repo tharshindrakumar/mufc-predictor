@@ -439,7 +439,7 @@ export function SimTrack({ data, cls = "" }) {
   const t = data.simTrack; if (!t) return null;
   const f = (a, b) => (b ? `${a} of ${b}` : "none yet"), p = (a, b) => (b ? ` (${Math.round((a / b) * 100)}%)` : "");
   const cat = (name, c) => [name, `${f(c.hit, c.named)}${p(c.hit, c.named)}`, `${f(c.hit, c.actual)}${p(c.hit, c.actual)}`];
-  const rows = [["Scoreline exactly right", f(t.exact, t.n), ""], ["Result right (win, draw, loss)", f(t.result, t.n), ""], cat("Goals: scorers", t.goals), cat("Assists: assisters", t.assists), cat("Yellow cards", t.yellow),
+  const rows = [["Scoreline exactly right", f(t.exact, t.n), ""], ["Goal difference right", f(t.gd ?? 0, t.n), ""], ["Result right (win, draw, loss)", f(t.result, t.n), ""], cat("Goals: scorers", t.goals), cat("Assists: assisters", t.assists), cat("Yellow cards", t.yellow),
     ["Red cards (we never predict one)", `right in ${f(t.noRedRight, t.n)} matches`, `${t.red.actual} real red${t.red.actual === 1 ? "" : "s"}`]];
   return (
     <section id="simtrack" aria-labelledby="simtrack-h" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
@@ -492,7 +492,7 @@ export function Results({ data, focus = null, cls = "" }) {
         <tbody>{rows.map((r) => <tr key={r.gw + r.home} style={{ borderTop: `1px solid ${mixFg(25)}` }}>
           <th scope="row" className="text-left font-normal py-1.5 pr-3">{r.home} v {r.away}</th><td className="pr-3 font-bold">{r.score[0]}-{r.score[1]}</td>
           <td className="pr-3">{r.p ? r.p.map(p).join(" / ") : "n/a"}</td><td className="pr-3">{r.p ? `${L[r.pick]}: ${r.pick === r.actual ? "right" : "wrong"}` : "n/a"}</td>
-          <td>{r.avg ? `${r.avg[0]}-${r.avg[1]}: ${r.avg[0] === r.score[0] && r.avg[1] === r.score[1] ? "exact" : sign(r.avg[0], r.avg[1]) === sign(r.score[0], r.score[1]) ? "result right" : "wrong"}` : "n/a"}</td></tr>)}</tbody></table></div>
+          <td>{r.avg ? `${r.avg[0]}-${r.avg[1]}: ${r.avg[0] === r.score[0] && r.avg[1] === r.score[1] ? "exact" : r.avg[0] - r.avg[1] === r.score[0] - r.score[1] ? "goal difference right" : sign(r.avg[0], r.avg[1]) === sign(r.score[0], r.score[1]) ? "result right" : "wrong"}` : "n/a"}</td></tr>)}</tbody></table></div>
       <Limits items={["Not live: scores arrive when the daily job runs, so a match can be missing for hours after full time. A provisional result can still change (for example a goal reassigned) before the official record.", "Only matches with a forecast frozen before kickoff show one; older matches show n/a. One match says little about the model: see the forward test for the record against the bookmakers."]} />
     </section>
   );

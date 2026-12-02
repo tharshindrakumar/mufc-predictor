@@ -66,7 +66,7 @@ def test_simtrack_compare_and_summary():
                                       dict(min=40, side=0, type="yellow", player="C"), dict(min=50, side=1, type="yellow", player="D")])
     row = pd.Series(dict(home_goals=2, away_goals=1, home_scorers="A:1;X:1", away_scorers="Z:1", home_assisters="B:1", away_assisters="", home_yellows="C:1", away_yellows="", home_reds="", away_reds="E:1")).rename(lambda k: k)
     r = simtrack.compare(pred, type("R", (), row.to_dict())())
-    assert r["exact"] and r["result"]
+    assert r["exact"] and r["result"] and r["gd"]
     assert r["goals"] == dict(named=2, hit=1, actual=3, caught=1)     # named A and W; only A scored (X and Z were not named)
     assert r["assists"]["named"] == 1 and r["assists"]["hit"] == 1
     assert r["yellow"]["hit"] == 1 and r["red"] == dict(named=0, hit=0, actual=1, caught=0)
@@ -79,3 +79,11 @@ def test_impact_ols_recovers_known_effects():
     r = np.random.default_rng(0); x = r.normal(size=4000); z = r.normal(size=4000); y = 1 + 2 * x - 0.5 * z + r.normal(size=4000)
     b, se, p = impact.ols(y, np.column_stack([np.ones(4000), x, z]))
     assert abs(b[1] - 2) < 0.1 and abs(b[2] + 0.5) < 0.1 and p[2] < 0.001 and se[1] > 0
+
+
+def test_simtrack_goal_difference_is_right_without_an_exact_score():
+    import pandas as pd, simtrack
+    row = type("R", (), dict(home_goals=3, away_goals=1, away_scorers="", home_scorers="", home_assisters="", away_assisters="", home_yellows="", away_yellows="", home_reds="", away_reds=""))()
+    r = simtrack.compare(dict(goals=[2, 0], events=[]), row)
+    assert r["gd"] and not r["exact"] and r["result"]
+    assert not simtrack.compare(dict(goals=[1, 0], events=[]), row)["gd"]

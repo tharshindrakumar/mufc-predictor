@@ -36,6 +36,7 @@ def compare(pred, row):
     """One match: pred = frozen average game, row = actual FPL row. Per category: names we picked that happened, and real ones we picked."""
     res = {"score": [int(row.home_goals), int(row.away_goals)], "pred_score": pred["goals"]}
     res["exact"] = res["score"] == res["pred_score"]
+    res["gd"] = res["score"][0] - res["score"][1] == pred["goals"][0] - pred["goals"][1]   # right margin, even if the score is not exact
     sign = lambda a, b: (a > b) - (a < b)
     res["result"] = sign(*res["score"]) == sign(*pred["goals"])
     for cat, typ, col in (("goals", "goal", "scorers"), ("assists", "goal", "assisters"), ("yellow", "yellow", "yellows"), ("red", "red", "reds")):
@@ -59,7 +60,7 @@ def settle():
 
 def summarise(rows, pending):
     tot = lambda c, k: sum(r[c][k] for r in rows)
-    out = dict(n=len(rows), pending=pending, exact=sum(r["exact"] for r in rows), result=sum(r["result"] for r in rows),
+    out = dict(n=len(rows), pending=pending, exact=sum(r["exact"] for r in rows), gd=sum(r["gd"] for r in rows), result=sum(r["result"] for r in rows),
                **{c: dict(named=tot(c, "named"), hit=tot(c, "hit"), actual=tot(c, "actual")) for c in ("goals", "assists", "yellow", "red")},
                noRedRight=sum(r["red"]["actual"] == 0 for r in rows), matches=rows[-12:][::-1])
     return out
