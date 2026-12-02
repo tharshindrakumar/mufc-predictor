@@ -25,3 +25,8 @@ test("travel counts only the trip to this game and the last 14 days, not later f
   const d = { fixtures: [{ gw: 1, home: "H", away: "V", ctx: { home: ctx(4, 2), away: ctx(4, 2) }, edge: { home: { rest: 4, load: 2, miles14: 0, trip: 0 }, away: { rest: 4, load: 2, miles14: 100, trip: 500 } } }], clubs: { H: { travel: { total: 9000 } }, V: { travel: { total: 0 } } } };
   const e = edges(d); assert.equal(e[0].team, "H"); assert.ok(["trip", "recent"].includes(e[0].kind)); assert.ok(e.every((x) => !/four away/.test(x.text)));
 });
+
+test("small gaps are flagged as not big enough for a headline", () => {
+  const d = { fixtures: [{ gw: 1, home: "H", away: "V", ctx: { home: ctx(4, 2), away: ctx(3, 2) }, edge: { home: { rest: 4, load: 2, miles14: 0, trip: 0 }, away: { rest: 3, load: 2, miles14: 0, trip: 40 } } }], clubs: {} };
+  assert.ok(edges(d).length > 0 && edges(d).every((x) => !x.big));   // 1 day, 40 miles: below the minimums
+});
