@@ -72,3 +72,10 @@ def test_simtrack_compare_and_summary():
     assert r["yellow"]["hit"] == 1 and r["red"] == dict(named=0, hit=0, actual=1, caught=0)
     s = simtrack.summarise([dict(home="H", away="A", gw=1, **r)], pending=3)
     assert s["n"] == 1 and s["pending"] == 3 and s["noRedRight"] == 0 and s["goals"]["hit"] == 1
+
+
+def test_impact_ols_recovers_known_effects():
+    import numpy as np, impact
+    r = np.random.default_rng(0); x = r.normal(size=4000); z = r.normal(size=4000); y = 1 + 2 * x - 0.5 * z + r.normal(size=4000)
+    b, se, p = impact.ols(y, np.column_stack([np.ones(4000), x, z]))
+    assert abs(b[1] - 2) < 0.1 and abs(b[2] + 0.5) < 0.1 and p[2] < 0.001 and se[1] > 0
