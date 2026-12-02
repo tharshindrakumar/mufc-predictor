@@ -126,7 +126,8 @@ def main():
         x = mm[(mm.HomeTeam == t) | (mm.AwayTeam == t)].tail(20); hm = x.HomeTeam == t
         return dict(yellowsPerMatch=float(0.6 * np.where(hm, x.HY, x.AY).mean() + 0.4 * lgy), redsPerMatch=float(0.6 * np.where(hm, x.HR, x.AR).mean() + 0.4 * lgr))
     for t in clubs:
-        clubs[t]["squad"] = players.squad(t, pm, cum, pri, players.last_xi(ROOT / "tracking/fpl_xg.csv", t)); clubs[t].update(cardmeans(t))
+        lx = players.last_xi(ROOT / "tracking/fpl_xg.csv", t); clubs[t]["squad"] = players.squad(t, pm, cum, pri, lx); clubs[t].update(cardmeans(t))
+        clubs[t]["missingStarters"] = sum(1 for a in clubs[t].get("availability", []) if a.get("chance") == 0 and a["player"] in lx)   # last-match XI players the feed rules out
     tr, tr_avg = travel(clubs)
     for t, v in tr.items(): clubs[t]["travel"] = v
     tg = sum(c["g"] for c in cum.values()); ta = sum(c["a"] for c in cum.values())

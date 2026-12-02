@@ -15,11 +15,15 @@ export function wdl(G) {
   return [h, d, a];
 }
 
-// Scenario = user assumptions applied on top of the fitted lambdas. They are NOT learned from data (the model has no injury input).
-export function scenario(base, { adv, def, inj }) {
+// Scenario = user assumptions applied on top of the fitted lambdas. The fitted model has no injury input; the missing-starter effect is the one measured in impact.py
+// (about 0.08 goals of goal difference per missing usual starter over 1,675 matches), split evenly between the side's scoring and its opponent's.
+export const PER_STARTER = 0.04;
+export function scenario(base, { adv, def, own, opp: oppMissing }) {
   const venue = [1 + adv, 1 - adv / 2];                       // + favours the home side
-  const mu = Math.exp(-0.3 * def) * (1 - 0.25 * inj), opp = 1 + 0.15 * inj;   // stronger opposing defence / key players out
-  const lh = base.lambdaHome * venue[0] * (base.muHome ? mu : opp), la = base.lambdaAway * venue[1] * (base.muHome ? opp : mu);
+  const shift = PER_STARTER * (oppMissing - own);              // goals moved from the opponent to the focus side
+  const me = Math.max(0.05, (base.muHome ? base.lambdaHome * venue[0] : base.lambdaAway * venue[1]) * Math.exp(-0.3 * def) + shift);
+  const you = Math.max(0.05, (base.muHome ? base.lambdaAway * venue[1] : base.lambdaHome * venue[0]) - shift);
+  const lh = base.muHome ? me : you, la = base.muHome ? you : me;
   const G = grid(lh, la, base.rho), [h, d, a] = wdl(G);
   return { lh, la, G, mu: base.muHome ? [h, d, a] : [a, d, h], muXG: base.muHome ? lh : la, oppXG: base.muHome ? la : lh };
 }

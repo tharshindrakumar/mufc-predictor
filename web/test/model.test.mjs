@@ -16,9 +16,9 @@ test("Monte Carlo is unbiased: mean of 30 runs within 4 standard errors of exact
   assert.ok(Math.abs(m / 30 - exact) < 4 * Math.sqrt((exact * (1 - exact)) / 300000));
 });
 
-test("scenario: more injuries lower United's win probability, a stronger defence does too", () => {
-  const b = scenario(base, { adv: 0, def: 0, inj: 0 }).mu[0];
-  assert.ok(scenario(base, { adv: 0, def: 0, inj: 0.6 }).mu[0] < b && scenario(base, { adv: 0, def: 1, inj: 0 }).mu[0] < b);
+test("scenario: more missing starters lower United's win probability, a stronger defence does too", () => {
+  const b = scenario(base, { adv: 0, def: 0, own: 0, opp: 0 }).mu[0];
+  assert.ok(scenario(base, { adv: 0, def: 0, own: 3, opp: 0 }).mu[0] < b && scenario(base, { adv: 0, def: 1, own: 0, opp: 0 }).mu[0] < b);
 });
 
 test("average score: likeliest score of the likeliest result, a near-even match shows its draw, top scores are sorted", () => {
@@ -26,4 +26,10 @@ test("average score: likeliest score of the likeliest result, a near-even match 
   assert.equal(averageScore(fav).k, "h"); assert.ok(averageScore(fav).i > averageScore(fav).j);
   assert.equal(averageScore(even).k, "d"); assert.equal(averageScore(even).i, averageScore(even).j);
   const t3 = topScores(fav); assert.ok(t3[0].p >= t3[1].p && t3[1].p >= t3[2].p && t3.length === 3);
+});
+
+test("each missing starter moves 0.08 goals of goal difference, and the expected goals never go below the floor", () => {
+  const z = scenario(base, { adv: 0, def: 0, own: 0, opp: 0 }), m = scenario(base, { adv: 0, def: 0, own: 2, opp: 0 });
+  assert.ok(Math.abs((z.muXG - z.oppXG) - (m.muXG - m.oppXG) - 0.16) < 1e-9);
+  assert.ok(scenario(base, { adv: 0, def: 0, own: 5, opp: 0 }).muXG >= 0.05);
 });

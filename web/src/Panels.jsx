@@ -5,7 +5,7 @@ import { simulateGame, exactAverage, typicalGame, gameChance } from "./sim";
 
 export const pct = (v, d = 1) => `${(v * 100).toFixed(d)}%`;
 const mixFg = (n) => `color-mix(in srgb, var(--s-fg) ${n}%, transparent)`;
-const ZERO = { adv: 0, def: 0, inj: 0 };
+const ZERO = { adv: 0, def: 0, own: 0, opp: 0 };
 
 /* A closed "Limits" dropdown for every feature: what it cannot do. */
 export function Limits({ items }) {
@@ -61,14 +61,15 @@ export function Sandbox({ sc, cls = "" }) {
         <div>
           <Slider id="adv" label="Home / away advantage" hint="Shifts the home side's scoring rate up or down. Positive favours the home team." value={s.adv} min={-0.3} max={0.3} step={0.01} fmt={(v) => `${v > 0 ? "+" : ""}${(v * 100).toFixed(0)}%`} onChange={(v) => set("adv", v)} />
           <Slider id="def" label="Opponent defensive rating" hint={`Stronger ${opp} defence lowers ${focus}'s expected goals.`} value={s.def} min={-1} max={1} step={0.05} fmt={(v) => (v > 0 ? "+" : "") + v.toFixed(2)} onChange={(v) => set("def", v)} />
-          <Slider id="inj" label="Key squad injury impact" hint={`Your assumption: the model has no injury data. Cuts ${focus}'s attack up to 25%, lifts the opponent's up to 15%.`} value={s.inj} min={0} max={1} step={0.05} fmt={(v) => `${(v * 100).toFixed(0)}%`} onChange={(v) => set("inj", v)} />
+          <Slider id="own" label={`${focus}: usual starters missing`} hint={`Each one lowers ${focus}'s goal difference by about 0.08 goals, measured over 1,675 matches. Feed: ${data.clubs[focus]?.missingStarters ?? "n/a"} of the last XI flagged unavailable.`} value={s.own} min={0} max={5} step={1} fmt={(v) => String(v)} onChange={(v) => set("own", v)} />
+          <Slider id="oppmiss" label={`${opp}: usual starters missing`} hint={`Same effect for the opponent. Feed: ${data.clubs[opp]?.missingStarters ?? "n/a"} of the last XI flagged unavailable.`} value={s.opp} min={0} max={5} step={1} fmt={(v) => String(v)} onChange={(v) => set("opp", v)} />
           {data.snapshotDate && (
             <div className="text-xs mb-4" style={{ color: mixFg(80) }}>
               <p className="font-semibold">Public availability feed, {data.snapshotDate}</p>
               {[[focus, av], [opp, avOpp]].map(([t, L]) => <p key={t}>{t}: {L.length ? L.map((x) => `${x.player} (${x.status === "i" ? "injured" : x.status === "s" ? "suspended" : "doubt"}${x.chance != null ? `, ${x.chance}%` : ""})`).join(", ") : "no flagged players"}</p>)}
               {[[focus, cardsA], [opp, cardsB]].some(([, L]) => L.length) && <p>One booking from a ban ({data.bansRule?.target} yellows{data.bansRule?.nextGw && data.bansRule.nextGw <= 19 ? " before GW19" : ""}): {[[focus, cardsA], [opp, cardsB]].filter(([, L]) => L.length).map(([t, L]) => `${t}: ${L.map((x) => `${x.player} (${x.yellows})`).join(", ")}`).join("; ")}. A booking would rule the player out of the following game.</p>}
               {lm && <p>Last match, GW{lm.gw}: {lm.home} {lm.score[0]}-{lm.score[1]} {lm.away}{lm.xg[0] != null ? `, xG ${lm.xg[0].toFixed(2)} v ${lm.xg[1].toFixed(2)}` : ""}. {focus} XI: {lm.xi.join(", ")}.</p>}
-              <p style={{ color: mixFg(60) }}>Reference only: the model does not use injuries or lineups yet.</p>
+              <p style={{ color: mixFg(60) }}>Reference only: the fitted forecast does not use injuries or lineups. The missing-starter sliders apply the measured average effect.</p>
             </div>
           )}
           <button onClick={reset} className="f-n text-xs border border-[var(--s-line)] px-3 py-2 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">Reset to fitted baseline</button>
@@ -86,7 +87,7 @@ export function Sandbox({ sc, cls = "" }) {
         </div>
       </div>
       <ContextTable sc={sc} />
-      <Limits items={["The sliders are your assumptions, not something learned from data. The model has no injury or lineup input; the injury slider just scales expected goals by round-number amounts (up to 25% for your side, 15% for the opponent).", "The availability feed is reference only: it does not change the forecast.","Travel is straight-line, one way, from ground to ground for each club's next four away games. Real routes, flights and overnight stays are not counted, and it is not used by the forecast.",, "Nothing here beats the bookmakers: in the backtest their odds scored better than this model."]} />
+      <Limits items={["The home/away and defence sliders are your assumptions, not learned from data. The missing-starter sliders use one average effect (about 0.08 goals per usual starter, measured over 1,675 matches in 2020/21 to now): it ignores who is missing, apart from that a usual starter is someone who played 60+ minutes in at least 6 of the last 10, and absences were guessed from 0 minutes played.", "Bookmakers already price injuries: after their odds, missing starters explained nothing more (p=0.53). The availability feed is reference only and does not change the forecast.","Travel is straight-line, one way, from ground to ground for each club's next four away games. Real routes, flights and overnight stays are not counted, and it is not used by the forecast.", "Nothing here beats the bookmakers: in the backtest their odds scored better than this model."]} />
     </div>
   );
 }
