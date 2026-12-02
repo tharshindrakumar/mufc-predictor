@@ -61,7 +61,10 @@ def main():
         ko = k.iloc[0].when
         def side(t):
             prev = feed[((feed.home == t) | (feed.away == t)) & (feed.when < ko)].when
-            return dict(rest=float((ko - prev.max()).days) if len(prev) else None, load=int((prev >= ko - pd.Timedelta(days=14)).sum()))
+            recent = feed[(feed.away == t) & (feed.when < ko) & (feed.when >= ko - pd.Timedelta(days=14))]   # away trips of the last 14 days, one-way straight-line miles
+            mi = lambda h, a: features.haversine(STADIUMS[h], STADIUMS[a]) / 1.609344 if h in STADIUMS and a in STADIUMS else 0.0
+            return dict(rest=float((ko - prev.max()).days) if len(prev) else None, load=int((prev >= ko - pd.Timedelta(days=14)).sum()),
+                        miles14=round(sum(mi(h, a) for h, a in zip(recent.home, recent.away))), trip=round(mi(r.home, r.away)) if t == r.away else 0)
         return dict(home=side(r.home), away=side(r.away))
     def ctx(r):
         q = ft[(ft.Date == r.match_date) & (ft.HomeTeam == r.home) & (ft.AwayTeam == r.away)] if len(ft) else ft

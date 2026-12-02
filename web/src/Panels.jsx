@@ -291,7 +291,7 @@ function ContextTable({ sc }) {
     ["European match in the next 4 days (rotation risk)", yes(A.eu_next4), yes(B.eu_next4)], ["Back from an international break", yes(A.post_break), yes(B.post_break)],
     ["Changes to the XI in the last match", rA ? `${rA.changes} of 11` : "n/a", rB ? `${rB.changes} of 11` : "n/a"], ["Record v low-block sides, points above Elo expectation", lb(A), lb(B)],
     ["Tactical tags, last 10 matches", tagText(home ? c.tags?.home : c.tags?.away), tagText(home ? c.tags?.away : c.tags?.home)], ["Unbeaten / winless run", `${n(A.unbeaten)} / ${n(A.winless)}`, `${n(B.unbeaten)} / ${n(B.winless)}`],
-    ["Travel over the next 4 away games (one way, miles)", trip(data.clubs[focus]), trip(data.clubs[opp])]];
+    ["Looking ahead: travel over the next 4 away games (one way, miles; not an edge this week)", trip(data.clubs[focus]), trip(data.clubs[opp])]];
   return (
     <div className="mt-6 overflow-x-auto"><table className="f-n text-xs w-full" aria-label="Context for this fixture">
       <caption className="text-left font-semibold mb-1">Context for this fixture <span className="font-normal" style={{ color: mixFg(75) }}>(tested, not used by the forecast)</span></caption>
@@ -467,7 +467,7 @@ export function Edges({ data, cls = "" }) {
       <p className="text-base mt-2">{top.text}.</p>
       {more.length > 0 && <ul className="mt-4 space-y-1 text-sm">{more.map((r) => <li key={r.team + r.opp}><b>{r.team}</b> v {r.opp}: {r.text}.</li>)}</ul>}
       <p className="text-xs mt-4" style={{ color: mixFg(75) }}>Context only, not a forecast: when tested, rest, congestion and travel did not reliably predict results. Edges are ranked by how big the gap is compared with this week's typical gap of the same kind.</p>
-      <Limits items={["Only three kinds of gap are compared: days of rest, games in the last 14 days and miles of away travel over the next four away games. Injuries, form and tactics are not included.","A big gap is not an advantage that the model has proven: the odd-factor tests found nothing that survives correction.","Gaps are scaled against the other fixtures this week, so a quiet week can still crown a small edge."]} />
+      <Limits items={["Only four kinds of gap are compared: days of rest, games in the last 14 days, away miles travelled in the last 14 days and the trip to this game. Later fixtures are not counted, because they do not affect this week. European and cup trips, injuries, form and tactics are not included.","A big gap is not an advantage that the model has proven: the odd-factor tests found nothing that survives correction.","Gaps are scaled against the other fixtures this week, so a quiet week can still crown a small edge."]} />
     </section>
   );
 }

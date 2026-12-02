@@ -380,7 +380,7 @@
    }
   ]
  },
- "generated": "2026-12-02T23:44",
+ "generated": "2026-12-02T23:46",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -403,11 +403,15 @@
    "edge": {
     "home": {
      "rest": 4.0,
-     "load": 2
+     "load": 2,
+     "miles14": 132,
+     "trip": 0
     },
     "away": {
      "rest": 3.0,
-     "load": 2
+     "load": 2,
+     "miles14": 176,
+     "trip": 78
     }
    },
    "ctx": {
@@ -473,11 +477,15 @@
    "edge": {
     "home": {
      "rest": 3.0,
-     "load": 2
+     "load": 2,
+     "miles14": 87,
+     "trip": 0
     },
     "away": {
      "rest": 3.0,
-     "load": 2
+     "load": 2,
+     "miles14": 200,
+     "trip": 77
     }
    },
    "ctx": {
@@ -554,11 +562,15 @@
    "edge": {
     "home": {
      "rest": 4.0,
-     "load": 2
+     "load": 2,
+     "miles14": 160,
+     "trip": 0
     },
     "away": {
      "rest": 3.0,
-     "load": 2
+     "load": 2,
+     "miles14": 244,
+     "trip": 9
     }
    },
    "ctx": {
@@ -631,11 +643,15 @@
    "edge": {
     "home": {
      "rest": 4.0,
-     "load": 2
+     "load": 2,
+     "miles14": 108,
+     "trip": 0
     },
     "away": {
      "rest": 3.0,
-     "load": 2
+     "load": 2,
+     "miles14": 94,
+     "trip": 7
     }
    },
    "ctx": {
@@ -707,11 +723,15 @@
    "edge": {
     "home": {
      "rest": 3.0,
-     "load": 2
+     "load": 2,
+     "miles14": 163,
+     "trip": 0
     },
     "away": {
      "rest": 4.0,
-     "load": 2
+     "load": 2,
+     "miles14": 155,
+     "trip": 64
     }
    },
    "ctx": {
@@ -784,11 +804,15 @@
    "edge": {
     "home": {
      "rest": 3.0,
-     "load": 2
+     "load": 2,
+     "miles14": 1,
+     "trip": 0
     },
     "away": {
      "rest": 3.0,
-     "load": 2
+     "load": 2,
+     "miles14": 167,
+     "trip": 121
     }
    },
    "ctx": {
@@ -863,11 +887,15 @@
    "edge": {
     "home": {
      "rest": 3.0,
-     "load": 2
+     "load": 2,
+     "miles14": 160,
+     "trip": 0
     },
     "away": {
      "rest": 4.0,
-     "load": 2
+     "load": 2,
+     "miles14": 169,
+     "trip": 33
     }
    },
    "ctx": {
@@ -938,11 +966,15 @@
    "edge": {
     "home": {
      "rest": 3.0,
-     "load": 2
+     "load": 2,
+     "miles14": 291,
+     "trip": 0
     },
     "away": {
      "rest": 4.0,
-     "load": 2
+     "load": 2,
+     "miles14": 28,
+     "trip": 108
     }
    },
    "ctx": {
@@ -1014,11 +1046,15 @@
    "edge": {
     "home": {
      "rest": 4.0,
-     "load": 2
+     "load": 2,
+     "miles14": 235,
+     "trip": 0
     },
     "away": {
      "rest": 4.0,
-     "load": 2
+     "load": 2,
+     "miles14": 162,
+     "trip": 11
     }
    },
    "ctx": {
@@ -1092,11 +1128,15 @@
    "edge": {
     "home": {
      "rest": 2.0,
-     "load": 3
+     "load": 3,
+     "miles14": 132,
+     "trip": 0
     },
     "away": {
      "rest": 2.0,
-     "load": 3
+     "load": 3,
+     "miles14": 102,
+     "trip": 108
     }
    },
    "ctx": null,
@@ -1120,11 +1160,15 @@
    "edge": {
     "home": {
      "rest": 2.0,
-     "load": 3
+     "load": 3,
+     "miles14": 87,
+     "trip": 0
     },
     "away": {
      "rest": 2.0,
-     "load": 3
+     "load": 3,
+     "miles14": 163,
+     "trip": 217
     }
    },
    "ctx": null,
@@ -1148,11 +1192,15 @@
    "edge": {
     "home": {
      "rest": 2.0,
-     "load": 3
+     "load": 3,
+     "miles14": 160,
+     "trip": 0
     },
     "away": {
      "rest": 3.0,
-     "load": 2
+     "load": 2,
+     "miles14": 160,
+     "trip": 159
     }
    },
    "ctx": null,
@@ -1176,11 +1224,15 @@
    "edge": {
     "home": {
      "rest": 2.0,
-     "load": 3
+     "load": 3,
+     "miles14": 108,
+     "trip": 0
     },
     "away": {
      "rest": 2.0,
-     "load": 3
+     "load": 3,
+     "miles14": 1,
+     "trip": 178
     }
    },
    "ctx": null,
@@ -1204,11 +1256,15 @@
    "edge": {
     "home": {
      "rest": 2.0,
-     "load": 3
+     "load": 3,
+     "miles14": 202,
+     "trip": 0
     },
     "away": {
      "rest": 3.0,
-     "load": 3
+     "load": 3,
+     "miles14": 175,
+     "trip": 164
     }
    },
    "ctx": null,
@@ -1232,11 +1288,15 @@
    "edge": {
     "home": {
      "rest": 2.0,
-     "load": 3
+     "load": 3,
+     "miles14": 136,
+     "trip": 0
     },
     "away": {
      "rest": 3.0,
-     "load": 3
+     "load": 3,
+     "miles14": 92,
+     "trip": 78
     }
    },
    "ctx": null,
@@ -1260,11 +1320,15 @@
    "edge": {
     "home": {
      "rest": 2.0,
-     "load": 2
+     "load": 2,
+     "miles14": 64,
+     "trip": 0
     },
     "away": {
      "rest": 2.0,
-     "load": 3
+     "load": 3,
+     "miles14": 277,
+     "trip": 150
     }
    },
    "ctx": null,
@@ -1288,11 +1352,15 @@
    "edge": {
     "home": {
      "rest": 3.0,
-     "load": 3
+     "load": 3,
+     "miles14": 254,
+     "trip": 0
     },
     "away": {
      "rest": 2.0,
-     "load": 2
+     "load": 2,
+     "miles14": 11,
+     "trip": 178
     }
    },
    "ctx": null,
@@ -1316,11 +1384,15 @@
    "edge": {
     "home": {
      "rest": 3.0,
-     "load": 2
+     "load": 2,
+     "miles14": 291,
+     "trip": 0
     },
     "away": {
      "rest": 3.0,
-     "load": 2
+     "load": 2,
+     "miles14": 121,
+     "trip": 10
     }
    },
    "ctx": null,
@@ -1344,11 +1416,15 @@
    "edge": {
     "home": {
      "rest": 2.0,
-     "load": 2
+     "load": 2,
+     "miles14": 235,
+     "trip": 0
     },
     "away": {
      "rest": 3.0,
-     "load": 2
+     "load": 2,
+     "miles14": 9,
+     "trip": 4
     }
    },
    "ctx": null,
