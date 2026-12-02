@@ -14,11 +14,11 @@ RAW = {"mid", "date", "season", "team", "opp", "home", "gf", "ga", "sh", "sot", 
 def load():
     m = pd.read_csv(DATA / "matches.csv", parse_dates=["Date"])
     fx = pd.read_csv(DATA / "fixtures.csv", parse_dates=["Date"])
-    fx = fx[fx.Date >= pd.Timestamp(dt.date.today())]
+    fx = fx[fx.Date >= utc_today()]
     fx = fx[~fx.set_index(["Date", "HomeTeam", "AwayTeam"]).index.isin(m.set_index(["Date", "HomeTeam", "AwayTeam"]).index)]
     extra = [pd.read_csv(p, parse_dates=["Date"]) for p in (DATA / "upcoming.csv", DATA / "odds_upcoming.csv") if p.exists()]   # CLI fixtures, Odds API odds
     if extra:  # same match in several files: keep the first non-null value per column (fixtures.csv carries odds)
-        x = pd.concat([fx, *extra]); x = x[x.Date >= pd.Timestamp(dt.date.today())]
+        x = pd.concat([fx, *extra]); x = x[x.Date >= utc_today()]
         fx = x[~x.set_index(["Date", "HomeTeam", "AwayTeam"]).index.isin(m.set_index(["Date", "HomeTeam", "AwayTeam"]).index)].groupby(["Date", "HomeTeam", "AwayTeam"], as_index=False).first()
     fx["Season"] = np.where(fx.Date.dt.month >= 7, fx.Date.dt.year, fx.Date.dt.year - 1)
     df = pd.concat([m, fx]).sort_values(["Date", "HomeTeam"], kind="stable").reset_index(drop=True)

@@ -21,7 +21,7 @@ def facts():
                 w=json.load(open(DATA / "weights.json"))["nomkt"], bt=json.load(open(REPORTS / "backtest.json")))
 
 def match_card(log):
-    today = pd.Timestamp(dt.date.today())
+    today = utc_today()
     up = log[(log.match_date >= today) & ((log.home == TEAM) | (log.away == TEAM))].sort_values("match_date")
     head = '<div class="mh"><span class="mono">NEXT MAN UNITED GAME</span>{tag}</div>'
     if up.empty:

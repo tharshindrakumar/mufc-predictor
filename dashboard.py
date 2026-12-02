@@ -75,7 +75,7 @@ def hero(j):
             f'<p class="verdict">{verdict} <span class="muted">Log loss, lower is better. Walk-forward test, seasons {j["seasons"][0]} to {j["seasons"][-1]}.</span></p></section>')
 
 def fixtures(log, matches, elo):
-    today = pd.Timestamp(dt.date.today()); up = log[log.match_date >= today].sort_values("match_date")
+    today = utc_today(); up = log[log.match_date >= today].sort_values("match_date")
     if up.empty: return '<section><h2>Next fixtures</h2><p class="muted">Predictions for the next 7 days appear after the next daily run.</p></section>'
     mu = up[(up.home == TEAM) | (up.away == TEAM)].head(1); feat = ""
     if len(mu):

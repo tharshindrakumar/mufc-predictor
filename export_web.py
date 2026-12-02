@@ -19,7 +19,7 @@ def travel(clubs, n=4):
     return out, (round(float(np.mean(full))) if full else None)
 
 def main():
-    df = features.load(); log = track.read_log(); today = pd.Timestamp(dt.date.today())
+    df = features.load(); log = track.read_log(); today = utc_today()
     matches = pd.read_csv(DATA / "matches.csv", parse_dates=["Date"]); S = track.settle(log, matches)
     done = {(x.home, x.away, x.match_date): x for x in S.itertuples()}
     oddsf = DATA / "odds_upcoming.csv"; odds = {}

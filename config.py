@@ -5,6 +5,10 @@ import pandas as pd
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 REPORTS = ROOT / "reports"
+def utc_today():
+    """Today in UTC: fixtures and the gameweek schedule are in UTC, so a laptop ahead of UTC must not drop a fixture that has not kicked off."""
+    import pandas as pd; return pd.Timestamp(pd.Timestamp.now("UTC").date())
+
 for _d in (DATA, REPORTS, ROOT / "tracking"): _d.mkdir(exist_ok=True)   # a fresh clone (the cloud job) has no data/ folder, since it is gitignored
 TEAM = "Man United"  # football-data.co.uk spelling
 FIRST_SEASON = 2010  # 2010/11
