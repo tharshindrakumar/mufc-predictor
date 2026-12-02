@@ -85,7 +85,7 @@ export function Sandbox({ sc, cls = "" }) {
         </div>
       </div>
       <ContextTable sc={sc} />
-      <Limits items={["The sliders are your assumptions, not something learned from data. The model has no injury or lineup input; the injury slider just scales expected goals by round-number amounts (up to 25% for your side, 15% for the opponent).", "The availability feed is reference only: it does not change the forecast.", "Nothing here beats the bookmakers: in the backtest their odds scored better than this model."]} />
+      <Limits items={["The sliders are your assumptions, not something learned from data. The model has no injury or lineup input; the injury slider just scales expected goals by round-number amounts (up to 25% for your side, 15% for the opponent).", "The availability feed is reference only: it does not change the forecast.","Travel is straight-line, one way, from ground to ground for each club's next four away games. Real routes, flights and overnight stays are not counted, and it is not used by the forecast.",, "Nothing here beats the bookmakers: in the backtest their odds scored better than this model."]} />
     </div>
   );
 }
@@ -283,12 +283,14 @@ function ContextTable({ sc }) {
   const { fx, focus, data } = sc, c = fx.ctx; if (!c) return null;
   const home = focus === fx.home, A = (home ? c.home : c.away) || {}, B = (home ? c.away : c.home) || {}, opp = home ? fx.away : fx.home;
   const tagText = (L) => (L && L.length ? L.map((k) => data.tagLabels?.[k] || k).join(", ") : "none"), rA = data.clubs[focus]?.rotation, rB = data.clubs[opp]?.rotation, n = (v, d = 0) => (v == null ? "n/a" : Number(v).toFixed(d)), yes = (v) => (v == null ? "n/a" : v > 0 ? "Yes" : "No");
+  const trip = (cl) => (cl?.travel?.trips?.length ? `${cl.travel.total} miles (${cl.travel.trips.map((t) => `${t.opp} ${t.mi}`).join(", ")})${data.travelAvg ? `, league average ${data.travelAvg}` : ""}` : "n/a");
   const mgr = (x) => (x.mgr_days == null ? "n/a" : `${Math.round(x.mgr_days)} days${x.mgr_n != null && x.mgr_n < 6 ? `, league match ${x.mgr_n + 1} in charge` : ""}`);
   const lb = (x) => (x.park_gap == null ? "n/a" : `${x.park_gap > 0 ? "+" : ""}${x.park_gap.toFixed(2)}, ${x.park_gap < -0.05 ? "weaker" : x.park_gap > 0.05 ? "stronger" : "about average"}`);
   const rows = [["Manager in charge for", mgr(A), mgr(B)], ["Games in last 7 / 14 days, league and Europe", `${n(A.games_7d_all)} / ${n(A.games_14d_all)}`, `${n(B.games_7d_all)} / ${n(B.games_14d_all)}`],
     ["European match in the next 4 days (rotation risk)", yes(A.eu_next4), yes(B.eu_next4)], ["Back from an international break", yes(A.post_break), yes(B.post_break)],
     ["Changes to the XI in the last match", rA ? `${rA.changes} of 11` : "n/a", rB ? `${rB.changes} of 11` : "n/a"], ["Record v low-block sides, points above Elo expectation", lb(A), lb(B)],
-    ["Tactical tags, last 10 matches", tagText(home ? c.tags?.home : c.tags?.away), tagText(home ? c.tags?.away : c.tags?.home)], ["Unbeaten / winless run", `${n(A.unbeaten)} / ${n(A.winless)}`, `${n(B.unbeaten)} / ${n(B.winless)}`]];
+    ["Tactical tags, last 10 matches", tagText(home ? c.tags?.home : c.tags?.away), tagText(home ? c.tags?.away : c.tags?.home)], ["Unbeaten / winless run", `${n(A.unbeaten)} / ${n(A.winless)}`, `${n(B.unbeaten)} / ${n(B.winless)}`],
+    ["Travel over the next 4 away games (one way, miles)", trip(data.clubs[focus]), trip(data.clubs[opp])]];
   return (
     <div className="mt-6 overflow-x-auto"><table className="f-n text-xs w-full" aria-label="Context for this fixture">
       <caption className="text-left font-semibold mb-1">Context for this fixture <span className="font-normal" style={{ color: mixFg(75) }}>(tested, not used by the forecast)</span></caption>

@@ -6,6 +6,18 @@ import dc, features, track
 from features import TAGS
 from config import *
 
+def travel(clubs, n=4):
+    """Each club's next `n` away trips: straight-line, one-way miles from its own ground to the host's, from the whole-season fixture list. Not used by the forecast."""
+    try: d = track.feed()
+    except Exception: return {}, None   # no network: the app just hides the row
+    d = d[d.when > pd.Timestamp.now("UTC").tz_localize(None)].sort_values("when")
+    d = d.assign(mi=[features.haversine(STADIUMS[h], STADIUMS[a]) / 1.609344 if h in STADIUMS and a in STADIUMS else np.nan for h, a in zip(d.home, d.away)])
+    out = {}
+    for t in clubs:
+        g = d[d.away == t].head(n); out[t] = dict(total=round(float(g.mi.sum())), trips=[dict(opp=r.home, date=f"{r.when:%Y-%m-%d}", mi=round(float(r.mi))) for r in g.itertuples()])
+    full = [v["total"] for v in out.values() if len(v["trips"]) == n]
+    return out, (round(float(np.mean(full))) if full else None)
+
 def main():
     df = features.load(); log = track.read_log(); today = pd.Timestamp(dt.date.today())
     matches = pd.read_csv(DATA / "matches.csv", parse_dates=["Date"]); S = track.settle(log, matches)
@@ -100,11 +112,13 @@ def main():
         return dict(yellowsPerMatch=float(0.6 * np.where(hm, x.HY, x.AY).mean() + 0.4 * lgy), redsPerMatch=float(0.6 * np.where(hm, x.HR, x.AR).mean() + 0.4 * lgr))
     for t in clubs:
         clubs[t]["squad"] = players.squad(t, pm, cum, pri, players.last_xi(ROOT / "tracking/fpl_xg.csv", t)); clubs[t].update(cardmeans(t))
+    tr, tr_avg = travel(clubs)
+    for t, v in tr.items(): clubs[t]["travel"] = v
     tg = sum(c["g"] for c in cum.values()); ta = sum(c["a"] for c in cum.values())
     pbf = REPORTS / "player_backtest.json"; pb = json.load(open(pbf)) if pbf.exists() else None
     bt = json.load(open(REPORTS / "backtest.json")); keep = ["prior", "mkt", "ratings", "logit", "gbm", "dc", "ens_nomkt"]
     stf = ROOT / "tracking/sim_track.json"
-    out = dict(simTrack=(json.loads(stf.read_text()) if stf.exists() else None), generated=dt.datetime.now().isoformat(timespec="minutes"), favourite=FAVOURITE, leagueColors=LEAGUE_COLORS, assumedColours=sorted(t for t, c in CLUB_COLORS.items() if c.get("src") != "wikipedia"), snapshotDate=snaps[-1].stem if snaps else None,
+    out = dict(travelAvg=tr_avg, simTrack=(json.loads(stf.read_text()) if stf.exists() else None), generated=dt.datetime.now().isoformat(timespec="minutes"), favourite=FAVOURITE, leagueColors=LEAGUE_COLORS, assumedColours=sorted(t for t, c in CLUB_COLORS.items() if c.get("src") != "wikipedia"), snapshotDate=snaps[-1].stem if snaps else None,
                fixtures=fixtures, dc=dict(rho=float(m["rho"]), homeAdv=float(m["home"]), xi=dc.XI, years=dc.YEARS), clubs=clubs, formations=formations,
                backtest=dict(n=bt["n"], seasons=bt["seasons"], models={k: bt["table"][k] for k in keep}, calibration=bt["calibration"], weights=bt["weights"]["nomkt"]),
                gameweeks=gws, seasons=seasons, sim=dict(minutes=(json.loads((DATA / "minutes.json").read_text()) if (DATA / "minutes.json").exists() else None), cover=(pb or {}).get("lineup_goal_share", 0.75), assisted=min(float(ta / tg), 0.80) if tg else 0.75), playerBacktest=pb, favouriteLowBlock=lowblock(FAVOURITE), favouriteMatchups=matchups(FAVOURITE), tagLabels={k: v[0] for k, v in TAGS.items()}, ablation=ab, bansRule=dict(target=inj[0]["ban_at"] if inj else None, nextGw=inj[0]["next_gw"] if inj else None), odd=None if nj is None else dict(n=nj["n_league"], tests=nj["league"]))
