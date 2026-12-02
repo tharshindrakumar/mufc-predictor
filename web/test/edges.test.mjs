@@ -2,31 +2,27 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { edges } from "../src/edges.js";
 
-const ctx = (rest, load) => ({ rest_all: rest, games_14d_all: load });
-const stale = { fixtures: [{ gw: 1, home: "A", away: "B", ctx: { home: ctx(11, 1), away: ctx(3, 1) }, edge: { home: { rest: 4, load: 2 }, away: { rest: 3, load: 2 } } }], clubs: {} };
-const data = { fixtures: [
-  { gw: 5, home: "A", away: "B", ctx: { home: ctx(7, 2), away: ctx(3, 2) } },
-  { gw: 5, home: "C", away: "D", ctx: { home: ctx(4, 3), away: ctx(4, 3) } },
-  { gw: 6, home: "E", away: "F", ctx: { home: ctx(9, 1), away: ctx(2, 5) } }] , clubs: {} };
+const ctx = (rest, load, eu = 0) => ({ rest_all: rest, games_14d_all: load, eu_next4: eu });
+const side = (rest, load, miles14 = 0, trip = 0) => ({ rest, load, miles14, trip });
+const fx = (gw, home, away, h, a, e) => ({ gw, home, away, ctx: { home: h, away: a }, edge: e });
 
-test("the biggest edge of the coming gameweek leads, and later gameweeks are ignored", () => {
-  const e = edges(data);
-  assert.equal(e[0].team, "A"); assert.ok(e.every((x) => x.gw === 5));
-  assert.ok(e.every((x, i) => i === 0 || e[i - 1].z >= x.z));
-  assert.equal(e.filter((x) => x.team === "C" || x.team === "D").length, 0);   // equal sides: no edge
+test("the stats add up: the side favoured on more counted stats leads, later gameweeks are ignored", () => {
+  const d = { fixtures: [
+    fx(5, "A", "B", ctx(7, 2), ctx(3, 3), { home: side(7, 2, 0, 0), away: side(3, 3, 300, 400) }),   // A: rest, load, recent, trip
+    fx(5, "C", "D", ctx(4, 3), ctx(4, 3), { home: side(4, 3), away: side(4, 3) }),                   // equal
+    fx(5, "E", "F", ctx(5, 2), ctx(2, 2), { home: side(5, 2), away: side(2, 2) }),                   // E: rest only
+    fx(6, "G", "H", ctx(9, 1), ctx(2, 5), { home: side(9, 1), away: side(2, 5) })] , clubs: {} };
+  const e = edges(d);
+  assert.ok(e.every((x) => x.gw === 5)); assert.equal(e[0].team, "A"); assert.ok(e[0].parts.length >= 3); assert.ok(e[0].score > e[1].score);
+  assert.equal(e.find((x) => x.home === "C").team, null);
 });
-test("each side shows only its biggest edge in a fixture", () => assert.equal(new Set(edges(data).map((x) => x.team + x.opp)).size, edges(data).length));
-
-test("a lagging results file cannot invent a rest edge: the fixture list's shorter rest wins", () => {
-  assert.equal(edges(stale).find((x) => x.kind === "rest").g, 1);   // 11 v 3 days in the results file, but 4 v 3 once the fixture list is used
+test("small gaps do not count, and a lagging results file cannot invent a rest gap", () => {
+  const small = { fixtures: [fx(1, "H", "V", ctx(4, 2), ctx(3, 2), { home: side(4, 2), away: side(3, 2, 40, 60) })], clubs: {} };
+  assert.equal(edges(small)[0].team, null);                                                           // 1 day, 40 miles, 60 miles: all below the minimums
+  const stale = { fixtures: [fx(1, "A", "B", ctx(11, 1), ctx(3, 1), { home: side(4, 2), away: side(3, 2) })], clubs: {} };
+  assert.equal(edges(stale)[0].team, null);                                                           // 11 v 3 days in the results file, but 4 v 3 from the fixture list
 });
-
-test("travel counts only the trip to this game and the last 14 days, not later fixtures", () => {
-  const d = { fixtures: [{ gw: 1, home: "H", away: "V", ctx: { home: ctx(4, 2), away: ctx(4, 2) }, edge: { home: { rest: 4, load: 2, miles14: 0, trip: 0 }, away: { rest: 4, load: 2, miles14: 100, trip: 500 } } }], clubs: { H: { travel: { total: 9000 } }, V: { travel: { total: 0 } } } };
-  const e = edges(d); assert.equal(e[0].team, "H"); assert.ok(["trip", "recent"].includes(e[0].kind)); assert.ok(e.every((x) => !/four away/.test(x.text)));
-});
-
-test("small gaps are flagged as not big enough for a headline", () => {
-  const d = { fixtures: [{ gw: 1, home: "H", away: "V", ctx: { home: ctx(4, 2), away: ctx(3, 2) }, edge: { home: { rest: 4, load: 2, miles14: 0, trip: 0 }, away: { rest: 3, load: 2, miles14: 0, trip: 40 } } }], clubs: {} };
-  assert.ok(edges(d).length > 0 && edges(d).every((x) => !x.big));   // 1 day, 40 miles: below the minimums
+test("a European match within four days favours the opponent, and parts say who and why", () => {
+  const d = { fixtures: [fx(1, "H", "V", ctx(4, 2, 1), ctx(4, 2, 0), { home: side(4, 2), away: side(4, 2) })], clubs: {} };
+  const e = edges(d)[0]; assert.equal(e.team, "V"); assert.match(e.parts[0].text, /H have a European match/);
 });

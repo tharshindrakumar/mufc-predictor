@@ -457,19 +457,23 @@ export function SimTrack({ data, cls = "" }) {
   );
 }
 
-/* League page headlines: the biggest context edges of the coming gameweek (rest, fixture load, away travel). */
+/* League page headline: the fixture whose schedule favours one side most, from five context stats combined (src/edges.js). */
 export function Edges({ data, cls = "" }) {
-  const e = edges(data); if (!e.length) return null; const big = e.filter((r) => r.big), top = big[0], more = big.slice(1, 5), gw = e[0].gw;
+  const e = edges(data); if (!e.length) return null; const gw = e[0].gw, top = e[0].team ? e[0] : null, more = e.filter((r) => r.team).slice(1, 4);
+  const why = (r) => r.parts.map((p) => p.text).join("; ");
   return (
     <section id="edges" aria-labelledby="edges-h" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
-      <h2 id="edges-h" className="f-n text-xs uppercase tracking-wide" style={{ color: mixFg(75) }}>Gameweek {gw}: biggest context gap</h2>
+      <h2 id="edges-h" className="f-n text-xs uppercase tracking-wide" style={{ color: mixFg(75) }}>Gameweek {gw}: most favourable schedule</h2>
       {top ? (<>
-        <p className="f-d text-2xl md:text-3xl font-extrabold leading-tight mt-1">{top.text}.</p>
-        <p className="text-sm mt-1">{top.team} v {top.opp}.</p>
-        {more.length > 0 && <ul className="mt-4 space-y-1 text-sm">{more.map((r) => <li key={r.team + r.opp}><b>{r.team}</b> v {r.opp}: {r.text}.</li>)}</ul>}
-      </>) : <p className="f-d text-xl md:text-2xl font-extrabold leading-tight mt-1">A quiet week: no side has a meaningful rest, fixture-load or travel gap. Largest small gap: {e[0].text}.</p>}
-      <p className="text-xs mt-4" style={{ color: mixFg(75) }}>A gap in the schedule, not a prediction. When tested, rest, congestion and travel did not reliably predict results, so a gap here is not shown to change who wins.</p>
-      <Limits items={["Only four kinds of gap are compared: days of rest, games in the last 14 days, away miles travelled in the last 14 days and the trip to this game. Later fixtures are not counted, because they do not affect this week. European and cup trips, injuries, form and tactics are not included.","A gap needs to be at least 2 days of rest, 2 games, or 150 miles to be headlined. Gaps are ranked against this week's other fixtures, so the biggest one is only the biggest of this week.","None of these has been shown to change results: the odd-factor tests found nothing that survives correction."]} />
+        <p className="f-d text-2xl md:text-3xl font-extrabold leading-tight mt-1">{top.team} v {top.opp}: the schedule favours {top.team}.</p>
+        <p className="text-base mt-2">{top.parts.length} of 5 context stats point their way: {why(top)}.</p>
+        {more.length > 0 && <ul className="mt-4 space-y-1 text-sm">{more.map((r) => <li key={r.home}><b>{r.team}</b> v {r.opp}: {why(r)}.</li>)}</ul>}
+      </>) : <p className="f-d text-xl md:text-2xl font-extrabold leading-tight mt-1">A quiet week: no match has a meaningful gap in rest, fixture load or travel.</p>}
+      <p className="text-xs mt-4" style={{ color: mixFg(75) }}>A gap in the schedule, not a prediction. Team quality is left out, because the forecast already has it. When tested, rest, congestion and travel did not reliably predict results.</p>
+      <details className="mt-3"><summary className="f-n text-xs cursor-pointer min-h-10 flex items-center">Every match this week (table)</summary>
+        <div className="overflow-x-auto"><table className="f-n text-xs w-full"><thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Match</th><th scope="col" className="text-left font-normal">Schedule favours</th><th scope="col" className="text-left font-normal">Why</th></tr></thead>
+          <tbody>{e.map((r) => <tr key={r.home} style={{ borderTop: `1px solid ${mixFg(25)}` }}><th scope="row" className="text-left font-normal py-1 pr-2">{r.home} v {r.away}</th><td className="pr-2">{r.team || "neither"}</td><td>{r.team ? why(r) : "no gap big enough"}</td></tr>)}</tbody></table></div></details>
+      <Limits items={["Five stats are combined: days of rest, games in the last 14 days, away miles travelled in the last 14 days, the trip to this game and a European match within 4 days. Later fixtures are not counted, because they do not affect this week.","A stat counts only if its gap is at least 2 days, 2 games, 150 miles or one European match. Each counted gap is scaled against this week's other fixtures, then they are added up, so the order is only meaningful within a week.","Team quality, injuries, form, tactics and European or cup travel are not included. None of these stats has been shown to change results: the odd-factor tests found nothing that survives correction."]} />
     </section>
   );
 }
