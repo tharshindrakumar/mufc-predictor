@@ -11,7 +11,7 @@ const ZERO = { adv: 0, def: 0, own: 0, opp: 0 };
 export function Limits({ items }) {
   return (
     <details className="mt-4 text-sm">
-      <summary className="f-n text-xs cursor-pointer min-h-10 flex items-center">Limits of this feature</summary>
+      <summary className="f-n text-sm cursor-pointer min-h-10 flex items-center">Limits of this feature</summary>
       <ul className="list-disc pl-5 space-y-1 mt-1">{items.map((t) => <li key={t}>{t}</li>)}</ul>
     </details>
   );
@@ -43,7 +43,7 @@ function Slider({ id, label, hint, value, min, max, step, fmt, onChange }) {
         <output htmlFor={id} className="f-n text-sm font-bold">{fmt(value)}</output>
       </div>
       <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} />
-      <p className="text-xs mt-1" style={{ color: mixFg(70) }}>{hint}</p>
+      <p className="text-sm mt-1" style={{ color: mixFg(70) }}>{hint}</p>
     </div>
   );
 }
@@ -55,7 +55,7 @@ export function Sandbox({ sc, cls = "" }) {
     <div id="sandbox" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
         <h2 className="f-d text-2xl md:text-3xl">Prediction sandbox</h2>
-        <p className="f-n text-xs">{focus} {focus === f.home ? "v" : "at"} {opp}, GW{f.gw ?? "?"}, {f.date}</p>
+        <p className="f-n text-sm">{focus} {focus === f.home ? "v" : "at"} {opp}, GW{f.gw ?? "?"}, {f.date}</p>
       </div>
       <div className="grid md:grid-cols-2 gap-8">
         <div>
@@ -64,23 +64,23 @@ export function Sandbox({ sc, cls = "" }) {
           <Slider id="own" label={`${focus}: usual starters missing`} hint={`Each one lowers ${focus}'s goal difference by about 0.08 goals, measured over 1,675 matches. Feed: ${data.clubs[focus]?.missingStarters ?? "n/a"} of the last XI flagged unavailable.`} value={s.own} min={0} max={5} step={1} fmt={(v) => String(v)} onChange={(v) => set("own", v)} />
           <Slider id="oppmiss" label={`${opp}: usual starters missing`} hint={`Same effect for the opponent. Feed: ${data.clubs[opp]?.missingStarters ?? "n/a"} of the last XI flagged unavailable.`} value={s.opp} min={0} max={5} step={1} fmt={(v) => String(v)} onChange={(v) => set("opp", v)} />
           {data.snapshotDate && (
-            <div className="text-xs mb-4" style={{ color: mixFg(80) }}>
-              <p className="font-semibold">Public availability feed, {data.snapshotDate}</p>
+            <details className="text-sm mb-4" style={{ color: mixFg(80) }}>
+              <summary className="font-semibold cursor-pointer min-h-10 flex items-center">Injuries, bans and last match (public feed, {data.snapshotDate})</summary>
               {[[focus, av], [opp, avOpp]].map(([t, L]) => <p key={t}>{t}: {L.length ? L.map((x) => `${x.player} (${x.status === "i" ? "injured" : x.status === "s" ? "suspended" : "doubt"}${x.chance != null ? `, ${x.chance}%` : ""})`).join(", ") : "no flagged players"}</p>)}
               {[[focus, cardsA], [opp, cardsB]].some(([, L]) => L.length) && <p>One booking from a ban ({data.bansRule?.target} yellows{data.bansRule?.nextGw && data.bansRule.nextGw <= 19 ? " before GW19" : ""}): {[[focus, cardsA], [opp, cardsB]].filter(([, L]) => L.length).map(([t, L]) => `${t}: ${L.map((x) => `${x.player} (${x.yellows})`).join(", ")}`).join("; ")}. A booking would rule the player out of the following game.</p>}
               {lm && <p>Last match, GW{lm.gw}: {lm.home} {lm.score[0]}-{lm.score[1]} {lm.away}{lm.xg[0] != null ? `, xG ${lm.xg[0].toFixed(2)} v ${lm.xg[1].toFixed(2)}` : ""}. {focus} XI: {lm.xi.join(", ")}.</p>}
               <p style={{ color: mixFg(60) }}>Reference only: the fitted forecast does not use injuries or lineups. The missing-starter sliders apply the measured average effect.</p>
-            </div>
+            </details>
           )}
-          <button onClick={reset} className="f-n text-xs border border-[var(--s-line)] px-3 py-2 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">Reset to fitted baseline</button>
+          <button onClick={reset} className="f-n text-sm border border-[var(--s-line)] px-3 py-2 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">Reset to fitted baseline</button>
         </div>
         <div aria-live="polite" aria-atomic="true">
-          <p className="text-xs mb-1" style={{ color: mixFg(70) }}>Win / draw / loss, {focus}</p>
+          <p className="text-sm mb-1" style={{ color: mixFg(70) }}>Win / draw / loss, {focus}</p>
           <p className="f-n text-2xl md:text-4xl font-bold leading-tight">{pct(w)} / {pct(d)} / {pct(l)}</p>
           <div className="my-4"><WDLBar p={res.mu} h="h-6" /></div>
           <p className="f-n text-lg font-semibold">xG: {res.muXG.toFixed(2)} vs {res.oppXG.toFixed(2)}</p>
           <Outcomes sc={sc} />
-          <p className="f-n text-xs mt-3" style={{ color: mixFg(70) }}>
+          <p className="f-n text-sm mt-3" style={{ color: mixFg(70) }}>
             Fitted baseline win {pct(baseline.mu[0])}. Scenario {dw >= 0 ? "+" : ""}{dw.toFixed(1)} pp.<br />
             Exact from the Dixon-Coles component; the tracked ensemble in the gameweek table differs slightly.
           </p>
@@ -95,7 +95,7 @@ export function Sandbox({ sc, cls = "" }) {
 const Card = ({ title, sub, cls, children }) => (
   <article className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 ${cls}`}>
     <h3 className="f-d text-lg">{title}</h3>
-    <p className="text-xs mb-4" style={{ color: mixFg(70) }}>{sub}</p>
+    <p className="text-sm mb-4" style={{ color: mixFg(70) }}>{sub}</p>
     {children}
   </article>
 );
@@ -105,7 +105,7 @@ function Matrix({ sc }) {
   let best = [0, 0]; G.forEach((r, i) => r.forEach((v, j) => { if (v > G[best[0]][best[1]]) best = [i, j]; }));
   const ab = (t) => t.slice(0, 3).toUpperCase();
   return (
-    <div className="f-n text-xs">
+    <div className="f-n text-sm">
       <table className="w-full text-center border-collapse" aria-label="Scoreline probabilities in percent: rows are home goals, columns are away goals">
         <thead><tr>
           <th scope="col" className="text-left font-normal py-1" style={{ color: mixFg(75) }}>{ab(f.home)}\{ab(f.away)}</th>
@@ -133,11 +133,11 @@ function Monte({ sc }) {
   const get = (k) => (sim.gd[mh ? k : -k] || 0) / sim.n, vals = K.map(get), mx = Math.max(...vals), winMC = mh ? sim.wdl[0] : sim.wdl[2];
   const se = Math.sqrt((winMC * (1 - winMC)) / sim.n);
   return (
-    <div className="f-n text-xs">
+    <div className="f-n text-sm">
       <div className="flex items-end gap-1 h-28" role="img" aria-label="Distribution of goal difference over 10,000 simulated matches">
         {vals.map((v, i) => (
           <div key={i} className="flex-1 flex flex-col justify-end items-center h-full">
-            <span className="text-xs">{(v * 100).toFixed(0)}</span>
+            <span className="text-sm">{(v * 100).toFixed(0)}</span>
             <div style={{ height: `${(v / mx) * 85}%`, background: K[i] > 0 ? "var(--s-accent)" : K[i] === 0 ? mixFg(40) : mixFg(85) }} className="w-full" />
           </div>
         ))}
@@ -152,7 +152,7 @@ function Monte({ sc }) {
 function Metrics({ data }) {
   const m = data.backtest.models, rows = [["Our ensemble, no odds", m.ens_nomkt], ["Bookmaker odds", m.mkt], ["Always guess the average", m.prior]], c = data.backtest.calibration;
   return (
-    <div className="f-n text-xs">
+    <div className="f-n text-sm">
       <table className="w-full text-left" aria-label="Backtest log-loss, Brier score and accuracy by model">
         <thead><tr style={{ color: mixFg(70) }}><th className="pb-1 font-normal">Model</th><th className="font-normal text-right">Brier</th><th className="font-normal text-right">Log-loss</th></tr></thead>
         <tbody>{rows.map(([n, v], i) => (
@@ -194,23 +194,23 @@ export function Gameweeks({ data, cls = "", focus = null }) {
         <h2 className="f-d text-2xl md:text-3xl">Every match, gameweek by gameweek</h2>
         <div className="flex gap-1 flex-wrap" role="group" aria-label="Gameweek">
           {gws.map((g) => (
-            <button key={g.gw} aria-pressed={g.gw === cur.gw} onClick={() => setSel(g.gw)} className={`f-n text-xs px-3 py-2 min-h-9 border border-[var(--s-line)] ${g.gw === cur.gw ? "bg-[var(--s-fg)] text-[var(--s-bg)] font-bold" : ""}`}>GW{g.gw}</button>
+            <button key={g.gw} aria-pressed={g.gw === cur.gw} onClick={() => setSel(g.gw)} className={`f-n text-sm px-3 py-2 min-h-9 border border-[var(--s-line)] ${g.gw === cur.gw ? "bg-[var(--s-fg)] text-[var(--s-bg)] font-bold" : ""}`}>GW{g.gw}</button>
           ))}
         </div>
       </div>
-      <p className="text-xs mb-4" style={{ color: mixFg(70) }}>Model probabilities saved before kickoff (no bookmaker odds used). {settled.length ? `${hit} of ${settled.length} played matches called correctly by the top pick.` : "Results appear after full time."}</p>
+      <p className="text-sm mb-4" style={{ color: mixFg(70) }}>Model probabilities saved before kickoff (no bookmaker odds used). {settled.length ? `${hit} of ${settled.length} played matches called correctly by the top pick.` : "Results appear after full time."}</p>
       <div className="grid gap-1.5">
         {cur.matches.map((m) => (
           <div key={m.home + m.away} className={`grid grid-cols-[1fr_auto_1fr] md:grid-cols-[1fr_2fr_1fr_auto] items-center gap-x-3 gap-y-1 py-2 px-2 ${focus && (m.home === focus || m.away === focus) ? "outline outline-2 outline-[var(--s-line)]" : "border-b"}`} style={{ borderColor: mixFg(25) }}>
             <span className="text-right font-semibold text-sm">{m.home}</span>
             <div className="col-span-3 md:col-span-1 order-last md:order-none"><WDLBar p={m.p} h="h-3.5" />{m.market && <div className="mt-1" title="Bookmakers (margin removed)"><WDLBar p={m.market} h="h-1.5" /></div>}</div>
             <span className="font-semibold text-sm">{m.away}</span>
-            <span className="f-n text-xs text-right min-w-24 hidden md:block" style={{ color: mixFg(85) }}>{m.score ? `${m.score[0]}-${m.score[1]}` : m.date.slice(5)}<br />{pct(m.p[0], 0)} / {pct(m.p[1], 0)} / {pct(m.p[2], 0)}</span>
-            <span className="f-n text-xs md:hidden col-span-3" style={{ color: mixFg(70) }}>{m.date} {m.score ? `| result ${m.score[0]}-${m.score[1]}` : ""} | {pct(m.p[0], 0)} / {pct(m.p[1], 0)} / {pct(m.p[2], 0)}</span>
+            <span className="f-n text-sm text-right min-w-24 hidden md:block" style={{ color: mixFg(85) }}>{m.score ? `${m.score[0]}-${m.score[1]}` : m.date.slice(5)}<br />{pct(m.p[0], 0)} / {pct(m.p[1], 0)} / {pct(m.p[2], 0)}</span>
+            <span className="f-n text-sm md:hidden col-span-3" style={{ color: mixFg(70) }}>{m.date} {m.score ? `| result ${m.score[0]}-${m.score[1]}` : ""} | {pct(m.p[0], 0)} / {pct(m.p[1], 0)} / {pct(m.p[2], 0)}</span>
           </div>
         ))}
       </div>
-      <p className="f-n text-xs mt-3" style={{ color: mixFg(70) }}>Thick bar: model (home win, draw, away win; home win in the accent colour). Thin bar: bookmakers, when their odds are available.</p>
+      <p className="f-n text-sm mt-3" style={{ color: mixFg(70) }}>Thick bar: model (home win, draw, away win; home win in the accent colour). Thin bar: bookmakers, when their odds are available.</p>
       <SeasonRecord data={data} />
       <Limits items={["Predictions are frozen before kickoff and settled against Pinnacle odds (Bet365 if missing) from a free results file that can lag by a few days.", "The live record is small: treat it as noise until about 60 matches. The model is not changed mid-season.", "Only the Dixon-Coles part is rebuilt in your browser; the tracked ensemble in the table can differ slightly."]} />
     </section>
@@ -222,13 +222,13 @@ function SeasonRecord({ data }) {
   const S = data.seasons || [], [i, setI] = useState(0);
   if (!S.length) return null;
   const s = S[i] || S[0], gap = s.settled ? s.model.ll - s.market.ll : 0;
-  const Tile = ({ k, v, sub }) => <div className="p-3" style={{ border: `1px solid ${mixFg(35)}` }}><p className="text-xs" style={{ color: mixFg(70) }}>{k}</p><p className="f-n text-2xl font-bold">{v}</p><p className="text-xs" style={{ color: mixFg(70) }}>{sub}</p></div>;
+  const Tile = ({ k, v, sub }) => <div className="p-3" style={{ border: `1px solid ${mixFg(35)}` }}><p className="text-sm" style={{ color: mixFg(70) }}>{k}</p><p className="f-n text-2xl font-bold">{v}</p><p className="text-sm" style={{ color: mixFg(70) }}>{sub}</p></div>;
   return (
     <div className="mt-8 pt-6" style={{ borderTop: `1px solid ${mixFg(30)}` }}>
       <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
         <h3 className="f-d text-xl">Model v bookmaker, season by season</h3>
         <div className="flex gap-1 flex-wrap" role="group" aria-label="Season">
-          {S.map((x, k) => <button key={x.label} aria-pressed={k === i} onClick={() => setI(k)} className={`f-n text-xs px-3 py-2 min-h-9 border border-[var(--s-line)] ${k === i ? "bg-[var(--s-fg)] text-[var(--s-bg)] font-bold" : ""}`}>{x.label} {x.current ? "live" : "history"}</button>)}
+          {S.map((x, k) => <button key={x.label} aria-pressed={k === i} onClick={() => setI(k)} className={`f-n text-sm px-3 py-2 min-h-9 border border-[var(--s-line)] ${k === i ? "bg-[var(--s-fg)] text-[var(--s-bg)] font-bold" : ""}`}>{x.label} {x.current ? "live" : "history"}</button>)}
         </div>
       </div>
       {!s.settled ? <p className="text-sm">No matches scored yet. {s.logged} predictions are saved before kickoff and get scored after full time.</p> : (
@@ -239,11 +239,11 @@ function SeasonRecord({ data }) {
             <Tile k={gap < 0 ? "Model ahead by" : "Bookmakers ahead by"} v={Math.abs(gap).toFixed(3)} sub="log-loss, lower is better" />
             <Tile k="Closer match by match" v={`${s.closer} / ${s.settled}`} sub="matches where the model's probability for the result was higher" />
           </div>
-          <div className="tscroll overflow-x-auto mt-3"><table className="f-n text-xs w-full"><thead><tr style={{ color: mixFg(70) }}><th className="text-left font-normal py-1">Gameweek</th><th className="text-right font-normal">Matches</th><th className="text-right font-normal">Model</th><th className="text-right font-normal">Bookmakers</th><th className="text-right font-normal">Closer</th></tr></thead>
+          <div className="tscroll overflow-x-auto mt-3"><table className="f-n text-sm w-full"><thead><tr style={{ color: mixFg(70) }}><th className="text-left font-normal py-1">Gameweek</th><th className="text-right font-normal">Matches</th><th className="text-right font-normal">Model</th><th className="text-right font-normal">Bookmakers</th><th className="text-right font-normal">Closer</th></tr></thead>
             <tbody>{s.weeks.map((w) => <tr key={w.gw} style={{ borderTop: `1px solid ${mixFg(25)}` }}><td className="py-1">GW{w.gw}</td><td className="text-right">{w.n}</td><td className="text-right">{w.model.toFixed(3)}</td><td className="text-right">{w.market.toFixed(3)}</td><td className="text-right">{w.model < w.market ? "Model" : "Bookmakers"}</td></tr>)}</tbody></table></div>
         </>
       )}
-      <p className="f-n text-xs mt-3" style={{ color: mixFg(70) }}>Bookmaker line is Pinnacle (else Bet365) odds from the results file. {s.current ? "Season in progress: treat as noise until about 60 matches." : "Season complete, kept as history."}</p>
+      <p className="f-n text-sm mt-3" style={{ color: mixFg(70) }}>Bookmaker line is Pinnacle (else Bet365) odds from the results file. {s.current ? "Season in progress: treat as noise until about 60 matches." : "Season complete, kept as history."}</p>
     </div>
   );
 }
@@ -268,13 +268,13 @@ export function OddFactors({ data, cls = "" }) {
       <h2 className="f-d text-2xl md:text-3xl">Odd factors (just for fun)</h2>
       <p className="text-sm mb-1" style={{ color: mixFg(80) }}>Do things like weather, rest or a blockbuster game launch change results beyond what bookmakers already expected? {k} ideas tested on {data.odd.n.toLocaleString()} league matches.</p>
       <p className="text-sm mb-4"><b>{ok} survive</b> the multiple-testing correction.{g ? ` The game-release window (the "GTA effect") is worth ${g["effect(pts or rho)"] > 0 ? "+" : ""}${g["effect(pts or rho)"].toFixed(2)} points a match, p = ${g.p.toFixed(2)}: nothing there yet.` : ""}</p>
-      <p className="text-xs mb-3 flex gap-4 flex-wrap" style={{ color: mixFg(80) }}><span>Thin line: raw p = 0.05</span><span>Thick line: corrected threshold</span><span>Longer bar = stronger evidence</span></p>
+      <p className="text-sm mb-3 flex gap-4 flex-wrap" style={{ color: mixFg(80) }}><span>Thin line: raw p = 0.05</span><span>Thick line: corrected threshold</span><span>Longer bar = stronger evidence</span></p>
       <div className="grid gap-2">{rows.map((r) => (
         <div key={r.variable} className="grid grid-cols-[150px_1fr] md:grid-cols-[250px_1fr] items-center gap-3 text-sm" title={`${nm(r.variable)}: effect ${r["effect(pts or rho)"].toFixed(3)}, p = ${r.p.toFixed(3)}, corrected p = ${r.p_bonferroni.toFixed(2)}`}>
           <span className={r.variable === "game_window" ? "font-bold" : ""}>{nm(r.variable)}</span>
           <span className="relative h-3.5 flex items-center"><i className="block h-full" style={{ width: `${X(r.p)}%`, background: "var(--s-accent)" }} /><u className="absolute -top-1 -bottom-1 w-0 border-l" style={{ left: `${X(0.05)}%`, borderColor: mixFg(70) }} /><s className="absolute -top-1 -bottom-1 w-0 border-l-2" style={{ left: `${X(thr)}%`, borderColor: "var(--s-fg)" }} /></span>
         </div>))}</div>
-      <p className="text-xs mt-4" style={{ color: mixFg(75) }}>Treat a single raw p-value as a lead, not a finding: with {k} tests, about {(0.05 * k).toFixed(0)} will look significant by chance.</p>
+      <p className="text-sm mt-4" style={{ color: mixFg(75) }}>Treat a single raw p-value as a lead, not a finding: with {k} tests, about {(0.05 * k).toFixed(0)} will look significant by chance.</p>
       <Limits items={["Each test compares results with what the bookmakers expected, then corrects for running many tests at once. Most effects are tiny and none survive that correction.", "A pattern here is a correlation, not a cause, and these factors are for fun: none improved the forecast model."]} />
     </section>
   );
@@ -294,7 +294,7 @@ function ContextTable({ sc }) {
     ["Tactical tags, last 10 matches", tagText(home ? c.tags?.home : c.tags?.away), tagText(home ? c.tags?.away : c.tags?.home)], ["Unbeaten / winless run", `${n(A.unbeaten)} / ${n(A.winless)}`, `${n(B.unbeaten)} / ${n(B.winless)}`],
     ["Looking ahead: travel over the next 4 away games (one way, miles; not an edge this week)", trip(data.clubs[focus]), trip(data.clubs[opp])]];
   return (
-    <div className="mt-6 overflow-x-auto"><table className="f-n text-xs w-full" aria-label="Context for this fixture">
+    <div className="mt-6 overflow-x-auto"><table className="f-n text-sm w-full" aria-label="Context for this fixture">
       <caption className="text-left font-semibold mb-1">Context for this fixture <span className="font-normal" style={{ color: mixFg(75) }}>(tested, not used by the forecast)</span></caption>
       <thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Factor</th><th scope="col" className="text-left font-normal">{focus}</th><th scope="col" className="text-left font-normal">{opp}</th></tr></thead>
       <tbody>{rows.map(([k, a, b]) => <tr key={k} style={{ borderTop: `1px solid ${mixFg(25)}` }}><th scope="row" className="text-left font-normal py-1 pr-3">{k}</th><td className="pr-3">{a}</td><td>{b}</td></tr>)}</tbody></table></div>
@@ -309,7 +309,7 @@ export function Ablation({ data, cls = "" }) {
     <section id="ablation" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
       <h2 className="f-d text-2xl md:text-3xl">Did the new ideas improve the forecasts?</h2>
       <p className="text-sm mb-4" style={{ color: mixFg(80) }}>Each group was added to the model and tested on {a.logit.n.toLocaleString()} unseen matches. A negative number would mean better forecasts (log-loss change, plus or minus one standard error).</p>
-      <div className="overflow-x-auto"><table className="f-n text-xs w-full" aria-label="Effect of adding each group of inputs on forecast error">
+      <div className="overflow-x-auto"><table className="f-n text-sm w-full" aria-label="Effect of adding each group of inputs on forecast error">
         <thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Group</th><th scope="col" className="text-right font-normal">Extra inputs</th><th scope="col" className="text-right font-normal">Logistic</th><th scope="col" className="text-right font-normal">Boosting</th></tr></thead>
         <tbody>{Object.entries(a.groups).map(([k, v]) => <tr key={k} style={{ borderTop: `1px solid ${mixFg(25)}` }}><th scope="row" className="text-left font-normal py-1.5 pr-3">{names[k] || k}</th><td className="text-right">{v.n_inputs}</td>
           <td className="text-right">{v.logit.diff >= 0 ? "+" : ""}{v.logit.diff.toFixed(4)} ± {v.logit.se.toFixed(4)}</td><td className="text-right">{v.gbm.diff >= 0 ? "+" : ""}{v.gbm.diff.toFixed(4)} ± {v.gbm.se.toFixed(4)}</td></tr>)}
@@ -329,7 +329,7 @@ export function Matchups({ data, sc, cls = "" }) {
     <section id="matchups" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
       <h2 className="f-d text-2xl md:text-3xl">How do {M.team} do against each style?</h2>
       <p className="text-sm mb-4" style={{ color: mixFg(80) }}>Each opponent carries any number of style tags from its last 10 matches (football-data has no possession or passing data, so these are shot, goal, corner and card based). The gap compares points won with what the bookmakers expected.</p>
-      <div className="overflow-x-auto"><table className="f-n text-xs w-full" aria-label="Record against each opponent style">
+      <div className="overflow-x-auto"><table className="f-n text-sm w-full" aria-label="Record against each opponent style">
         <thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Opponent style</th><th scope="col" className="text-right font-normal">Matches</th><th scope="col" className="text-right font-normal">Win / draw / loss</th><th scope="col" className="text-right font-normal">Points</th><th scope="col" className="text-right font-normal">Expected</th><th scope="col" className="text-right font-normal">Gap</th><th scope="col" className="text-left font-normal pl-3">This match</th></tr></thead>
         <tbody>{rows.map((r) => <tr key={r.tag} style={{ borderTop: `1px solid ${mixFg(25)}` }} className={oppTags.includes(r.tag) ? "font-bold" : ""}><th scope="row" className="text-left font-normal py-1.5 pr-3">{r.label}</th><td className="text-right">{r.n}</td><td className="text-right">{pc(r.w)} / {pc(r.d)} / {pc(r.l)}</td><td className="text-right">{r.pts.toFixed(2)}</td><td className="text-right">{r.exp.toFixed(2)}</td><td className="text-right">{gap(r) > 0 ? "+" : ""}{gap(r).toFixed(2)}</td><td className="pl-3">{oppTags.includes(r.tag) ? "Opponent has this tag" : ""}</td></tr>)}</tbody></table></div>
       <p className="text-sm mt-3"><b>Verdict:</b> no style stands out. The biggest shortfall is {worst.label.toLowerCase()} ({gap(worst).toFixed(2)} points a match) and the biggest overperformance is {best.label.toLowerCase()} (+{gap(best).toFixed(2)}); every gap is under {(Math.ceil(big * 10) / 10).toFixed(1)} points. With {rows.length} styles, differences this small are what chance produces, and the earlier "struggles against low blocks" idea (the Deep block row) does not show up.</p>
@@ -352,7 +352,7 @@ function Timeline({ game, home, away }) {
     return out.sort((x, y) => x.mins[0] - y.mins[0]);
   };
   const entry = (r, i, side) => (<li key={i} className={side ? "text-right" : "text-left"}><span className="text-base">{r.player} <span className="font-semibold">{r.mins.map((m) => `${m}'`).join(", ")}</span></span>
-    {r.type === "goal" && <span className="block text-xs" style={{ color: mixFg(75) }}>assist: {[...new Set(r.assists.map((x) => x[0]))].map((n) => `${n} ${r.assists.filter((x) => x[0] === n).map((x) => `${x[1]}'`).join(", ")}`).join("; ")}</span>}</li>);
+    {r.type === "goal" && <span className="block text-sm" style={{ color: mixFg(75) }}>assist: {[...new Set(r.assists.map((x) => x[0]))].map((n) => `${n} ${r.assists.filter((x) => x[0] === n).map((x) => `${x[1]}'`).join(", ")}`).join("; ")}</span>}</li>);
   const section = (types, icon, empty) => { const L = group(0, types), R = group(1, types); return (
     <div className="grid grid-cols-[1fr_2rem_1fr] gap-2 py-3 border-t" style={{ borderColor: mixFg(25) }}>
       <ol className="space-y-2">{L.map((r, i) => entry(r, i, 0))}</ol>
@@ -387,10 +387,10 @@ export function MatchSim({ sc, cls = "" }) {
     <section id="matchsim" aria-labelledby="matchsim-h" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
       <h2 id="matchsim-h" className="f-d text-2xl md:text-3xl">Simulated match: scorers, assists and cards</h2>
       <p className="text-sm mb-1" style={{ color: mixFg(80) }}>A simulation, not a prediction. The scoreline comes from the model above (and follows the sliders). Scorers, assists and cards are then allocated from each player's season rates in the public FPL data, using an assumed lineup (each club's last XI minus injured or suspended players). About {pc(data.sim.cover)} of goals come from that XI; the rest go to substitutes or unexpected starters. Goal and card minutes follow the league-wide timing of real events when available, otherwise they are generic.</p>
-      {bt && <p className="text-xs mb-4" style={{ color: mixFg(75) }}>Backtest, GW {bt.gameweeks[0]} to {bt.gameweeks.at(-1)}, {bt.player_matches.toLocaleString()} player-matches ({bt.goals} goals): scorer probabilities beat an even split across the lineup by {(skill * 100).toFixed(1)}% on Brier score ({bt.scorer.brier.toFixed(4)} v {bt.scorer.brier_base.toFixed(4)}), and averaged {pc(bt.scorer.mean_pred)} against {pc(bt.scorer.mean_actual)} actual. Card rates use position averages: individual card history did not beat them.</p>}
+      {bt && <p className="text-sm mb-4" style={{ color: mixFg(75) }}>Backtest, GW {bt.gameweeks[0]} to {bt.gameweeks.at(-1)}, {bt.player_matches.toLocaleString()} player-matches ({bt.goals} goals): scorer probabilities beat an even split across the lineup by {(skill * 100).toFixed(1)}% on Brier score ({bt.scorer.brier.toFixed(4)} v {bt.scorer.brier_base.toFixed(4)}), and averaged {pc(bt.scorer.mean_pred)} against {pc(bt.scorer.mean_actual)} actual. Card rates use position averages: individual card history did not beat them.</p>}
       <div className="grid gap-10 max-w-3xl">
         <div>
-          <h3 className="f-d text-xl mb-2">The average game <span className="f-n text-xs font-normal" style={{ color: mixFg(75) }}>(likeliest score and likeliest players)</span></h3>
+          <h3 className="f-d text-xl mb-2">The average game <span className="f-n text-sm font-normal" style={{ color: mixFg(75) }}>(likeliest score and likeliest players)</span></h3>
           <Timeline game={avg} home={fx.home} away={fx.away} />
           <p className="text-sm mt-3" style={{ color: mixFg(85) }}>Chance of exactly this score: <b>{pctFine(avgP.pScore)}</b> (1 in {Math.round(1 / avgP.pScore).toLocaleString()}). Chance of exactly this game, with these scorers, assisters and cards in this order: <b>1 in {Math.round(1 / avgP.pGame).toLocaleString()}</b>. Minutes are not counted.</p>
           <p className="text-sm mt-2" style={{ color: mixFg(85) }}>Likeliest result: <b>{top[1]}</b> ({pc(Math.max(ph, pd, pa))}). This score is the likeliest inside that result{best.k === "d" && Math.abs(ph - pa) < 0.05 ? ", and a near-even match shows its likeliest draw" : ""}.</p>
@@ -399,7 +399,7 @@ export function MatchSim({ sc, cls = "" }) {
             <summary className="f-n text-sm cursor-pointer min-h-10 flex items-center">All percentages and cards (table)</summary>
             <p className="text-sm my-2">Expected goals {res.lh.toFixed(2)} v {res.la.toFixed(2)}. About {pc(Math.max(agg.teams[0].unassisted, agg.teams[1].unassisted) || 0)} of goals have no assist. Chance of a red card: {pc(agg.redGame)}.</p>
             {teams.map(([name, t]) => (
-              <div key={name} className="overflow-x-auto mb-3"><table className="f-n text-xs w-full" aria-label={`${name}: most likely scorers, assisters and bookings`}>
+              <div key={name} className="overflow-x-auto mb-3"><table className="f-n text-sm w-full" aria-label={`${name}: most likely scorers, assisters and bookings`}>
                 <caption className="text-left font-semibold mb-1">{name} <span className="font-normal" style={{ color: mixFg(75) }}>(expected yellows {t.yellows.toFixed(1)})</span></caption>
                 <thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Player</th><th scope="col" className="text-right font-normal">Scores</th><th scope="col" className="text-right font-normal">Assists</th><th scope="col" className="text-right font-normal">Booked</th></tr></thead>
                 <tbody>{[...t.players].sort((a, b) => b.goal - a.goal).slice(0, 8).map((pl) => <tr key={pl.name} style={{ borderTop: `1px solid ${mixFg(25)}` }}><th scope="row" className="text-left font-normal py-1 pr-2">{pl.name} <span style={{ color: mixFg(70) }}>{pl.pos}{pl.role === "sub" ? ", sub" : ""}</span></th><td className="text-right">{pc(pl.goal)}</td><td className="text-right">{pc(pl.assist)}</td><td className="text-right">{pc(pl.yellow)}</td></tr>)}</tbody></table></div>
@@ -410,8 +410,8 @@ export function MatchSim({ sc, cls = "" }) {
           <h3 className="f-d text-xl mb-2">{game ? "One simulated game" : "See one possible game"}</h3>
           {game ? (<><Timeline game={game} home={fx.home} away={fx.away} /><p className="text-sm mt-3" style={{ color: mixFg(85) }}>Chance of exactly this score: <b>{pctFine(game.pScore)}</b> (1 in {Math.round(1 / game.pScore).toLocaleString()}). Chance of exactly this game, with these scorers, assisters and cards in this order: <b>1 in {Math.round(1 / game.pGame).toLocaleString()}</b>. Minutes are not counted.</p></>) : <p className="text-sm mb-3">One random game drawn from the same model. Any single game is just one draw: the average above is the real output.</p>}
           <div className="flex flex-wrap gap-2 mt-3">
-            <button onClick={() => setSeed((s) => s + 1)} className="f-n text-xs border border-[var(--s-line)] px-4 py-2 min-h-10 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">{game ? "Simulate another game" : "Simulate one game"}</button>
-            {game && <button onClick={() => setSeed(0)} className="f-n text-xs border border-[var(--s-line)] px-4 py-2 min-h-10 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">Back to the average</button>}
+            <button onClick={() => setSeed((s) => s + 1)} className="f-n text-sm border border-[var(--s-line)] px-4 py-2 min-h-10 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">{game ? "Simulate another game" : "Simulate one game"}</button>
+            {game && <button onClick={() => setSeed(0)} className="f-n text-sm border border-[var(--s-line)] px-4 py-2 min-h-10 hover:bg-[var(--s-fg)] hover:text-[var(--s-bg)]">Back to the average</button>}
           </div>
         </div>
       </div>
@@ -426,7 +426,7 @@ function Outcomes({ sc }) {
   const show = (b) => (b.i == null ? "n/a" : mh ? `${b.i}-${b.j}` : `${b.j}-${b.i}`), pc = (v) => `${Math.round(v * 100)}%`;
   const [bw, bd, bl] = mh ? [S.best.h, S.best.d, S.best.a] : [S.best.a, S.best.d, S.best.h], mine = mh ? S.bandH : S.bandA, theirs = mh ? S.bandA : S.bandH;
   return (
-    <div className="f-n text-xs mt-3 space-y-1" style={{ color: mixFg(85) }}>
+    <div className="f-n text-sm mt-3 space-y-1" style={{ color: mixFg(85) }}>
       <p><b>Likeliest score by result</b> ({focus} first): win {show(bw)} ({pc(bw.p)}), draw {show(bd)} ({pc(bd.p)}), loss {show(bl)} ({pc(bl.p)}).</p>
       <p><b>{focus} goals:</b> 0 {pc(mine[0])}, 1 {pc(mine[1])}, 2 {pc(mine[2])}, 3+ {pc(mine[3])}. <b>{opp}:</b> 0 {pc(theirs[0])}, 1 {pc(theirs[1])}, 2 {pc(theirs[2])}, 3+ {pc(theirs[3])}.</p>
       <p><b>Over 2.5 goals</b> {pc(S.over25)}, <b>both score</b> {pc(S.btts)}.</p>
@@ -450,7 +450,7 @@ export function SimTrack({ data, cls = "" }) {
           <thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Category</th><th scope="col" className="text-left font-normal">Our picks that happened</th><th scope="col" className="text-left font-normal">Real ones we picked</th></tr></thead>
           <tbody>{rows.map((r) => <tr key={r[0]} style={{ borderTop: `1px solid ${mixFg(25)}` }}><th scope="row" className="text-left font-normal py-1.5 pr-3">{r[0]}</th><td className="pr-3">{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table></div>
         <details className="mt-4"><summary className="f-n text-sm cursor-pointer min-h-10 flex items-center">Latest matches (table)</summary>
-          <div className="overflow-x-auto"><table className="f-n text-xs w-full max-w-3xl"><thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Match</th><th scope="col" className="text-left font-normal">Predicted</th><th scope="col" className="text-left font-normal">Real</th><th scope="col" className="text-left font-normal">Scorers</th><th scope="col" className="text-left font-normal">Assists</th><th scope="col" className="text-left font-normal">Yellows</th></tr></thead>
+          <div className="overflow-x-auto"><table className="f-n text-sm w-full max-w-3xl"><thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Match</th><th scope="col" className="text-left font-normal">Predicted</th><th scope="col" className="text-left font-normal">Real</th><th scope="col" className="text-left font-normal">Scorers</th><th scope="col" className="text-left font-normal">Assists</th><th scope="col" className="text-left font-normal">Yellows</th></tr></thead>
             <tbody>{t.matches.map((m) => <tr key={`${m.gw}${m.home}`} style={{ borderTop: `1px solid ${mixFg(25)}` }}><th scope="row" className="text-left font-normal py-1 pr-2">{m.home} v {m.away}</th><td>{m.pred_score.join("-")}</td><td>{m.score.join("-")}{m.exact ? " (exact)" : ""}</td><td>{m.goals.hit}/{m.goals.named}</td><td>{m.assists.hit}/{m.assists.named}</td><td>{m.yellow.hit}/{m.yellow.named}</td></tr>)}</tbody></table></div></details>
       </>)}
       <Limits items={["Early percentages are noise: wait for 30 or more matches.", "Own goals are not counted, and matches where a team plays twice in one gameweek are skipped.", "Games are frozen from the daily snapshot, so a same-day kickoff can be frozen a few hours before it starts.", "The average game is a summary of the likeliest players, not a forecast, so low hit rates are normal."]} />
@@ -464,15 +464,15 @@ export function Edges({ data, cls = "" }) {
   const why = (r) => r.parts.map((p) => p.text).join("; ");
   return (
     <section id="edges" aria-labelledby="edges-h" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
-      <h2 id="edges-h" className="f-n text-xs uppercase tracking-wide" style={{ color: mixFg(75) }}>Gameweek {gw}: most favourable schedule</h2>
+      <h2 id="edges-h" className="f-n text-sm uppercase tracking-wide" style={{ color: mixFg(75) }}>Gameweek {gw}: most favourable schedule</h2>
       {top ? (<>
         <p className="f-d text-2xl md:text-3xl font-extrabold leading-tight mt-1">{top.team} v {top.opp}: the schedule favours {top.team}.</p>
         <p className="text-base mt-2">{top.parts.length} of 5 context stats point their way: {why(top)}.</p>
         {more.length > 0 && <ul className="mt-4 space-y-1 text-sm">{more.map((r) => <li key={r.home}><b>{r.team}</b> v {r.opp}: {why(r)}.</li>)}</ul>}
       </>) : <p className="f-d text-xl md:text-2xl font-extrabold leading-tight mt-1">A quiet week: no match has a meaningful gap in rest, fixture load or travel.</p>}
-      <p className="text-xs mt-4" style={{ color: mixFg(75) }}>A gap in the schedule, not a prediction. Team quality is left out, because the forecast already has it. When tested, rest, congestion and travel did not reliably predict results.</p>
-      <details className="mt-3"><summary className="f-n text-xs cursor-pointer min-h-10 flex items-center">Every match this week (table)</summary>
-        <div className="overflow-x-auto"><table className="f-n text-xs w-full"><thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Match</th><th scope="col" className="text-left font-normal">Schedule favours</th><th scope="col" className="text-left font-normal">Why</th></tr></thead>
+      <p className="text-sm mt-4" style={{ color: mixFg(75) }}>A gap in the schedule, not a prediction. Team quality is left out, because the forecast already has it. When tested, rest, congestion and travel did not reliably predict results.</p>
+      <details className="mt-3"><summary className="f-n text-sm cursor-pointer min-h-10 flex items-center">Every match this week (table)</summary>
+        <div className="overflow-x-auto"><table className="f-n text-sm w-full"><thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Match</th><th scope="col" className="text-left font-normal">Schedule favours</th><th scope="col" className="text-left font-normal">Why</th></tr></thead>
           <tbody>{e.map((r) => <tr key={r.home} style={{ borderTop: `1px solid ${mixFg(25)}` }}><th scope="row" className="text-left font-normal py-1 pr-2">{r.home} v {r.away}</th><td className="pr-2">{r.team || "neither"}</td><td>{r.team ? why(r) : "no gap big enough"}</td></tr>)}</tbody></table></div></details>
       <Limits items={["Five stats are combined: days of rest, games in the last 14 days, away miles travelled in the last 14 days, the trip to this game and a European match within 4 days. Later fixtures are not counted, because they do not affect this week.","A stat counts only if its gap is at least 2 days, 2 games, 150 miles or one European match. Each counted gap is scaled against this week's other fixtures, then they are added up, so the order is only meaningful within a week.","Team quality, injuries, form, tactics and European or cup travel are not included. None of these stats has been shown to change results: the odd-factor tests found nothing that survives correction."]} />
     </section>
