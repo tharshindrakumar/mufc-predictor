@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Ablation, Gameweeks, Matchups, Limits, MatchSim, OddFactors, SimTrack, Sandbox, Validation, WDLBar, pct, useScenario } from "./Panels";
+import { Ablation, Gameweeks, Matchups, Edges, Limits, MatchSim, OddFactors, SimTrack, Sandbox, Validation, WDLBar, pct, useScenario } from "./Panels";
 import { IsoPitch } from "./Visuals";
 import { palette } from "./color";
 
@@ -113,6 +113,7 @@ function Main({ data }) {
         </div>
       </section>
       <section className="surf-cream max-w-6xl mx-auto px-6 py-12 text-[var(--ink)]">
+        {league && <div className="mb-8"><Edges data={data} cls="border border-[var(--ink)]" /></div>}
         {league && (
           <label className="flex flex-wrap items-center gap-3 mb-4 f-n text-sm"><span className="font-bold">Fixture</span>
             <select value={fxi} onChange={(e) => setFxi(+e.target.value)} className="border border-[var(--ink)] bg-[var(--cream)] px-2 min-h-10">

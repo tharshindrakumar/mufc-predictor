@@ -380,7 +380,7 @@
    }
   ]
  },
- "generated": "2026-12-02T23:38",
+ "generated": "2026-12-02T23:44",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -400,6 +400,16 @@
  "snapshotDate": "2026-12-02",
  "fixtures": [
   {
+   "edge": {
+    "home": {
+     "rest": 4.0,
+     "load": 2
+    },
+    "away": {
+     "rest": 3.0,
+     "load": 2
+    }
+   },
    "ctx": {
     "home": {
      "mgr_days": 1492.0,
@@ -460,6 +470,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 3.0,
+     "load": 2
+    },
+    "away": {
+     "rest": 3.0,
+     "load": 2
+    }
+   },
    "ctx": {
     "home": {
      "mgr_days": 182.0,
@@ -531,6 +551,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 4.0,
+     "load": 2
+    },
+    "away": {
+     "rest": 3.0,
+     "load": 2
+    }
+   },
    "ctx": {
     "home": {
      "mgr_days": 523.0,
@@ -598,6 +628,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 4.0,
+     "load": 2
+    },
+    "away": {
+     "rest": 3.0,
+     "load": 2
+    }
+   },
    "ctx": {
     "home": {
      "mgr_days": 154.0,
@@ -664,6 +704,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 3.0,
+     "load": 2
+    },
+    "away": {
+     "rest": 4.0,
+     "load": 2
+    }
+   },
    "ctx": {
     "home": {
      "mgr_days": 549.0,
@@ -731,6 +781,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 3.0,
+     "load": 2
+    },
+    "away": {
+     "rest": 3.0,
+     "load": 2
+    }
+   },
    "ctx": {
     "home": {
      "mgr_days": 181.0,
@@ -800,6 +860,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 3.0,
+     "load": 2
+    },
+    "away": {
+     "rest": 4.0,
+     "load": 2
+    }
+   },
    "ctx": {
     "home": {
      "mgr_days": 156.0,
@@ -865,6 +935,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 3.0,
+     "load": 2
+    },
+    "away": {
+     "rest": 4.0,
+     "load": 2
+    }
+   },
    "ctx": {
     "home": {
      "mgr_days": 119.0,
@@ -931,6 +1011,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 4.0,
+     "load": 2
+    },
+    "away": {
+     "rest": 4.0,
+     "load": 2
+    }
+   },
    "ctx": {
     "home": {
      "mgr_days": 247.0,
@@ -999,6 +1089,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 2.0,
+     "load": 3
+    },
+    "away": {
+     "rest": 2.0,
+     "load": 3
+    }
+   },
    "ctx": null,
    "home": "Aston Villa",
    "away": "Crystal Palace",
@@ -1017,6 +1117,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 2.0,
+     "load": 3
+    },
+    "away": {
+     "rest": 2.0,
+     "load": 3
+    }
+   },
    "ctx": null,
    "home": "Bournemouth",
    "away": "Hull",
@@ -1035,6 +1145,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 2.0,
+     "load": 3
+    },
+    "away": {
+     "rest": 3.0,
+     "load": 2
+    }
+   },
    "ctx": null,
    "home": "Brentford",
    "away": "Man City",
@@ -1053,6 +1173,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 2.0,
+     "load": 3
+    },
+    "away": {
+     "rest": 2.0,
+     "load": 3
+    }
+   },
    "ctx": null,
    "home": "Chelsea",
    "away": "Liverpool",
@@ -1071,6 +1201,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 2.0,
+     "load": 3
+    },
+    "away": {
+     "rest": 3.0,
+     "load": 3
+    }
+   },
    "ctx": null,
    "home": "Leeds",
    "away": "Ipswich",
@@ -1089,6 +1229,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 2.0,
+     "load": 3
+    },
+    "away": {
+     "rest": 3.0,
+     "load": 3
+    }
+   },
    "ctx": null,
    "home": "Man United",
    "away": "Coventry",
@@ -1107,6 +1257,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 2.0,
+     "load": 2
+    },
+    "away": {
+     "rest": 2.0,
+     "load": 3
+    }
+   },
    "ctx": null,
    "home": "Nott'm Forest",
    "away": "Brighton",
@@ -1125,6 +1285,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 3.0,
+     "load": 3
+    },
+    "away": {
+     "rest": 2.0,
+     "load": 2
+    }
+   },
    "ctx": null,
    "home": "Everton",
    "away": "Fulham",
@@ -1143,6 +1313,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 3.0,
+     "load": 2
+    },
+    "away": {
+     "rest": 3.0,
+     "load": 2
+    }
+   },
    "ctx": null,
    "home": "Newcastle",
    "away": "Sunderland",
@@ -1161,6 +1341,16 @@
    ]
   },
   {
+   "edge": {
+    "home": {
+     "rest": 2.0,
+     "load": 2
+    },
+    "away": {
+     "rest": 3.0,
+     "load": 2
+    }
+   },
    "ctx": null,
    "home": "Tottenham",
    "away": "Arsenal",

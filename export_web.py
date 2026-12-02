@@ -51,13 +51,25 @@ def main():
     elo = pd.read_csv(DATA / "elo_now.csv", index_col=0).elo
     ft = pd.read_csv(DATA / "features.csv", parse_dates=["Date"], low_memory=False) if (DATA / "features.csv").exists() else pd.DataFrame()
     CTX = ["mgr_days", "mgr_n", "games_7d_all", "games_14d_all", "eu_next4", "eu_last3", "eu_away_last3", "rest_all", "post_break", "park_gap", "unbeaten", "winless", "h2h_last_gd", "bogey"]
+    try: feed = track.feed()
+    except Exception: feed = None   # no network: edges then rely on the (older) results file alone
+    def sched(r):
+        """Days since each side's previous league game and games in the last 14 days, from the whole-season fixture list (it does not lag behind results the way the results file does). League only: the app takes the stricter of this and the all-competition context."""
+        if feed is None: return None
+        k = feed[(feed.home == r.home) & (feed.away == r.away) & (feed.match_date == r.match_date)]
+        if not len(k): return None
+        ko = k.iloc[0].when
+        def side(t):
+            prev = feed[((feed.home == t) | (feed.away == t)) & (feed.when < ko)].when
+            return dict(rest=float((ko - prev.max()).days) if len(prev) else None, load=int((prev >= ko - pd.Timedelta(days=14)).sum()))
+        return dict(home=side(r.home), away=side(r.away))
     def ctx(r):
         q = ft[(ft.Date == r.match_date) & (ft.HomeTeam == r.home) & (ft.AwayTeam == r.away)] if len(ft) else ft
         if not len(q): return None
         q = q.iloc[0]; g = lambda p: {c: (None if pd.isna(q[f"{p}_{c}"]) else round(float(q[f"{p}_{c}"]), 3)) for c in CTX if f"{p}_{c}" in q}
         tg = lambda p: [k for k in TAGS if f"{p}_tag_{k}" in q and q[f"{p}_tag_{k}"] == 1]
         return dict(home=g("h"), away=g("a"), tags=dict(home=tg("h"), away=tg("a")))
-    fixtures = [dict(ctx=ctx(r), home=r.home, away=r.away, date=f"{r.match_date:%Y-%m-%d}", gw=None if pd.isna(r.gw) else int(r.gw), p=[float(r.p_h), float(r.p_d), float(r.p_a)],
+    fixtures = [dict(edge=sched(r), ctx=ctx(r), home=r.home, away=r.away, date=f"{r.match_date:%Y-%m-%d}", gw=None if pd.isna(r.gw) else int(r.gw), p=[float(r.p_h), float(r.p_d), float(r.p_a)],
                      lambdaHome=float(lh[i]), lambdaAway=float(la[i]), elo=[float(elo.get(r.home, 0)), float(elo.get(r.away, 0))]) for i, r in enumerate(up.itertuples())]
 
     fxx = ROOT / "tracking/fpl_xg.csv"; z = pd.read_csv(fxx) if fxx.exists() else pd.DataFrame()

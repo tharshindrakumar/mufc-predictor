@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { edges } from "./edges";
 import { averageScore, mulberry32, scenario, simulate, summary, topScores, wdl } from "./model";
 import { simulateGame, exactAverage, typicalGame, gameChance } from "./sim";
 
@@ -452,6 +453,21 @@ export function SimTrack({ data, cls = "" }) {
             <tbody>{t.matches.map((m) => <tr key={`${m.gw}${m.home}`} style={{ borderTop: `1px solid ${mixFg(25)}` }}><th scope="row" className="text-left font-normal py-1 pr-2">{m.home} v {m.away}</th><td>{m.pred_score.join("-")}</td><td>{m.score.join("-")}{m.exact ? " (exact)" : ""}</td><td>{m.goals.hit}/{m.goals.named}</td><td>{m.assists.hit}/{m.assists.named}</td><td>{m.yellow.hit}/{m.yellow.named}</td></tr>)}</tbody></table></div></details>
       </>)}
       <Limits items={["Early percentages are noise: wait for 30 or more matches.", "Own goals are not counted, and matches where a team plays twice in one gameweek are skipped.", "Games are frozen from the daily snapshot, so a same-day kickoff can be frozen a few hours before it starts.", "The average game is a summary of the likeliest players, not a forecast, so low hit rates are normal."]} />
+    </section>
+  );
+}
+
+/* League page headlines: the biggest context edges of the coming gameweek (rest, fixture load, away travel). */
+export function Edges({ data, cls = "" }) {
+  const e = edges(data); if (!e.length) return null; const [top, ...rest] = e, more = rest.slice(0, 4);
+  return (
+    <section id="edges" aria-labelledby="edges-h" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
+      <h2 id="edges-h" className="f-n text-xs uppercase tracking-wide" style={{ color: mixFg(75) }}>Gameweek {top.gw} edges</h2>
+      <p className="f-d text-2xl md:text-4xl font-extrabold leading-tight mt-1">{top.team} hold the biggest edge this week over {top.opp}</p>
+      <p className="text-base mt-2">{top.text}.</p>
+      {more.length > 0 && <ul className="mt-4 space-y-1 text-sm">{more.map((r) => <li key={r.team + r.opp}><b>{r.team}</b> v {r.opp}: {r.text}.</li>)}</ul>}
+      <p className="text-xs mt-4" style={{ color: mixFg(75) }}>Context only, not a forecast: when tested, rest, congestion and travel did not reliably predict results. Edges are ranked by how big the gap is compared with this week's typical gap of the same kind.</p>
+      <Limits items={["Only three kinds of gap are compared: days of rest, games in the last 14 days and miles of away travel over the next four away games. Injuries, form and tactics are not included.","A big gap is not an advantage that the model has proven: the odd-factor tests found nothing that survives correction.","Gaps are scaled against the other fixtures this week, so a quiet week can still crown a small edge."]} />
     </section>
   );
 }
