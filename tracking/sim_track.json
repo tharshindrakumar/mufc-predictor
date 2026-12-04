@@ -1,30 +1,30 @@
 {
- "n": 9,
- "pending": 20,
- "exact": 0,
- "gd": 1,
- "result": 2,
+ "n": 19,
+ "pending": 10,
+ "exact": 3,
+ "gd": 6,
+ "result": 8,
  "goals": {
-  "named": 13,
-  "hit": 5,
-  "actual": 24
+  "named": 27,
+  "hit": 8,
+  "actual": 44
  },
  "assists": {
-  "named": 13,
-  "hit": 3,
-  "actual": 23
+  "named": 27,
+  "hit": 5,
+  "actual": 42
  },
  "yellow": {
-  "named": 35,
-  "hit": 4,
-  "actual": 45
+  "named": 74,
+  "hit": 10,
+  "actual": 80
  },
  "red": {
   "named": 0,
   "hit": 0,
   "actual": 2
  },
- "noRedRight": 7,
+ "noRedRight": 17,
  "matches": [
   {
    "home": "Man United",
@@ -147,12 +147,12 @@
    }
   },
   {
-   "home": "Sunderland",
-   "away": "Tottenham",
-   "gw": 12,
+   "home": "Tottenham",
+   "away": "Fulham",
+   "gw": 13,
    "score": [
-    0,
-    2
+    1,
+    1
    ],
    "pred_score": [
     1,
@@ -164,87 +164,7 @@
    "goals": {
     "named": 1,
     "hit": 0,
-    "actual": 1,
-    "caught": 0
-   },
-   "assists": {
-    "named": 1,
-    "hit": 0,
-    "actual": 1,
-    "caught": 0
-   },
-   "yellow": {
-    "named": 4,
-    "hit": 1,
-    "actual": 4,
-    "caught": 1
-   },
-   "red": {
-    "named": 0,
-    "hit": 0,
-    "actual": 1,
-    "caught": 0
-   }
-  },
-  {
-   "home": "Fulham",
-   "away": "Bournemouth",
-   "gw": 12,
-   "score": [
-    1,
-    2
-   ],
-   "pred_score": [
-    1,
-    0
-   ],
-   "exact": false,
-   "gd": false,
-   "result": false,
-   "goals": {
-    "named": 1,
-    "hit": 1,
-    "actual": 3,
-    "caught": 1
-   },
-   "assists": {
-    "named": 1,
-    "hit": 0,
-    "actual": 3,
-    "caught": 0
-   },
-   "yellow": {
-    "named": 4,
-    "hit": 0,
-    "actual": 5,
-    "caught": 0
-   },
-   "red": {
-    "named": 0,
-    "hit": 0,
-    "actual": 1,
-    "caught": 0
-   }
-  },
-  {
-   "home": "Everton",
-   "away": "Liverpool",
-   "gw": 12,
-   "score": [
-    1,
-    1
-   ],
-   "pred_score": [
-    0,
-    1
-   ],
-   "exact": false,
-   "gd": false,
-   "result": false,
-   "goals": {
-    "named": 1,
-    "hit": 0,
-    "actual": 1,
+    "actual": 2,
     "caught": 0
    },
    "assists": {
@@ -267,37 +187,117 @@
    }
   },
   {
-   "home": "Crystal Palace",
-   "away": "Hull",
-   "gw": 12,
+   "home": "Newcastle",
+   "away": "Man United",
+   "gw": 13,
    "score": [
     2,
-    3
+    1
    ],
    "pred_score": [
-    0,
+    2,
     1
+   ],
+   "exact": true,
+   "gd": true,
+   "result": true,
+   "goals": {
+    "named": 2,
+    "hit": 0,
+    "actual": 2,
+    "caught": 0
+   },
+   "assists": {
+    "named": 2,
+    "hit": 0,
+    "actual": 3,
+    "caught": 0
+   },
+   "yellow": {
+    "named": 4,
+    "hit": 0,
+    "actual": 6,
+    "caught": 0
+   },
+   "red": {
+    "named": 0,
+    "hit": 0,
+    "actual": 0,
+    "caught": 0
+   }
+  },
+  {
+   "home": "Man City",
+   "away": "Leeds",
+   "gw": 13,
+   "score": [
+    2,
+    0
+   ],
+   "pred_score": [
+    2,
+    0
+   ],
+   "exact": true,
+   "gd": true,
+   "result": true,
+   "goals": {
+    "named": 1,
+    "hit": 1,
+    "actual": 2,
+    "caught": 1
+   },
+   "assists": {
+    "named": 1,
+    "hit": 1,
+    "actual": 2,
+    "caught": 1
+   },
+   "yellow": {
+    "named": 4,
+    "hit": 0,
+    "actual": 0,
+    "caught": 0
+   },
+   "red": {
+    "named": 0,
+    "hit": 0,
+    "actual": 0,
+    "caught": 0
+   }
+  },
+  {
+   "home": "Liverpool",
+   "away": "Sunderland",
+   "gw": 13,
+   "score": [
+    2,
+    1
+   ],
+   "pred_score": [
+    1,
+    0
    ],
    "exact": false,
    "gd": true,
    "result": true,
    "goals": {
     "named": 1,
-    "hit": 1,
-    "actual": 5,
-    "caught": 1
+    "hit": 0,
+    "actual": 3,
+    "caught": 0
    },
    "assists": {
     "named": 1,
     "hit": 0,
-    "actual": 4,
+    "actual": 3,
     "caught": 0
    },
    "yellow": {
     "named": 4,
-    "hit": 0,
-    "actual": 5,
-    "caught": 0
+    "hit": 1,
+    "actual": 2,
+    "caught": 1
    },
    "red": {
     "named": 0,
@@ -307,52 +307,12 @@
    }
   },
   {
-   "home": "Brighton",
-   "away": "Newcastle",
-   "gw": 12,
+   "home": "Hull",
+   "away": "Nott'm Forest",
+   "gw": 13,
    "score": [
-    0,
+    1,
     1
-   ],
-   "pred_score": [
-    2,
-    1
-   ],
-   "exact": false,
-   "gd": false,
-   "result": false,
-   "goals": {
-    "named": 2,
-    "hit": 0,
-    "actual": 1,
-    "caught": 0
-   },
-   "assists": {
-    "named": 2,
-    "hit": 0,
-    "actual": 1,
-    "caught": 0
-   },
-   "yellow": {
-    "named": 4,
-    "hit": 0,
-    "actual": 7,
-    "caught": 0
-   },
-   "red": {
-    "named": 0,
-    "hit": 0,
-    "actual": 0,
-    "caught": 0
-   }
-  },
-  {
-   "home": "Arsenal",
-   "away": "Man City",
-   "gw": 12,
-   "score": [
-    2,
-    2
    ],
    "pred_score": [
     1,
@@ -364,20 +324,180 @@
    "goals": {
     "named": 1,
     "hit": 1,
-    "actual": 4,
+    "actual": 2,
     "caught": 1
    },
    "assists": {
     "named": 1,
     "hit": 0,
-    "actual": 4,
+    "actual": 2,
     "caught": 0
    },
    "yellow": {
     "named": 4,
     "hit": 1,
-    "actual": 8,
+    "actual": 4,
     "caught": 1
+   },
+   "red": {
+    "named": 0,
+    "hit": 0,
+    "actual": 0,
+    "caught": 0
+   }
+  },
+  {
+   "home": "Chelsea",
+   "away": "Crystal Palace",
+   "gw": 13,
+   "score": [
+    2,
+    1
+   ],
+   "pred_score": [
+    2,
+    1
+   ],
+   "exact": true,
+   "gd": true,
+   "result": true,
+   "goals": {
+    "named": 2,
+    "hit": 0,
+    "actual": 3,
+    "caught": 0
+   },
+   "assists": {
+    "named": 2,
+    "hit": 0,
+    "actual": 2,
+    "caught": 0
+   },
+   "yellow": {
+    "named": 4,
+    "hit": 1,
+    "actual": 5,
+    "caught": 1
+   },
+   "red": {
+    "named": 0,
+    "hit": 0,
+    "actual": 0,
+    "caught": 0
+   }
+  },
+  {
+   "home": "Brentford",
+   "away": "Arsenal",
+   "gw": 13,
+   "score": [
+    1,
+    1
+   ],
+   "pred_score": [
+    0,
+    1
+   ],
+   "exact": false,
+   "gd": false,
+   "result": false,
+   "goals": {
+    "named": 1,
+    "hit": 0,
+    "actual": 2,
+    "caught": 0
+   },
+   "assists": {
+    "named": 1,
+    "hit": 0,
+    "actual": 1,
+    "caught": 0
+   },
+   "yellow": {
+    "named": 4,
+    "hit": 0,
+    "actual": 3,
+    "caught": 0
+   },
+   "red": {
+    "named": 0,
+    "hit": 0,
+    "actual": 0,
+    "caught": 0
+   }
+  },
+  {
+   "home": "Bournemouth",
+   "away": "Brighton",
+   "gw": 13,
+   "score": [
+    0,
+    0
+   ],
+   "pred_score": [
+    1,
+    2
+   ],
+   "exact": false,
+   "gd": false,
+   "result": false,
+   "goals": {
+    "named": 2,
+    "hit": 0,
+    "actual": 0,
+    "caught": 0
+   },
+   "assists": {
+    "named": 2,
+    "hit": 0,
+    "actual": 0,
+    "caught": 0
+   },
+   "yellow": {
+    "named": 4,
+    "hit": 0,
+    "actual": 3,
+    "caught": 0
+   },
+   "red": {
+    "named": 0,
+    "hit": 0,
+    "actual": 0,
+    "caught": 0
+   }
+  },
+  {
+   "home": "Aston Villa",
+   "away": "Everton",
+   "gw": 13,
+   "score": [
+    2,
+    1
+   ],
+   "pred_score": [
+    1,
+    0
+   ],
+   "exact": false,
+   "gd": true,
+   "result": true,
+   "goals": {
+    "named": 1,
+    "hit": 0,
+    "actual": 3,
+    "caught": 0
+   },
+   "assists": {
+    "named": 1,
+    "hit": 0,
+    "actual": 3,
+    "caught": 0
+   },
+   "yellow": {
+    "named": 4,
+    "hit": 3,
+    "actual": 7,
+    "caught": 3
    },
    "red": {
     "named": 0,
