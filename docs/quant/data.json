@@ -1,6 +1,27 @@
 {
  "results": [
   {
+   "gw": 14,
+   "date": "2026-12-05",
+   "home": "Chelsea",
+   "away": "Liverpool",
+   "score": [
+    3,
+    0
+   ],
+   "actual": 0,
+   "p": [
+    0.3544,
+    0.2529,
+    0.3928
+   ],
+   "pick": 2,
+   "avg": [
+    1,
+    2
+   ]
+  },
+  {
    "gw": 13,
    "date": "2026-12-03",
    "home": "Tottenham",
@@ -398,27 +419,9 @@
     2,
     1
    ]
-  },
-  {
-   "gw": 12,
-   "date": "2026-11-27",
-   "home": "Nott'm Forest",
-   "away": "Chelsea",
-   "score": [
-    3,
-    2
-   ],
-   "actual": 0,
-   "p": [
-    0.3839,
-    0.2418,
-    0.3742
-   ],
-   "pick": 0,
-   "avg": null
   }
  ],
- "travelAvg": 433,
+ "travelAvg": 426,
  "simTrack": {
   "n": 19,
   "pending": 10,
@@ -929,7 +932,7 @@
    }
   ]
  },
- "generated": "2026-12-04T19:39",
+ "generated": "2026-12-05T14:37",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -946,7 +949,7 @@
   "Sunderland",
   "Tottenham"
  ],
- "snapshotDate": "2026-12-04",
+ "snapshotDate": "2026-12-05",
  "fixtures": [
   {
    "edge": {
@@ -1023,8 +1026,8 @@
     0.2193,
     0.1695
    ],
-   "lambdaHome": 1.9332300013776613,
-   "lambdaAway": 1.0910928908939104,
+   "lambdaHome": 1.9332641047655545,
+   "lambdaAway": 1.0911403956264556,
    "elo": [
     1552.1612523293632,
     1404.5125767865352
@@ -1105,8 +1108,8 @@
     0.2365,
     0.1804
    ],
-   "lambdaHome": 1.2626978310189667,
-   "lambdaAway": 1.0989468900461774,
+   "lambdaHome": 1.2628131345607443,
+   "lambdaAway": 1.099427502781497,
    "elo": [
     1591.657566853072,
     1449.6430044154322
@@ -1189,8 +1192,8 @@
     0.2315,
     0.4965
    ],
-   "lambdaHome": 1.3177010048768674,
-   "lambdaAway": 1.6983514059478597,
+   "lambdaHome": 1.3176556951367826,
+   "lambdaAway": 1.6984778542156758,
    "elo": [
     1576.421814564358,
     1672.168164249551
@@ -1272,8 +1275,8 @@
     0.2529,
     0.3928
    ],
-   "lambdaHome": 1.5254263516122422,
-   "lambdaAway": 1.7578458493409412,
+   "lambdaHome": 1.5254610233559498,
+   "lambdaAway": 1.7579027539544292,
    "elo": [
     1506.507054823071,
     1618.1358997050188
@@ -1354,8 +1357,8 @@
     0.2074,
     0.1442
    ],
-   "lambdaHome": 2.1492405089691524,
-   "lambdaAway": 0.9305837543448293,
+   "lambdaHome": 2.1492381652837493,
+   "lambdaAway": 0.930275617723144,
    "elo": [
     1530.5236163981979,
     1358.3798399435066
@@ -1435,8 +1438,8 @@
     0.2291,
     0.191
    ],
-   "lambdaHome": 2.1686937330323155,
-   "lambdaAway": 1.1922075312256855,
+   "lambdaHome": 2.1694960834788084,
+   "lambdaAway": 1.1924159469660305,
    "elo": [
     1491.1424722721758,
     1433.7871530998789
@@ -1518,8 +1521,8 @@
     0.2491,
     0.4408
    ],
-   "lambdaHome": 1.1971053426299376,
-   "lambdaAway": 1.3832775053104829,
+   "lambdaHome": 1.1970484290429602,
+   "lambdaAway": 1.3833229148066843,
    "elo": [
     1495.442317260726,
     1580.6750096001144
@@ -1595,8 +1598,8 @@
     0.2727,
     0.3334
    ],
-   "lambdaHome": 1.163291009855286,
-   "lambdaAway": 0.9992586134537401,
+   "lambdaHome": 1.1631541922217774,
+   "lambdaAway": 0.9991775185083825,
    "elo": [
     1495.2761031778298,
     1488.3858302393628
@@ -1673,8 +1676,8 @@
     0.2477,
     0.2125
    ],
-   "lambdaHome": 1.6530631807734595,
-   "lambdaAway": 0.8914303414462879,
+   "lambdaHome": 1.653120860717987,
+   "lambdaAway": 0.8915300947073245,
    "elo": [
     1524.0460706349277,
     1424.0252237883049
@@ -1756,8 +1759,8 @@
     0.2477,
     0.5581
    ],
-   "lambdaHome": 0.8495725670045267,
-   "lambdaAway": 1.7046138963632258,
+   "lambdaHome": 0.8493960750187679,
+   "lambdaAway": 1.7046171981635887,
    "elo": [
     1490.8963068131518,
     1706.4608718545242
@@ -1765,8 +1768,8 @@
   }
  ],
  "dc": {
-  "rho": -0.07737320834338418,
-  "homeAdv": 0.1933650658294733,
+  "rho": -0.0773648131256384,
+  "homeAdv": 0.19335564923323453,
   "xi": 0.0019,
   "years": 5
  },
@@ -3135,7 +3138,7 @@
      "player": "Anselmino",
      "status": "i",
      "chance": 0,
-     "news": "Unspecified injury - Unknown return date"
+     "news": "Thigh injury - Unknown return date"
     }
    ],
    "cards": [
@@ -4418,28 +4421,10 @@
      "news": "Suspended until 14 Dec"
     },
     {
-     "player": "Mendy",
-     "status": "d",
-     "chance": 75,
-     "news": "Head injury - 75% chance of playing"
-    },
-    {
-     "player": "Giles",
-     "status": "d",
-     "chance": 75,
-     "news": "Thigh injury - 75% chance of playing"
-    },
-    {
      "player": "Stroud",
      "status": "d",
      "chance": 25,
      "news": "Calf injury - 25% chance of playing"
-    },
-    {
-     "player": "Crooks",
-     "status": "d",
-     "chance": 75,
-     "news": "Head injury - 75% chance of playing"
     },
     {
      "player": "Iroegbunam",
@@ -4448,16 +4433,34 @@
      "news": "Hamstring injury - Unknown return date"
     },
     {
-     "player": "Norton-Cuffy",
-     "status": "d",
-     "chance": 75,
-     "news": "Knee injury - 75% chance of playing"
-    },
-    {
      "player": "Gelhardt",
      "status": "i",
      "chance": 0,
      "news": "Thigh injury - Expected back 14 Dec"
+    },
+    {
+     "player": "Morita",
+     "status": "i",
+     "chance": 0,
+     "news": "Groin injury - Unknown return date"
+    },
+    {
+     "player": "Targett",
+     "status": "i",
+     "chance": 0,
+     "news": "Ankle injury - Unknown return date"
+    },
+    {
+     "player": "Matazo",
+     "status": "i",
+     "chance": 0,
+     "news": "Knee injury - Unknown return date"
+    },
+    {
+     "player": "Gyabi",
+     "status": "d",
+     "chance": 75,
+     "news": "Thigh injury - 75% chance of playing"
     }
    ],
    "cards": [
@@ -4940,12 +4943,6 @@
    "elo": 1530.5236163981979,
    "availability": [
     {
-     "player": "Gudmundsson",
-     "status": "d",
-     "chance": 50,
-     "news": "Back injury - 50% chance of playing"
-    },
-    {
      "player": "James",
      "status": "i",
      "chance": 0,
@@ -5195,6 +5192,18 @@
    "elo": 1618.1358997050188,
    "availability": [
     {
+     "player": "Mac Allister",
+     "status": "s",
+     "chance": 0,
+     "news": "Suspended until 19 Dec"
+    },
+    {
+     "player": "Barcola",
+     "status": "s",
+     "chance": 0,
+     "news": "Suspended until 19 Dec"
+    },
+    {
      "player": "Gakpo",
      "status": "i",
      "chance": 0,
@@ -5205,6 +5214,12 @@
      "status": "i",
      "chance": 0,
      "news": "Foot injury - Unknown return date"
+    },
+    {
+     "player": "Frimpong",
+     "status": "d",
+     "chance": 75,
+     "news": "Illness - 75% chance of playing"
     },
     {
      "player": "Jaros",
@@ -5223,22 +5238,11 @@
      "status": "i",
      "chance": 0,
      "news": "Knee injury - Expected back 12 Dec"
-    },
-    {
-     "player": "Ekitik\u00e9",
-     "status": "i",
-     "chance": 0,
-     "news": "Achilles injury - Unknown return date"
     }
    ],
    "cards": [
     {
-     "player": "Mac Allister",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Barcola",
+     "player": "Araujo",
      "yellows": 4,
      "banAt": 5
     }
@@ -5395,26 +5399,6 @@
      "r": 2.4e-05
     },
     {
-     "id": 372,
-     "name": "Mac Allister",
-     "pos": "MID",
-     "role": "sub",
-     "w": 0.00038,
-     "a": 0.00036,
-     "y": 0.00056,
-     "r": 2.2e-05
-    },
-    {
-     "id": 627,
-     "name": "Barcola",
-     "pos": "MID",
-     "role": "sub",
-     "w": 0.00081,
-     "a": 0.0005,
-     "y": 0.00056,
-     "r": 2.2e-05
-    },
-    {
      "id": 357,
      "name": "Frimpong",
      "pos": "DEF",
@@ -5433,19 +5417,34 @@
      "a": 0.00026,
      "y": 0.00056,
      "r": 2.2e-05
+    },
+    {
+     "id": 359,
+     "name": "Gomez",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00016,
+     "a": 0.00015,
+     "y": 0.00052,
+     "r": 2.4e-05
+    },
+    {
+     "id": 370,
+     "name": "Chiesa",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00045,
+     "a": 0.00036,
+     "y": 0.00056,
+     "r": 2.2e-05
     }
    ],
    "yellowsPerMatch": 1.92,
    "redsPerMatch": 0.05578947368421053,
    "missingStarters": 0,
    "travel": {
-    "total": 485,
+    "total": 335,
     "trips": [
-     {
-      "opp": "Chelsea",
-      "date": "2026-12-05",
-      "mi": 178
-     },
      {
       "opp": "Hull",
       "date": "2026-12-26",
@@ -5460,6 +5459,11 @@
       "opp": "Sunderland",
       "date": "2027-01-05",
       "mi": 121
+     },
+     {
+      "opp": "Man United",
+      "date": "2027-01-24",
+      "mi": 28
      }
     ]
    }
@@ -5707,12 +5711,6 @@
      "status": "i",
      "chance": 0,
      "news": "Hip injury - Unknown return date"
-    },
-    {
-     "player": "Mazraoui",
-     "status": "d",
-     "chance": 75,
-     "news": "Illness - 75% chance of playing"
     },
     {
      "player": "Baleba",
@@ -7618,9 +7616,9 @@
      ],
      "score": null,
      "market": [
-      0.5852900258476224,
-      0.22760115748348167,
-      0.18710881666889606
+      0.610119573627849,
+      0.22688692076217618,
+      0.16299350560997491
      ]
     },
     {
@@ -7634,9 +7632,9 @@
      ],
      "score": null,
      "market": [
-      0.7046173919720691,
-      0.18381166546716887,
-      0.11157094256076207
+      0.7225482321734119,
+      0.18347595501635738,
+      0.09397581281023075
      ]
     },
     {
@@ -7650,9 +7648,9 @@
      ],
      "score": null,
      "market": [
-      0.2910796352314676,
-      0.23966193751909443,
-      0.46925842724943784
+      0.28675813342412615,
+      0.2530876782558832,
+      0.46015418831999066
      ]
     },
     {
@@ -7666,9 +7664,9 @@
      ],
      "score": null,
      "market": [
-      0.2781607981268568,
-      0.24794971883102596,
-      0.47388948304211725
+      0.9857952611462051,
+      0.007584187200606886,
+      0.006620551653188105
      ]
     },
     {
@@ -7682,9 +7680,9 @@
      ],
      "score": null,
      "market": [
-      0.6751120609916932,
-      0.19786764065731,
-      0.12702029835099682
+      0.6810962879942494,
+      0.19875461317925336,
+      0.12014909882649731
      ]
     },
     {
@@ -7698,9 +7696,9 @@
      ],
      "score": null,
      "market": [
-      0.6191859553379491,
-      0.20526636605684903,
-      0.1755476786052019
+      0.6054354459456855,
+      0.22220504947114092,
+      0.1723595045831735
      ]
     },
     {
@@ -7714,9 +7712,9 @@
      ],
      "score": null,
      "market": [
-      0.316962948348282,
-      0.28197396761747345,
-      0.4010630840342446
+      0.28918247956247,
+      0.2927447425099019,
+      0.4180727779276281
      ]
     },
     {
@@ -7746,9 +7744,9 @@
      ],
      "score": null,
      "market": [
-      0.5338881752338914,
-      0.2613890277628434,
-      0.20472279700326512
+      0.5336070000186274,
+      0.2618911008983247,
+      0.2045018990830479
      ]
     },
     {
@@ -7762,9 +7760,9 @@
      ],
      "score": null,
      "market": [
-      0.23707470344901002,
-      0.2747549416280561,
-      0.48817035492293387
+      0.2374934078943231,
+      0.27456155125136444,
+      0.4879450408543125
      ]
     }
    ]
@@ -8436,7 +8434,7 @@
  },
  "bansRule": {
   "target": 5,
-  "nextGw": 14
+  "nextGw": 15
  },
  "odd": {
   "n": 6190,
