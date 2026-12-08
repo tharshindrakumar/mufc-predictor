@@ -932,7 +932,7 @@
    }
   ]
  },
- "generated": "2026-12-08T16:59",
+ "generated": "2026-12-08T22:16",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -2020,12 +2020,6 @@
    },
    "elo": 1546.7055522981188,
    "availability": [
-    {
-     "player": "Mings",
-     "status": "d",
-     "chance": 75,
-     "news": "Hamstring injury - 75% chance of playing"
-    },
     {
      "player": "Ruggeri",
      "status": "i",
@@ -5750,12 +5744,6 @@
    "elo": 1501.0680341382158,
    "availability": [
     {
-     "player": "Maguire",
-     "status": "d",
-     "chance": 50,
-     "news": "Unspecified injury - 50% chance of playing"
-    },
-    {
      "player": "Mainoo",
      "status": "d",
      "chance": 75,
@@ -5774,12 +5762,6 @@
      "news": "Hamstring injury - Unknown return date"
     },
     {
-     "player": "Shaw",
-     "status": "d",
-     "chance": 75,
-     "news": "Unspecified injury - 75% chance of playing"
-    },
-    {
      "player": "Rashford",
      "status": "d",
      "chance": 75,
@@ -5796,6 +5778,12 @@
      "status": "i",
      "chance": 0,
      "news": "Shin injury - Unknown return date"
+    },
+    {
+     "player": "Ugarte",
+     "status": "i",
+     "chance": 0,
+     "news": "Knee injury - Unknown return date"
     }
    ],
    "cards": [],
@@ -7920,9 +7908,9 @@
      ],
      "score": null,
      "market": [
-      0.6225163422682485,
-      0.19894803778109382,
-      0.17853561995065775
+      0.6194929717426082,
+      0.20054879393401256,
+      0.17995823432337926
      ]
     },
     {
@@ -8000,9 +7988,9 @@
      ],
      "score": null,
      "market": [
-      0.29603884047532336,
-      0.3096142232915463,
-      0.3943469362331303
+      0.29666803708819556,
+      0.3093094399359069,
+      0.3940225229758975
      ]
     },
     {
@@ -8016,9 +8004,9 @@
      ],
      "score": null,
      "market": [
-      0.20003348861438985,
-      0.24328903302524751,
-      0.5566774783603626
+      0.19937908928665352,
+      0.2425146293952967,
+      0.5581062813180497
      ]
     }
    ]
