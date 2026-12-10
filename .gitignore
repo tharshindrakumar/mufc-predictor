@@ -22,3 +22,5 @@ diagnosis/video/footage/
 *.mp4
 *.mkv
 *.mov
+diagnosis/video/weights/
+*.pt
