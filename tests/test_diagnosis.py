@@ -24,3 +24,10 @@ def test_attack_defence_long_tables_and_h2():
     r = lambda xg, xga: pd.Series(dict(xg=xg, xga=xga))
     assert h2({"a": r(1.5, 1.0), "b": r(1.4, 1.8)})["mainly_defensive"] is True
     assert h2({"a": r(1.5, 1.0), "b": r(0.8, 1.3)})["mainly_defensive"] is False
+
+def test_manager_split_counts_and_flags_small_samples():
+    from diagnosis.manager import split
+    g = pd.DataFrame(dict(date=pd.to_datetime(["2026-09-01", "2026-09-08", "2026-11-13", "2026-11-20"]), xgd=[1.0, 0.0, -1.0, -2.0]))
+    s = split(g, "2026-11-13")
+    assert (s["before"]["games"], s["after"]["games"]) == (2, 2)     # the cutoff day counts as after
+    assert s["verdict"].startswith("inconclusive")
