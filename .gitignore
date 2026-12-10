@@ -16,3 +16,9 @@ reports/*
 !reports/ablation.json
 !reports/player_backtest.json
 !reports/impact_test.json
+
+# SoccerNet footage is under an NDA: never commit videos or the download password
+diagnosis/video/footage/
+*.mp4
+*.mkv
+*.mov
