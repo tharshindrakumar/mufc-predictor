@@ -35,7 +35,7 @@ def h2(rows):
         ax.text(i, -0.22, f"rank {int(r.att_rank)} / {int(r.def_rank)}", ha="center", fontsize=8, color=GREY)
     ax.set_xticks(list(x), [s.replace(" (so far)", "*") for s in d.index]); ax.set_ylim(-0.3, 2.4)
     ax.set(ylabel="xG per game", title="Chances created held up; chances conceded jumped"); ax.legend(frameon=False, loc="upper left", ncols=2)
-    ax.spines[["top", "right"]].set_visible(False); f.text(0.02, 0.01, "rank = attack / defence among 20 clubs;  * 12 games so far", fontsize=8, color=GREY)
+    ax.spines[["top", "right"]].set_visible(False); f.text(0.02, 0.01, f"rank = attack / defence among 20 clubs;  * {int(d.games.iloc[-1])} games so far", fontsize=8, color=GREY)
     f.tight_layout(rect=(0, 0.04, 1, 1)); f.savefig(OUT / "h2_attack_defence.png", dpi=150); plt.close(f)
 
 if __name__ == "__main__":
