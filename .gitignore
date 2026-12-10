@@ -24,3 +24,4 @@ diagnosis/video/footage/
 *.mov
 diagnosis/video/weights/
 *.pt
+diagnosis/video/external/
