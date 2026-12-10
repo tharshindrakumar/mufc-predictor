@@ -61,10 +61,18 @@ def track_video(video, detect, stride=1, max_frames=None):
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("video"); a.add_argument("--calib", required=True, help="JSON with image and pitch points (see pitch.load_calibration)")
+    a.add_argument("video"); g = a.add_mutually_exclusive_group(required=True)
+    g.add_argument("--calib", help="JSON with image and pitch points for a static camera (see pitch.load_calibration)")
+    g.add_argument("--auto-calib", action="store_true", help="per-frame calibration for a panning camera with PnLCalib (slow: about 2.5 s per calibrated frame)")
+    a.add_argument("--calib-every", type=int, default=5, help="with --auto-calib, calibrate every Nth frame and hold in between")
     a.add_argument("--out", default=str(HERE / "footage" / "out")); a.add_argument("--weights", default=str(HERE / "weights" / "yolo26n.pt"))
     a.add_argument("--stride", type=int, default=1); a.add_argument("--max-frames", type=int); a.add_argument("--device")
     o = a.parse_args(); out = Path(o.out); out.mkdir(parents=True, exist_ok=True)
     tr = track_video(o.video, yolo_detector(o.weights, device=o.device), o.stride, o.max_frames); tr.to_csv(out / "tracks.csv", index=False)
-    pt = pitch.to_pitch_table(tr, pitch.load_calibration(o.calib)); pt.to_csv(out / "pitch.csv", index=False)
+    if o.auto_calib:
+        import calib
+        cap = cv2.VideoCapture(o.video); size = (int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))); cap.release()
+        H = pitch.HomographyTrack(calib.calibrate_video(o.video, calib.Calibrator(size, device=o.device or "mps"), o.calib_every, o.max_frames), hold=3 * o.calib_every)
+    else: H = pitch.load_calibration(o.calib)
+    pt = pitch.to_pitch_table(tr, H); pt.to_csv(out / "pitch.csv", index=False)
     n = render.render(pt, out / "pitch.mp4", fps=25 / o.stride); print(f"{tr.track_id.nunique()} tracks, {len(pt)} on-pitch points, {n} frames -> {out}")
