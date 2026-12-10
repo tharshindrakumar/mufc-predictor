@@ -28,3 +28,12 @@ def test_render_writes_one_frame_per_frame_and_draws_team_colours(tmp_path):
     assert render.render(pd.DataFrame(rows), out, fps=10) == 30
     cap = cv2.VideoCapture(str(out)); ok, img = cap.read(); cap.release()
     assert ok and img.shape[0] > 700 and (img.min(axis=2) < 200).any()      # not blank: dots and lines were drawn
+
+
+def test_to_pitch_table_projects_foot_points_and_drops_off_pitch(tmp_path):
+    import json
+    f = tmp_path / "c.json"; f.write_text(json.dumps(dict(image=IMG.tolist(), pitch=pitch.CORNERS.tolist())))
+    H = pitch.load_calibration(f)
+    tr = pd.DataFrame(dict(frame=[0, 0], track_id=[1, 2], team=[0, 1], x1=[900, 900], y1=[400, 0], x2=[1000, 1000], y2=[600, 100]))   # 2nd box's feet are far above the pitch
+    t = pitch.to_pitch_table(tr, H)
+    assert list(t.track_id) == [1] and 0 < t.x[0] < pitch.PITCH_L and 0 < t.y[0] < pitch.PITCH_W

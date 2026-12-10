@@ -29,3 +29,16 @@ def inside(pts, margin=3.0):
     """Mask of points on the pitch (plus a margin in metres); filters out the crowd and bad projections."""
     p = np.asarray(pts).reshape(-1, 2)
     return (p[:, 0] > -margin) & (p[:, 0] < PITCH_L + margin) & (p[:, 1] > -margin) & (p[:, 1] < PITCH_W + margin)
+
+def load_calibration(path):
+    """Homography from a JSON file {"image": [[x, y], ...], "pitch": [[x, y], ...]}: 4+ pixel points and the same spots in pitch metres.
+    shortcut: one fixed homography, so it only suits a static wide camera; a panning broadcast camera needs per-frame calibration."""
+    import json
+    c = json.load(open(path)); return homography(c["image"], c["pitch"])
+
+def to_pitch_table(tracks, H):
+    """Image-space tracks (frame, track_id, team, x1, y1, x2, y2) -> pitch metres (frame, track_id, team, x, y), dropping points off the pitch."""
+    import pandas as pd
+    xy = to_pitch(H, foot_points(tracks[["x1", "y1", "x2", "y2"]].to_numpy()))
+    t = tracks[["frame", "track_id", "team"]].copy(); t["x"], t["y"] = xy[:, 0], xy[:, 1]
+    return t[inside(xy)].reset_index(drop=True)
