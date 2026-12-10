@@ -11,3 +11,16 @@ def test_expected_points_follow_the_side_and_result():
     g = team_games(x)
     assert list(g.pts) == [3, 1] and (g.xpts > 2).all()   # strong side as home and away
     assert summary(g)["games"] == 2
+
+def test_attack_defence_long_tables_and_h2():
+    from diagnosis.attackdef import long_hist, long_now, h2
+    d = pd.DataFrame([dict(fixture=1, team="A", expected_goals=1.5, was_home=True, team_h_score=2, team_a_score=0),
+                      dict(fixture=1, team="A", expected_goals=0.5, was_home=True, team_h_score=2, team_a_score=0),
+                      dict(fixture=1, team="B", expected_goals=0.4, was_home=False, team_h_score=2, team_a_score=0)])
+    a = long_hist(d).set_index("team").loc["A"]
+    assert (a.xg, a.xga, a.gf, a.ga) == (2.0, 0.4, 2, 0)           # player xG summed, opponent's xG becomes xGA, score by side
+    x = pd.DataFrame([dict(home="A", away="B", home_goals=1, away_goals=0, home_xg=1.1, away_xg=0.2)])
+    assert len(long_now(x)) == 2
+    r = lambda xg, xga: pd.Series(dict(xg=xg, xga=xga))
+    assert h2({"a": r(1.5, 1.0), "b": r(1.4, 1.8)})["mainly_defensive"] is True
+    assert h2({"a": r(1.5, 1.0), "b": r(0.8, 1.3)})["mainly_defensive"] is False
