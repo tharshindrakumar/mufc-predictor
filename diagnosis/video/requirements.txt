@@ -1,0 +1,6 @@
+opencv-python==5.1.0.95
+supervision==0.33.1
+torch==2.15.0
+torchvision==0.29.2
+trackers==2.7.1
+ultralytics==8.4.231
