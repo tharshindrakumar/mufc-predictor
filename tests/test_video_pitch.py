@@ -51,3 +51,20 @@ def test_homography_from_projection_round_trips_pitch_points():
     img = (P @ centred.T).T; img = img[:, :2] / img[:, 2:3]
     assert ((img > 0) & (img < [1920, 1080])).all()                         # the camera really sees them
     assert np.allclose(pitch.to_pitch(pitch.homography_from_projection(P), img), pit, atol=1e-3)
+
+def test_homography_track_holds_last_good_until_stale():
+    A, B = np.eye(3), 2 * np.eye(3)
+    h = pitch.HomographyTrack({10: A, 40: B}, hold=15)
+    assert h(5) is None and h(10) is A and h(24) is A and h(26) is None and h(40) is B and h(50) is B
+
+def test_plausible_rejects_nonsense():
+    H = pitch.homography(IMG, pitch.CORNERS)
+    assert pitch.plausible(H, (1920, 1080))
+    assert not pitch.plausible(None, (1920, 1080)) and not pitch.plausible(np.full((3, 3), np.nan), (1920, 1080))
+    assert not pitch.plausible(np.array([[1, 0, 500], [0, 1, 500], [0, 0, 1.0]]), (1920, 1080))   # image centre 500 m away
+
+def test_to_pitch_table_accepts_per_frame_homographies():
+    H = pitch.homography(IMG, pitch.CORNERS)
+    tr = pd.DataFrame(dict(frame=[0, 1], track_id=[1, 1], team=[0, 0], x1=[900, 900], y1=[400, 400], x2=[1000, 1000], y2=[600, 600]))
+    t = pitch.to_pitch_table(tr, lambda f: H if f == 0 else None)           # frame 1 has no calibration
+    assert list(t.frame) == [0]

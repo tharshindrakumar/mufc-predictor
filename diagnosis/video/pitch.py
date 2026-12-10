@@ -37,11 +37,29 @@ def load_calibration(path):
     c = json.load(open(path)); return homography(c["image"], c["pitch"])
 
 def to_pitch_table(tracks, H):
-    """Image-space tracks (frame, track_id, team, x1, y1, x2, y2) -> pitch metres (frame, track_id, team, x, y), dropping points off the pitch."""
+    """Image-space tracks (frame, track_id, team, x1, y1, x2, y2) -> pitch metres (frame, track_id, team, x, y), dropping points off the pitch.
+    H is one 3x3 matrix (static camera) or a callable frame -> matrix or None (per-frame calibration; frames with None are dropped)."""
     import pandas as pd
-    xy = to_pitch(H, foot_points(tracks[["x1", "y1", "x2", "y2"]].to_numpy()))
-    t = tracks[["frame", "track_id", "team"]].copy(); t["x"], t["y"] = xy[:, 0], xy[:, 1]
-    return t[inside(xy)].reset_index(drop=True)
+    cols, parts = ["frame", "track_id", "team"], []
+    for f, g in (tracks.groupby("frame") if callable(H) else [(None, tracks)]):
+        h = H(f) if callable(H) else H
+        if h is None: continue
+        xy = to_pitch(h, foot_points(g[["x1", "y1", "x2", "y2"]].to_numpy()))
+        t = g[cols].copy(); t["x"], t["y"] = xy[:, 0], xy[:, 1]; parts.append(t[inside(xy)])
+    return pd.concat(parts).reset_index(drop=True) if parts else pd.DataFrame(columns=cols + ["x", "y"])
+
+class HomographyTrack:
+    """Per-frame homography from sparse calibrations {frame: H}: each frame uses the latest earlier one, up to `hold` frames old."""
+    def __init__(self, hs, hold=30): self.hs, self.hold, self.frames = hs, hold, np.array(sorted(hs))
+    def __call__(self, frame):
+        i = np.searchsorted(self.frames, frame, side="right") - 1
+        return None if i < 0 or frame - self.frames[i] > self.hold else self.hs[int(self.frames[i])]
+
+def plausible(H, size):
+    """Reject calibrations that put the middle of the image far off the pitch or are not finite (a bad fit, not a camera move)."""
+    if H is None or not np.isfinite(H).all(): return False
+    w, h = size; p = to_pitch(H, [[w / 2, h / 2], [w / 2, h * 0.9]])
+    return bool(np.isfinite(p).all() and (p[:, 0] > -30).all() and (p[:, 0] < PITCH_L + 30).all() and (p[:, 1] > -30).all() and (p[:, 1] < PITCH_W + 30).all())
 
 def homography_from_projection(P):
     """Image -> pitch (0..105 x 0..68 m) homography from a 3x4 camera projection P, as PnLCalib returns per frame.
