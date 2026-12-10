@@ -42,3 +42,11 @@ def to_pitch_table(tracks, H):
     xy = to_pitch(H, foot_points(tracks[["x1", "y1", "x2", "y2"]].to_numpy()))
     t = tracks[["frame", "track_id", "team"]].copy(); t["x"], t["y"] = xy[:, 0], xy[:, 1]
     return t[inside(xy)].reset_index(drop=True)
+
+def homography_from_projection(P):
+    """Image -> pitch (0..105 x 0..68 m) homography from a 3x4 camera projection P, as PnLCalib returns per frame.
+    P maps pitch-centred coordinates (x - 52.5, y - 34, z, 1) to pixels; players stand on z = 0, so drop the z column and invert."""
+    P = np.asarray(P, float); G = P[:, [0, 1, 3]]                    # ground-plane map: (xc, yc, 1) -> pixels
+    shift = np.array([[1, 0, PITCH_L / 2], [0, 1, PITCH_W / 2], [0, 0, 1.0]])   # centred -> corner-origin metres
+    H = shift @ np.linalg.inv(G)
+    return H / H[2, 2]
