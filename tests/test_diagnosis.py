@@ -31,3 +31,11 @@ def test_manager_split_counts_and_flags_small_samples():
     s = split(g, "2026-11-13")
     assert (s["before"]["games"], s["after"]["games"]) == (2, 2)     # the cutoff day counts as after
     assert s["verdict"].startswith("inconclusive")
+
+def test_trailing_at_half_time_uses_each_teams_side():
+    from diagnosis.trailing import team_games as tg, trailing
+    m = pd.DataFrame([dict(Season=2026, HomeTeam="X", AwayTeam="Y", HTHG=0, HTAG=1, FTHG=1, FTAG=1),   # X trails, draws
+                      dict(Season=2026, HomeTeam="Y", AwayTeam="X", HTHG=1, HTAG=0, FTHG=3, FTAG=0)])  # X trails, loses
+    g = tg(m)
+    assert trailing(g, [2026], "X") == dict(games=2, ppg=0.5, not_lost=1)
+    assert trailing(g, [2026], "Y")["games"] == 0                                                      # Y led both at the break
