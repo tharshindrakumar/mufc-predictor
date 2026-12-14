@@ -11,10 +11,10 @@ Hypotheses and pass rules were written first: [HYPOTHESES.md](HYPOTHESES.md).
 
 | | Question | Result |
 |---|---|---|
-| H1 | Is the points gap just luck? | **Not supported.** 11 points vs 17.6 expected, 1.5 sd below. Partly bad finishing (1.29 goals per game from 1.76 xG), and goals conceded (2.14) are above even a poor xGA (2.00). |
-| H2 | Is it mainly defensive? | **Supported.** xGA is up about 0.6 per game on the 2022-26 average while xG is up slightly. |
-| H3 | Do results collapse when behind? | **Inconclusive.** 0 points from 3 games trailing at half-time, against 0.48 per game for the league and 0.75 for United in 2022-25. Three games cannot say. |
-| H4 | Did the manager change move things? | **Inconclusive.** 4 games since the change: xG difference averages -0.80 per game against 0.00 in the 10 before, but with a game-to-game sd of 2.05 that is within noise. The slide started earlier: the xG difference was negative in four straight games from 10 to 31 October. |
+| H1 | Is the points gap just luck? | **Not supported by the pre-written rule, but not significant either.** 11 points vs 17.6 expected, 1.5 sd below, so outside the 1 sd band the rule set. An exact test (every result drawn from its xG chances) gives an 8% chance of 11 points or fewer (16% two-sided), so luck cannot be ruled out at the usual 5% level. The gap is partly finishing (1.29 goals per game from 1.76 xG), and goals conceded (2.14) are above even a poor xGA (2.00). |
+| H2 | Is it mainly defensive? | **Supported, narrowly.** xGA is up about 0.6 per game on the 2022-26 average while xG is up slightly. The rule now also asks that the xGA rise be at least 2 standard errors of this season's mean xGA (0.94 sd over 14 games, so 0.50); 0.6 clears it, but not by much. |
+| H3 | Do results collapse when behind? | **Inconclusive.** 0 points from 3 games trailing at half-time, against 0.48 per game for the league and 0.75 for United in 2022-26 (the seasons 2022-23 to 2025-26). Three games cannot say: 2 standard errors of a 3-game average are well over the 0.5 gap the rule looks for, so the code returns "inconclusive". |
+| H4 | Did the manager change move things? | **Inconclusive.** 4 games since the change: xG difference averages -0.80 per game against 0.00 in the 10 before. The game-to-game sd within the two periods is 1.53 (2.05 was the sd of the 4 games after the change alone), and Welch's t-test gives p = 0.51, so the shift is within noise. The slide started earlier: the xG difference was negative in four straight games from 10 to 31 October. |
 
 ## Limits
 
