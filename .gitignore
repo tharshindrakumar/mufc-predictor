@@ -16,3 +16,24 @@ reports/*
 !reports/ablation.json
 !reports/player_backtest.json
 !reports/impact_test.json
+
+# SoccerNet data rules (non-commercial research only): no broadcast material
+# and no match-level coordinate files in this repo. Keep them on your own machine.
+*.[mM][pP][44]
+*.[mM][kK][vV]
+*.[aA][vV][iI]
+*.[mM][oO][vV]
+*.[wW][eE][bB][mM]
+*.[mM][44][vV]
+*.[mM][tT][sS]
+frames/
+diagnosis/video/data/
+diagnosis/video/output/
+tracks.csv
+pitch.csv
+**/tracks*.csv
+**/pitch*.csv
+diagnosis/video/**/*.parquet
+diagnosis/video/**/*.npy
+diagnosis/video/**/*.npz
+diagnosis/video/**/*.jsonl

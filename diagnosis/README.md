@@ -38,3 +38,19 @@ python -m pytest tests/test_diagnosis.py
 ```
 
 Numbers are as of 2026-12-05 and change as games are played.
+
+## Video track: data use and credits
+
+The video track (detection, tracking and pitch calibration, in `diagnosis/video/`) is built for SoccerNet video and has not been run on real footage yet. It needs SoccerNet's approval of Raw HQ research use first.
+
+What SoccerNet's team agreed by email (12 and 13 Dec 2026):
+
+- SoccerNet data are for **non-commercial research only**. This is an unpaid personal research project.
+- A public personal portfolio may report **aggregate findings** (such as team compactness), link to this code, and show a **2D animation of player positions on a plain pitch drawing** with no video frames, clips or broadcaster graphics.
+- **Kept out of this repo:** broadcast video, frames, clips or screenshots, and **match-level coordinate files** (per-frame tracks or pitch positions). `.gitignore` blocks video files, `frames/`, `tracks*.csv`, `pitch*.csv` and everything under `diagnosis/video/data/` and `diagnosis/video/output/`. Write all per-match outputs to `diagnosis/video/output/`.
+
+If you use SoccerNet, cite:
+
+- Giancola, S., Amine, M., Dghaily, T. and Ghanem, B. (2018). *SoccerNet: A Scalable Dataset for Action Spotting in Soccer Videos.* CVPR Workshops. arXiv:1804.04527.
+- Deliège, A., Cioppa, A., Giancola, S., et al. (2021). *SoccerNet-v2: A Dataset and Benchmarks for Holistic Understanding of Broadcast Soccer Videos.* CVPR Workshops (CVsports). arXiv:2011.13367.
+- Cioppa, A., Giancola, S., Deliège, A., et al. (2022). *SoccerNet-Tracking: Multiple Object Tracking Dataset and Benchmark in Soccer Videos.* CVPR Workshops (CVsports). arXiv:2204.06918.
