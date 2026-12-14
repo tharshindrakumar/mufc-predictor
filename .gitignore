@@ -25,3 +25,6 @@ diagnosis/video/footage/
 diagnosis/video/weights/
 *.pt
 diagnosis/video/external/
+# SoccerNet condition: no match-level coordinate files in the repo, wherever --out points
+diagnosis/video/**/pitch.csv
+diagnosis/video/**/tracks.csv
