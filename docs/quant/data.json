@@ -932,7 +932,7 @@
    }
   ]
  },
- "generated": "2026-12-16T16:12",
+ "generated": "2026-12-16T20:12",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -3660,12 +3660,6 @@
      "status": "d",
      "chance": 75,
      "news": "Knee injury - 75% chance of playing"
-    },
-    {
-     "player": "Mingueza",
-     "status": "d",
-     "chance": 75,
-     "news": "Unspecified injury - 75% chance of playing"
     },
     {
      "player": "Chadi Riad",
@@ -8171,9 +8165,9 @@
      ],
      "score": null,
      "market": [
-      0.7140151494840371,
-      0.17086376629107328,
-      0.11512108422488967
+      0.7103242085781182,
+      0.1726007946236509,
+      0.11707499679823097
      ]
     },
     {
