@@ -48,12 +48,24 @@ def to_pitch_table(tracks, H):
         t = g[cols].copy(); t["x"], t["y"] = xy[:, 0], xy[:, 1]; parts.append(t[inside(xy)])
     return pd.concat(parts).reset_index(drop=True) if parts else pd.DataFrame(columns=cols + ["x", "y"])
 
+def smooth(pt, window=7):
+    """Centred rolling mean of each track's x and y over `window` frames (detection noise, magnified 25x per second, otherwise looks like running)."""
+    pt = pt.sort_values(["track_id", "frame"]).copy()
+    for c in ("x", "y"): pt[c] = pt.groupby("track_id")[c].transform(lambda v: v.rolling(window, center=True, min_periods=1).mean())
+    return pt.sort_values(["frame", "track_id"]).reset_index(drop=True)
+
 class HomographyTrack:
-    """Per-frame homography from sparse calibrations {frame: H}: each frame uses the latest earlier one, up to `hold` frames old."""
+    """Per-frame homography from sparse calibrations {frame: H}. Between two calibrations no more than `hold` frames apart it blends them
+    linearly (the camera pans smoothly, so holding the last one makes every position lag the pan); after the last one, or across a gap,
+    it holds the latest earlier calibration for up to `hold` frames. Blending normalised homographies is exact for small moves."""
     def __init__(self, hs, hold=30): self.hs, self.hold, self.frames = hs, hold, np.array(sorted(hs))
     def __call__(self, frame):
         i = np.searchsorted(self.frames, frame, side="right") - 1
-        return None if i < 0 or frame - self.frames[i] > self.hold else self.hs[int(self.frames[i])]
+        if i < 0 or frame - self.frames[i] > self.hold: return None
+        f0 = int(self.frames[i]); H0 = self.hs[f0]
+        if i + 1 < len(self.frames) and (f1 := int(self.frames[i + 1])) - f0 <= self.hold:
+            t = (frame - f0) / (f1 - f0); return (1 - t) * H0 + t * self.hs[f1]
+        return H0
 
 def plausible(H, size):
     """Reject calibrations that put the middle of the image far off the pitch or are not finite (a bad fit, not a camera move)."""

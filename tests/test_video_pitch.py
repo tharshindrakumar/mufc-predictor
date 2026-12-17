@@ -57,6 +57,11 @@ def test_homography_track_holds_last_good_until_stale():
     h = pitch.HomographyTrack({10: A, 40: B}, hold=15)
     assert h(5) is None and h(10) is A and h(24) is A and h(26) is None and h(40) is B and h(50) is B
 
+def test_homography_track_blends_between_close_calibrations():
+    A, B = np.eye(3), 3 * np.eye(3)
+    h = pitch.HomographyTrack({10: A, 30: B}, hold=25)
+    assert np.allclose(h(10), A) and np.allclose(h(20), 2 * np.eye(3)) and np.allclose(h(30), B) and np.allclose(h(40), B)
+
 def test_plausible_rejects_nonsense():
     H = pitch.homography(IMG, pitch.CORNERS)
     assert pitch.plausible(H, (1920, 1080))
@@ -68,3 +73,9 @@ def test_to_pitch_table_accepts_per_frame_homographies():
     tr = pd.DataFrame(dict(frame=[0, 1], track_id=[1, 1], team=[0, 0], x1=[900, 900], y1=[400, 400], x2=[1000, 1000], y2=[600, 600]))
     t = pitch.to_pitch_table(tr, lambda f: H if f == 0 else None)           # frame 1 has no calibration
     assert list(t.frame) == [0]
+
+def test_smooth_reduces_jitter_but_keeps_the_path():
+    f = np.arange(40); x = f * 0.2 + np.where(f % 2, 0.3, -0.3)               # steady run plus +-0.3 m detection noise
+    t = pd.DataFrame(dict(frame=f, track_id=1, team=0, x=x, y=0.0))
+    s = pitch.smooth(t, window=7)
+    assert np.abs(np.diff(s.x)).max() < np.abs(np.diff(t.x)).max() and abs(s.x.iloc[20] - 4.0) < 0.2
