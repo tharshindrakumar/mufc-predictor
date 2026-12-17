@@ -932,7 +932,7 @@
    }
   ]
  },
- "generated": "2026-12-17T11:50",
+ "generated": "2026-12-17T17:09",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -3123,16 +3123,10 @@
    "elo": 1531.7424931075896,
    "availability": [
     {
-     "player": "Caicedo",
+     "player": "Jo\u00e3o Pedro",
      "status": "d",
      "chance": 75,
-     "news": "Back injury - 75% chance of playing"
-    },
-    {
-     "player": "Jo\u00e3o Pedro",
-     "status": "i",
-     "chance": 0,
-     "news": "Thigh injury - Unknown return date"
+     "news": "Thigh injury - 75% chance of playing"
     },
     {
      "player": "Hato",
@@ -3148,9 +3142,9 @@
     },
     {
      "player": "Emegha",
-     "status": "d",
-     "chance": 50,
-     "news": "Hamstring injury - 50% chance of playing"
+     "status": "i",
+     "chance": 0,
+     "news": "Hamstring injury - Unknown return date"
     },
     {
      "player": "Anselmino",
@@ -3293,16 +3287,6 @@
      "r": 8.1e-05
     },
     {
-     "id": 170,
-     "name": "Emegha",
-     "pos": "FWD",
-     "role": "start",
-     "w": 0.00774,
-     "a": 0.00028,
-     "y": 0.00165,
-     "r": 8e-05
-    },
-    {
      "id": 583,
      "name": "Chavarria",
      "pos": "DEF",
@@ -3311,6 +3295,16 @@
      "a": 0.00065,
      "y": 0.00191,
      "r": 8.9e-05
+    },
+    {
+     "id": 165,
+     "name": "Jo\u00e3o Pedro",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00504,
+     "a": 0.00054,
+     "y": 0.00165,
+     "r": 8e-05
     },
     {
      "id": 101,
@@ -3365,7 +3359,7 @@
    ],
    "yellowsPerMatch": 2.2610526315789476,
    "redsPerMatch": 0.05578947368421053,
-   "missingStarters": 0,
+   "missingStarters": 1,
    "travel": {
     "total": 333,
     "trips": [
@@ -4178,15 +4172,15 @@
     },
     {
      "player": "Larsson",
-     "status": "i",
-     "chance": 0,
-     "news": "Muscular injury - Expected back 26 Dec"
+     "status": "d",
+     "chance": 75,
+     "news": "Muscular injury - 75% chance of playing"
     },
     {
      "player": "Smith Rowe",
-     "status": "i",
-     "chance": 0,
-     "news": "Hip injury - Expected back 26 Dec"
+     "status": "d",
+     "chance": 75,
+     "news": "Hip injury - 75% chance of playing"
     },
     {
      "player": "Lecomte",
@@ -4384,12 +4378,12 @@
      "r": 2.5e-05
     },
     {
-     "id": 266,
-     "name": "Cairney",
+     "id": 635,
+     "name": "Larsson",
      "pos": "MID",
      "role": "sub",
-     "w": 0.00035,
-     "a": 0.00044,
+     "w": 0.00064,
+     "a": 0.00038,
      "y": 0.00057,
      "r": 2.3e-05
     }
@@ -4433,9 +4427,9 @@
    "availability": [
     {
      "player": "McBurnie",
-     "status": "d",
-     "chance": 75,
-     "news": "Thigh injury - 75% chance of playing"
+     "status": "i",
+     "chance": 0,
+     "news": "Thigh injury - Unknown return date"
     },
     {
      "player": "Stroud",
@@ -4578,16 +4572,6 @@
      "r": 8.1e-05
     },
     {
-     "id": 295,
-     "name": "McBurnie",
-     "pos": "FWD",
-     "role": "start",
-     "w": 0.00403,
-     "a": 0.00035,
-     "y": 0.00165,
-     "r": 8e-05
-    },
-    {
      "id": 572,
      "name": "Tzolakis",
      "pos": "GK",
@@ -4626,6 +4610,16 @@
      "a": 0.0013,
      "y": 0.00207,
      "r": 8.1e-05
+    },
+    {
+     "id": 632,
+     "name": "Ansah",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00387,
+     "a": 0.00047,
+     "y": 0.00165,
+     "r": 8e-05
     },
     {
      "id": 286,
@@ -4680,7 +4674,7 @@
    ],
    "yellowsPerMatch": 2.4710526315789476,
    "redsPerMatch": 0.05578947368421053,
-   "missingStarters": 0,
+   "missingStarters": 1,
    "travel": {
     "total": 365,
     "trips": [
@@ -4974,6 +4968,24 @@
    },
    "elo": 1538.1357399510875,
    "availability": [
+    {
+     "player": "Calvert-Lewin",
+     "status": "d",
+     "chance": 75,
+     "news": "Knock - 75% chance of playing"
+    },
+    {
+     "player": "Justin",
+     "status": "d",
+     "chance": 75,
+     "news": "Knock - 75% chance of playing"
+    },
+    {
+     "player": "Gudmundsson",
+     "status": "d",
+     "chance": 75,
+     "news": "Knock - 75% chance of playing"
+    },
     {
      "player": "Okafor",
      "status": "i",
@@ -6571,8 +6583,8 @@
     {
      "player": "Isidor",
      "status": "d",
-     "chance": 50,
-     "news": "Hamstring injury - 50% chance of playing"
+     "chance": 75,
+     "news": "Hamstring injury - 75% chance of playing"
     },
     {
      "player": "Rigg",
@@ -8101,9 +8113,9 @@
      ],
      "score": null,
      "market": [
-      0.5003642838563774,
-      0.24411421817016565,
-      0.25552149797345697
+      0.49845198866699686,
+      0.2440418347398591,
+      0.25750617659314406
      ]
     },
     {
@@ -8117,9 +8129,9 @@
      ],
      "score": null,
      "market": [
-      0.5306888536041994,
-      0.2547482232298,
-      0.21456292316600065
+      0.5330385703512386,
+      0.252871315264923,
+      0.2140901143838384
      ]
     },
     {
@@ -8133,9 +8145,9 @@
      ],
      "score": null,
      "market": [
-      0.5283059100314461,
-      0.23944024023248373,
-      0.23225384973607016
+      0.5168814684347065,
+      0.24124542602844407,
+      0.24187310553684951
      ]
     },
     {
@@ -8165,9 +8177,9 @@
      ],
      "score": null,
      "market": [
-      0.7092222866749673,
-      0.17150789518996348,
-      0.1192698181350692
+      0.7098510293845216,
+      0.1709633367263004,
+      0.11918563388917805
      ]
     },
     {
