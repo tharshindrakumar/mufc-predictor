@@ -36,3 +36,12 @@ def test_checkpoint_and_final_bottom():
     assert bt.checkpoint(s, games=2) == d[2]                        # B reaches 2 games on day 2, A and C on day 3 (index 2)
     assert bt.final_bottom(s, n_down=1) == {"B"}                      # B ends on 2 points, A on 4, C on 10
 
+
+def test_history_relegations_returns_and_censoring():
+    from diagnosis.season import history as h
+    mem = {2000: set("ABCD"), 2001: set("ABCE"), 2002: set("ABCD"), 2003: set("ABCE"), 2004: set("ABCE")}   # D down after 2000, back 2002; E up and fine
+    rel = h.relegations(mem)
+    assert [(r.season, r.club, r.back) for r in rel.itertuples() if r.club == "D"][0] == (2000, "D", 2002)
+    assert rel[(rel.club == "C") & (rel.season == 2001)].back.isna().all()                   # C went down after 2001 and never came back
+    rr = h.return_rates(rel, last=2004, ks=(1,)); assert rr.n[0] > 0 and 0 <= rr.rate[0] <= 1
+    lo, hi = h.wilson(5, 10); assert lo < 0.5 < hi
