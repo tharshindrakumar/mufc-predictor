@@ -41,6 +41,9 @@ def main():
         import dashboard, export_web, injuries, simtrack; injuries.main(); dashboard.main(); export_web.main(); blocks.append(f"[{simtrack.main()}]"); export_web.main()
     except Exception as ex: blocks.append(f"[dashboard failed: {ex}]")
     try:
+        from diagnosis.season import forecast; blocks.append(f"[{forecast.main()}]")
+    except Exception as ex: blocks.append(f"[season forecast failed: {ex}]")   # never let it break the briefing
+    try:
         import publish; blocks.append(publish.main())
     except Exception as ex: blocks.append(f"[publish failed: {ex}]")
     text = "\n\n".join(blocks); print("\n" + text)

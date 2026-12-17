@@ -45,3 +45,10 @@ def test_history_relegations_returns_and_censoring():
     assert rel[(rel.club == "C") & (rel.season == 2001)].back.isna().all()                   # C went down after 2001 and never came back
     rr = h.return_rates(rel, last=2004, ks=(1,)); assert rr.n[0] > 0 and 0 <= rr.rate[0] <= 1
     lo, hi = h.wilson(5, 10); assert lo < 0.5 < hi
+
+def test_forecast_logs_once_per_date(tmp_path, monkeypatch):
+    from diagnosis.season import forecast as fc
+    monkeypatch.setattr(fc, "LOG", tmp_path / "f.csv")
+    first = fc.main(n=300); second = fc.main(n=300)
+    assert "to go down" in first and "already logged" in second
+    assert len(pd.read_csv(tmp_path / "f.csv")) == 20                   # one row per club, not rewritten
