@@ -12,7 +12,7 @@ Fan project, not betting advice. Written before any result was computed.
 |---|---|---|
 | Data | Refresh `data/matches.csv` (football-data.co.uk, as the repo already does). Fetch E0 files for 1993-2009 for the history part. | results 1993-2026 |
 | Simulator | Dixon-Coles team strengths (`dc.py`, fit only on matches before the checkpoint). Remaining fixtures = every home/away pairing not yet played. Simulate goals as Poisson (with the DC low-score correction), 20,000 seasons, count points and goal difference. | finishing-position and bottom-three probabilities per club |
-| Backtest | Same simulator for seasons 2013-2025, from the point where every club had played 11 games, using only earlier data. Compare predicted bottom-three probability with what happened. | Brier score vs baselines, calibration table |
+| Backtest | Same simulator for seasons 2013-2025, from the point where every club had played 15 games (where 2026/27 is now), using only earlier data. Compare predicted bottom-three probability with what happened. | Brier score vs baselines, calibration table |
 | Sensitivity | United's strength under three assumptions: model default, slower decay (long-run quality), faster decay (this season's form). | three relegation probabilities, not one |
 | Return history | For every club relegated from the PL since 1993-94: first later season in which it is back in the PL (E0 membership), censored at 2026. | return curve with Wilson 95% intervals |
 | Combine | P(relegated now) x P(back within k years), and P(relegated now) x P(still out after 10 years). | headline numbers with ranges |

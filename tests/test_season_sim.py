@@ -1,0 +1,29 @@
+import numpy as np, pandas as pd
+from diagnosis.season import season_sim as ss
+
+def model(teams, att=None):
+    n = len(teams); att = np.zeros(n) if att is None else np.array(att, float)
+    return dict(ix={t: i for i, t in enumerate(teams)}, att=att, dfn=np.zeros(n), home=0.25, mu=0.2, rho=-0.05)
+
+def season(rows):
+    return pd.DataFrame([dict(HomeTeam=h, AwayTeam=a, FTHG=hg, FTAG=ag, played=hg is not None) for h, a, hg, ag in rows])
+
+TEAMS = list("ABCDEF")
+
+def test_remaining_and_table_on_a_tiny_season():
+    s = season([("A", "B", 2, 0), ("B", "A", 1, 1), ("C", "A", None, None)])   # C appears only in an unplayed fixture
+    assert ("A", "B") not in ss.remaining(s) and ("B", "C") in ss.remaining(s)
+    t = ss.table(s); assert (t.loc["A", "pts"], t.loc["A", "gd"], t.loc["B", "pts"]) == (4, 2, 1)
+
+def test_bottom_probabilities_sum_to_n_down_and_strength_matters():
+    rows = [(h, a, None, None) for h in TEAMS for a in TEAMS if h != a]
+    s = season(rows); tab = ss.table(s)
+    pos, teams = ss.simulate(model(TEAMS, att=[0.8, 0, 0, 0, 0, -0.8]), tab, ss.remaining(s), n=4000, seed=1)
+    sm = ss.summary(pos, teams, n_down=2)
+    assert abs(sm.p_bottom.sum() - 2) < 1e-9                       # exactly two go down in every simulation
+    assert sm.loc["F", "p_bottom"] > sm.loc["A", "p_bottom"] + 0.3
+
+def test_finished_season_is_deterministic():
+    rows = [("A", "B", 3, 0), ("B", "A", 0, 1), ("A", "C", 1, 0), ("C", "A", 0, 2), ("B", "C", 1, 0), ("C", "B", 0, 0)]
+    s = season(rows); pos, teams = ss.simulate(model(list("ABC")), ss.table(s), ss.remaining(s), n=50)
+    assert (pos[:, teams.index("A")] == 1).all() and (pos[:, teams.index("C")] == 3).all()
