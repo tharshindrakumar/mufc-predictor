@@ -74,5 +74,5 @@ if __name__ == "__main__":
         cap = cv2.VideoCapture(o.video); size = (int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))); cap.release()
         H = pitch.HomographyTrack(calib.calibrate_video(o.video, calib.Calibrator(size, device=o.device or "mps"), o.calib_every, o.max_frames), hold=3 * o.calib_every)
     else: H = pitch.load_calibration(o.calib)
-    pt = pitch.smooth(pitch.to_pitch_table(tr, H)); pt.to_csv(out / "pitch.csv", index=False)
-    n = render.render(pt, out / "pitch.mp4", fps=25 / o.stride); print(f"{tr.track_id.nunique()} tracks, {len(pt)} on-pitch points, {n} frames -> {out}")
+    pt = pitch.smooth(pitch.merge_tracks(pitch.to_pitch_table(tr, H))); pt.to_csv(out / "pitch.csv", index=False)
+    n = render.render(pt, out / "pitch.mp4", fps=25 / o.stride); print(f"{tr.track_id.nunique()} raw tracks -> {pt.track_id.nunique()} after merging, {len(pt)} on-pitch points, {n} frames -> {out}")

@@ -79,3 +79,12 @@ def test_smooth_reduces_jitter_but_keeps_the_path():
     t = pd.DataFrame(dict(frame=f, track_id=1, team=0, x=x, y=0.0))
     s = pitch.smooth(t, window=7)
     assert np.abs(np.diff(s.x)).max() < np.abs(np.diff(t.x)).max() and abs(s.x.iloc[20] - 4.0) < 0.2
+
+def test_merge_tracks_joins_a_broken_identity_but_not_other_teams_or_far_jumps():
+    def seg(tid, team, f0, f1, x0, y0=30.0): return pd.DataFrame(dict(frame=range(f0, f1), track_id=tid, team=team, x=x0 + 0.1 * np.arange(f1 - f0), y=y0))
+    broken = pd.concat([seg(1, 0, 0, 20, 50), seg(2, 0, 25, 45, 52.5)])        # same player: 5-frame gap, 0.6 m apart
+    assert pitch.merge_tracks(broken).track_id.nunique() == 1
+    assert pitch.merge_tracks(pd.concat([seg(1, 0, 0, 20, 50), seg(2, 1, 25, 45, 52.5)])).track_id.nunique() == 2   # other team
+    assert pitch.merge_tracks(pd.concat([seg(1, 0, 0, 20, 50), seg(2, 0, 25, 45, 80.0)])).track_id.nunique() == 2   # 28 m in 0.2 s
+    two = pd.concat([seg(1, 0, 0, 20, 50), seg(2, 0, 0, 20, 50, y0=40.0), seg(3, 0, 25, 45, 52.5), seg(4, 0, 25, 45, 52.5, y0=40.0)])
+    m = pitch.merge_tracks(two); assert m.track_id.nunique() == 2 and not m.duplicated(["frame", "track_id"]).any()   # two players, each joined to the nearer one

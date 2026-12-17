@@ -48,6 +48,25 @@ def to_pitch_table(tracks, H):
         t = g[cols].copy(); t["x"], t["y"] = xy[:, 0], xy[:, 1]; parts.append(t[inside(xy)])
     return pd.concat(parts).reset_index(drop=True) if parts else pd.DataFrame(columns=cols + ["x", "y"])
 
+def merge_tracks(pt, max_gap=40, vmax=9.0, slack=2.0):
+    """Stitch broken identities: a track that ends and a same-team track that starts `max_gap` frames or fewer later, close enough that a
+    player at `vmax` m/s (plus `slack` m of noise) could cover it, are one player. Greedy by distance, one successor and one predecessor each."""
+    if pt.empty: return pt
+    pt = pt.sort_values(["track_id", "frame"]); g = pt.groupby("track_id")
+    first, last = g.first(), g.last(); fps = 25.0; pairs = []
+    for a, ra in last.iterrows():
+        for b, rb in first.iterrows():
+            gap = rb.frame - ra.frame
+            if a == b or ra.team != rb.team or not 0 < gap <= max_gap: continue
+            d = float(np.hypot(ra.x - rb.x, ra.y - rb.y))
+            if d <= vmax * gap / fps + slack: pairs.append((d, a, b))
+    nxt, prev, parent = {}, set(), {t: t for t in first.index}
+    find = lambda t: t if parent[t] == t else find(parent[t])
+    for d, a, b in sorted(pairs):
+        if a in nxt or b in prev or find(a) == find(b): continue
+        nxt[a] = b; prev.add(b); parent[find(b)] = find(a)
+    out = pt.copy(); out["track_id"] = out.track_id.map(find); return out.sort_values(["frame", "track_id"]).reset_index(drop=True)
+
 def smooth(pt, window=7):
     """Centred rolling mean of each track's x and y over `window` frames (detection noise, magnified 25x per second, otherwise looks like running)."""
     pt = pt.sort_values(["track_id", "frame"]).copy()
