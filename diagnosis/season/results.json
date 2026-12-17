@@ -1,0 +1,86 @@
+{
+ "games": 15,
+ "points": 11,
+ "p_down": {
+  "long-run form (slow decay)": 0.17675,
+  "model default": 0.17919999999999997,
+  "this season's form (fast decay)": 0.3058
+ },
+ "return_rates": [
+  {
+   "k": 1,
+   "n": 97,
+   "back": 28,
+   "rate": 0.289,
+   "lo": 0.208,
+   "hi": 0.386
+  },
+  {
+   "k": 2,
+   "n": 94,
+   "back": 37,
+   "rate": 0.394,
+   "lo": 0.301,
+   "hi": 0.495
+  },
+  {
+   "k": 3,
+   "n": 91,
+   "back": 40,
+   "rate": 0.44,
+   "lo": 0.342,
+   "hi": 0.542
+  },
+  {
+   "k": 5,
+   "n": 85,
+   "back": 44,
+   "rate": 0.518,
+   "lo": 0.413,
+   "hi": 0.621
+  },
+  {
+   "k": 10,
+   "n": 70,
+   "back": 47,
+   "rate": 0.671,
+   "lo": 0.555,
+   "hi": 0.77
+  }
+ ],
+ "p_down_and_out_10y": {
+  "low": 0.05807500000000001,
+  "high": 0.10047714285714288
+ },
+ "p_down_and_back_in_1y": {
+  "low": 0.05102061855670102,
+  "high": 0.08827216494845361
+ },
+ "bottom": {
+  "Ipswich": {
+   "p_bottom": 0.929,
+   "mean_place": 19.232
+  },
+  "Coventry": {
+   "p_bottom": 0.872,
+   "mean_place": 18.832
+  },
+  "Crystal Palace": {
+   "p_bottom": 0.49,
+   "mean_place": 17.111
+  },
+  "Sunderland": {
+   "p_bottom": 0.271,
+   "mean_place": 16.076
+  },
+  "Man United": {
+   "p_bottom": 0.179,
+   "mean_place": 15.399
+  },
+  "Fulham": {
+   "p_bottom": 0.152,
+   "mean_place": 15.154
+  }
+ },
+ "n_relegations": 100
+}
