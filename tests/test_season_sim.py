@@ -27,3 +27,12 @@ def test_finished_season_is_deterministic():
     rows = [("A", "B", 3, 0), ("B", "A", 0, 1), ("A", "C", 1, 0), ("C", "A", 0, 2), ("B", "C", 1, 0), ("C", "B", 0, 0)]
     s = season(rows); pos, teams = ss.simulate(model(list("ABC")), ss.table(s), ss.remaining(s), n=50)
     assert (pos[:, teams.index("A")] == 1).all() and (pos[:, teams.index("C")] == 3).all()
+
+def test_checkpoint_and_final_bottom():
+    from diagnosis.season import backtest as bt
+    d = pd.date_range("2020-01-01", periods=6)
+    s = pd.DataFrame(dict(Date=d, HomeTeam=list("ABCABC"), AwayTeam=list("BCABCA"), FTHG=[1, 0, 2, 1, 0, 3], FTAG=[0, 0, 1, 1, 2, 0]))
+    s["played"] = True
+    assert bt.checkpoint(s, games=2) == d[2]                        # B reaches 2 games on day 2, A and C on day 3 (index 2)
+    assert bt.final_bottom(s, n_down=1) == {"B"}                      # B ends on 2 points, A on 4, C on 10
+
