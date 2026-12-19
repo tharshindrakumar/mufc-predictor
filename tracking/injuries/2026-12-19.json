@@ -10,7 +10,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Arsenal",
@@ -23,7 +23,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Aston Villa",
@@ -36,7 +36,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Aston Villa",
@@ -49,7 +49,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Aston Villa",
@@ -62,7 +62,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Bournemouth",
@@ -70,12 +70,12 @@
 "status": "a",
 "chance": null,
 "news": "",
-"minutes": 1343,
+"minutes": 1386,
 "selected_pct": 3.5,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Bournemouth",
@@ -83,12 +83,12 @@
 "status": "a",
 "chance": null,
 "news": "",
-"minutes": 1232,
+"minutes": 1275,
 "selected_pct": 0.3,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Bournemouth",
@@ -101,7 +101,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Bournemouth",
@@ -109,12 +109,12 @@
 "status": "a",
 "chance": null,
 "news": "",
-"minutes": 1194,
-"selected_pct": 38.1,
+"minutes": 1237,
+"selected_pct": 37.8,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Bournemouth",
@@ -122,12 +122,12 @@
 "status": "a",
 "chance": 100,
 "news": "",
-"minutes": 1127,
+"minutes": 1170,
 "selected_pct": 0.3,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Bournemouth",
@@ -140,7 +140,7 @@
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Bournemouth",
@@ -153,7 +153,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Bournemouth",
@@ -161,12 +161,12 @@
 "status": "a",
 "chance": null,
 "news": "",
-"minutes": 1350,
-"selected_pct": 7.4,
+"minutes": 1393,
+"selected_pct": 7.3,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Bournemouth",
@@ -179,7 +179,20 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
+},
+{
+"team": "Brentford",
+"player": "Kelleher",
+"status": "s",
+"chance": 0,
+"news": "Suspended until 30 Dec",
+"minutes": 1380,
+"selected_pct": 6.6,
+"yellows": 0,
+"risk": false,
+"ban_at": 5,
+"next_gw": 17
 },
 {
 "team": "Brentford",
@@ -192,7 +205,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brentford",
@@ -205,33 +218,33 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brentford",
 "player": "Hickey",
 "status": "i",
 "chance": 0,
-"news": "Hamstring injury - Expected back 19 Dec",
+"news": "Hamstring injury - Unknown return date",
 "minutes": 350,
 "selected_pct": 0.0,
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brentford",
 "player": "Schuster",
 "status": "i",
 "chance": 0,
-"news": "Knock - Unknown return date",
+"news": "Ankle injury - Unknown return date",
 "minutes": 298,
 "selected_pct": 0.3,
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brentford",
@@ -239,12 +252,12 @@
 "status": "a",
 "chance": 100,
 "news": "",
-"minutes": 1240,
+"minutes": 1330,
 "selected_pct": 1.4,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brentford",
@@ -252,12 +265,12 @@
 "status": "a",
 "chance": 100,
 "news": "",
-"minutes": 1004,
+"minutes": 1084,
 "selected_pct": 7.9,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brentford",
@@ -270,20 +283,20 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brentford",
 "player": "Wilson",
 "status": "i",
 "chance": 0,
-"news": "Ankle injury - Expected back 19 Dec",
+"news": "Hamstring injury - Unknown return date",
 "minutes": 199,
 "selected_pct": 0.2,
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brighton",
@@ -292,11 +305,11 @@
 "chance": null,
 "news": "",
 "minutes": 1228,
-"selected_pct": 54.3,
+"selected_pct": 54.2,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brighton",
@@ -309,7 +322,7 @@
 "yellows": 2,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brighton",
@@ -322,7 +335,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brighton",
@@ -331,11 +344,11 @@
 "chance": null,
 "news": "",
 "minutes": 1330,
-"selected_pct": 49.9,
+"selected_pct": 49.6,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brighton",
@@ -348,7 +361,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brighton",
@@ -361,7 +374,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brighton",
@@ -374,7 +387,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brighton",
@@ -387,7 +400,7 @@
 "yellows": 3,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Brighton",
@@ -400,7 +413,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Chelsea",
@@ -413,7 +426,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Chelsea",
@@ -426,7 +439,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Chelsea",
@@ -439,7 +452,7 @@
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Chelsea",
@@ -448,11 +461,11 @@
 "chance": null,
 "news": "",
 "minutes": 1116,
-"selected_pct": 5.1,
+"selected_pct": 5.0,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Chelsea",
@@ -465,7 +478,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Chelsea",
@@ -478,7 +491,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Chelsea",
@@ -491,7 +504,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Coventry",
@@ -504,7 +517,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Coventry",
@@ -517,7 +530,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Coventry",
@@ -530,7 +543,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Coventry",
@@ -543,7 +556,20 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
+},
+{
+"team": "Coventry",
+"player": "Yirenkyi",
+"status": "a",
+"chance": 100,
+"news": "",
+"minutes": 707,
+"selected_pct": 0.1,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 17
 },
 {
 "team": "Crystal Palace",
@@ -556,7 +582,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Crystal Palace",
@@ -569,7 +595,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Crystal Palace",
@@ -582,7 +608,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Crystal Palace",
@@ -595,7 +621,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Crystal Palace",
@@ -608,7 +634,7 @@
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Crystal Palace",
@@ -621,7 +647,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Crystal Palace",
@@ -634,7 +660,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Everton",
@@ -647,7 +673,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Everton",
@@ -656,11 +682,11 @@
 "chance": 100,
 "news": "",
 "minutes": 1243,
-"selected_pct": 2.1,
+"selected_pct": 2.2,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Everton",
@@ -673,7 +699,7 @@
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Everton",
@@ -686,7 +712,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Fulham",
@@ -699,7 +725,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Fulham",
@@ -712,7 +738,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Fulham",
@@ -725,7 +751,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Fulham",
@@ -738,7 +764,7 @@
 "yellows": 3,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Fulham",
@@ -751,7 +777,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Fulham",
@@ -759,12 +785,12 @@
 "status": "a",
 "chance": null,
 "news": "",
-"minutes": 1147,
+"minutes": 1189,
 "selected_pct": 0.1,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Fulham",
@@ -777,7 +803,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Hull",
@@ -790,7 +816,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Hull",
@@ -803,7 +829,7 @@
 "yellows": 2,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Hull",
@@ -816,7 +842,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Hull",
@@ -829,7 +855,7 @@
 "yellows": 6,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Hull",
@@ -842,7 +868,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Hull",
@@ -855,7 +881,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Hull",
@@ -868,7 +894,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Hull",
@@ -881,7 +907,7 @@
 "yellows": 3,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Hull",
@@ -889,12 +915,12 @@
 "status": "a",
 "chance": 100,
 "news": "",
-"minutes": 969,
+"minutes": 1011,
 "selected_pct": 4.3,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Hull",
@@ -902,12 +928,25 @@
 "status": "a",
 "chance": 100,
 "news": "",
-"minutes": 522,
+"minutes": 564,
 "selected_pct": 0.0,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
+},
+{
+"team": "Hull",
+"player": "Norton-Cuffy",
+"status": "a",
+"chance": 100,
+"news": "",
+"minutes": 411,
+"selected_pct": 0.4,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 17
 },
 {
 "team": "Ipswich",
@@ -920,7 +959,7 @@
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Ipswich",
@@ -933,7 +972,7 @@
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Ipswich",
@@ -946,7 +985,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Ipswich",
@@ -959,7 +998,7 @@
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Ipswich",
@@ -972,33 +1011,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
-},
-{
-"team": "Leeds",
-"player": "Gudmundsson",
-"status": "d",
-"chance": 75,
-"news": "Knock - 75% chance of playing",
-"minutes": 983,
-"selected_pct": 0.2,
-"yellows": 2,
-"risk": false,
-"ban_at": 5,
-"next_gw": 16
-},
-{
-"team": "Leeds",
-"player": "Justin",
-"status": "d",
-"chance": 75,
-"news": "Knock - 75% chance of playing",
-"minutes": 1271,
-"selected_pct": 3.1,
-"yellows": 2,
-"risk": false,
-"ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Leeds",
@@ -1011,7 +1024,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Leeds",
@@ -1024,7 +1037,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Leeds",
@@ -1032,25 +1045,12 @@
 "status": "a",
 "chance": null,
 "news": "",
-"minutes": 1350,
+"minutes": 1392,
 "selected_pct": 0.8,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
-},
-{
-"team": "Leeds",
-"player": "Calvert-Lewin",
-"status": "d",
-"chance": 75,
-"news": "Knock - 75% chance of playing",
-"minutes": 1299,
-"selected_pct": 26.1,
-"yellows": 3,
-"risk": false,
-"ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Leeds",
@@ -1063,7 +1063,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Liverpool",
@@ -1076,7 +1076,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Liverpool",
@@ -1085,11 +1085,11 @@
 "chance": 25,
 "news": "Knee injury - 25% chance of playing",
 "minutes": 1260,
-"selected_pct": 12.6,
+"selected_pct": 12.7,
 "yellows": 3,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Liverpool",
@@ -1102,7 +1102,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Liverpool",
@@ -1115,7 +1115,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Liverpool",
@@ -1128,7 +1128,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Liverpool",
@@ -1141,7 +1141,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Liverpool",
@@ -1154,7 +1154,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Liverpool",
@@ -1167,7 +1167,7 @@
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Liverpool",
@@ -1180,7 +1180,7 @@
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Man City",
@@ -1193,7 +1193,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Man United",
@@ -1206,7 +1206,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Man United",
@@ -1219,7 +1219,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Man United",
@@ -1232,7 +1232,7 @@
 "yellows": 2,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Man United",
@@ -1245,7 +1245,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Man United",
@@ -1258,7 +1258,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Man United",
@@ -1271,7 +1271,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Man United",
@@ -1284,7 +1284,20 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
+},
+{
+"team": "Newcastle",
+"player": "N.Gonzalez",
+"status": "a",
+"chance": 100,
+"news": "",
+"minutes": 757,
+"selected_pct": 0.2,
+"yellows": 4,
+"risk": true,
+"ban_at": 5,
+"next_gw": 17
 },
 {
 "team": "Newcastle",
@@ -1297,20 +1310,33 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
+},
+{
+"team": "Newcastle",
+"player": "Botman",
+"status": "d",
+"chance": 75,
+"news": "Back injury - 75% chance of playing",
+"minutes": 664,
+"selected_pct": 0.6,
+"yellows": 2,
+"risk": false,
+"ban_at": 5,
+"next_gw": 17
 },
 {
 "team": "Newcastle",
 "player": "Burn",
-"status": "a",
-"chance": 100,
-"news": "",
-"minutes": 719,
+"status": "d",
+"chance": 75,
+"news": "Ankle injury - 75% chance of playing",
+"minutes": 777,
 "selected_pct": 0.9,
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Newcastle",
@@ -1323,46 +1349,33 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Newcastle",
-"player": "Elanga",
-"status": "d",
-"chance": 75,
-"news": "Illness - 75% chance of playing",
-"minutes": 629,
-"selected_pct": 2.1,
-"yellows": 2,
-"risk": false,
+"player": "J.Ramsey",
+"status": "a",
+"chance": 100,
+"news": "",
+"minutes": 545,
+"selected_pct": 0.1,
+"yellows": 4,
+"risk": true,
 "ban_at": 5,
-"next_gw": 16
-},
-{
-"team": "Newcastle",
-"player": "Willock",
-"status": "d",
-"chance": 75,
-"news": "Illness - 75% chance of playing",
-"minutes": 844,
-"selected_pct": 0.4,
-"yellows": 0,
-"risk": false,
-"ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Newcastle",
 "player": "Wissa",
-"status": "a",
-"chance": null,
-"news": "",
-"minutes": 763,
+"status": "s",
+"chance": 0,
+"news": "Suspended until 30 Dec",
+"minutes": 776,
 "selected_pct": 5.9,
-"yellows": 4,
-"risk": true,
+"yellows": 5,
+"risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Nott'm Forest",
@@ -1375,7 +1388,7 @@
 "yellows": 5,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Nott'm Forest",
@@ -1388,7 +1401,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Nott'm Forest",
@@ -1401,7 +1414,7 @@
 "yellows": 4,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Nott'm Forest",
@@ -1414,7 +1427,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Nott'm Forest",
@@ -1427,7 +1440,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Tottenham",
@@ -1440,7 +1453,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Tottenham",
@@ -1453,7 +1466,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Tottenham",
@@ -1466,7 +1479,7 @@
 "yellows": 4,
 "risk": true,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Tottenham",
@@ -1479,7 +1492,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Tottenham",
@@ -1492,7 +1505,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Tottenham",
@@ -1505,7 +1518,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Tottenham",
@@ -1518,7 +1531,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Sunderland",
@@ -1531,7 +1544,7 @@
 "yellows": 2,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Sunderland",
@@ -1544,7 +1557,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Sunderland",
@@ -1557,7 +1570,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Sunderland",
@@ -1570,7 +1583,7 @@
 "yellows": 2,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Sunderland",
@@ -1583,7 +1596,7 @@
 "yellows": 2,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Sunderland",
@@ -1596,7 +1609,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Sunderland",
@@ -1609,7 +1622,7 @@
 "yellows": 1,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Sunderland",
@@ -1622,7 +1635,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Sunderland",
@@ -1635,7 +1648,7 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 },
 {
 "team": "Sunderland",
@@ -1648,6 +1661,6 @@
 "yellows": 0,
 "risk": false,
 "ban_at": 5,
-"next_gw": 16
+"next_gw": 17
 }
 ]
