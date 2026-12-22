@@ -12,9 +12,10 @@ def node():
 def freeze(today=None):
     now = dt.datetime.now(dt.timezone.utc); late = today is None and now.hour >= 11; today = today or now.date().isoformat(); n = node(); data = ROOT / "web/public/data.json"
     if late: today = (now.date() + dt.timedelta(days=1)).isoformat()   # no kickoff times in the data: after 11:00 UTC a same-day game may have started, so only freeze later days
-    if not n or not data.exists(): return 0
+    if not data.exists(): return 0
+    if not n: raise RuntimeError("freeze: node not found")
     out = subprocess.run([n, "scripts/freeze.mjs", str(data), today], cwd=ROOT / "web", capture_output=True, text=True, timeout=120)
-    if out.returncode: return 0
+    if out.returncode: raise RuntimeError(f"freeze: {out.stderr[-300:]}")
     seen = {(r["gw"], r["home"], r["away"]) for r in read_log() if valid(r)}; new = []
     for line in out.stdout.splitlines():
         r = json.loads(line)

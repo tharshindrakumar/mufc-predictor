@@ -1,3 +1,4 @@
+import pytest
 import numpy as np, pandas as pd
 from diagnosis.season import season_sim as ss
 
@@ -47,6 +48,8 @@ def test_history_relegations_returns_and_censoring():
     lo, hi = h.wilson(5, 10); assert lo < 0.5 < hi
 
 def test_forecast_logs_once_per_date(tmp_path, monkeypatch):
+    from config import DATA
+    if not (DATA / "matches.csv").exists(): pytest.skip("needs data/matches.csv (downloaded by run.py, not in the repo)")
     from diagnosis.season import forecast as fc
     monkeypatch.setattr(fc, "LOG", tmp_path / "f.csv")
     first = fc.main(n=300); second = fc.main(n=300)

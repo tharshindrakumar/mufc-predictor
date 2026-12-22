@@ -1,9 +1,14 @@
 """One command: refresh data, find the next games, predict the next league game, attach news.  python run.py
 Schedule it, e.g. crontab: 0 8 * * * cd <this dir> && python3 run.py >> reports/run.log 2>&1"""
-import subprocess, sys, datetime as dt
+import re, subprocess, sys, datetime as dt
 import pandas as pd
 import fetch, nextgame
 from config import *
+
+def failures(blocks):
+    """Steps that broke: the tracker, dashboard, season forecast or publish. Optional data sources ("skipped") do not count."""
+    bad = re.compile(r"^\[?(tracker|dashboard|season forecast|publish)[^\]\n]*(failed|ABORTED)")
+    return [b.splitlines()[0][:200] for b in blocks if bad.match(b) or "(logging failed:" in b]
 
 def main():
     fetch.main()   # sys.argv carries --no-weather if you want it skipped
@@ -48,6 +53,7 @@ def main():
     except Exception as ex: blocks.append(f"[publish failed: {ex}]")
     text = "\n\n".join(blocks); print("\n" + text)
     (REPORTS / "latest.md").write_text(text)
+    if failures(blocks): sys.exit("FAILED: " + " | ".join(failures(blocks)))   # after publishing, so good data still goes out but the cloud run goes red
 
 if __name__ == "__main__":
     main()

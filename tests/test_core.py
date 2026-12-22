@@ -95,3 +95,11 @@ def test_simtrack_ignores_blank_frozen_scores(tmp_path, monkeypatch):
     xg = tmp_path / "xg.csv"; xg.write_text("gw,home,away,home_xg,home_scorers\n1,A,B,1.0,\n")
     monkeypatch.setattr(simtrack, "LOG", log); monkeypatch.setattr(simtrack, "XG", xg)
     assert simtrack.settle() == []
+
+
+def test_run_goes_red_only_for_real_failures():
+    import run
+    ok = ["[minutes skipped: Timeout]", "[tracker] logged 0 new predictions\n# 2026/27", "publish: pushed", "publish: nothing new"]
+    bad = ["[tracker failed: boom]", "[dashboard failed: boom]", "[season forecast failed: x]", "publish: push failed: x", "publish: ABORTED, the API key appears",
+           "[tracker] logged 0 (logging failed: x) new predictions"]
+    assert run.failures(ok) == [] and len(run.failures(ok + bad)) == len(bad)
