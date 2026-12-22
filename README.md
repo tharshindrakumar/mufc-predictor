@@ -2,13 +2,24 @@
 
 [![tests](https://github.com/tharshindrakumar/mufc-predictor/actions/workflows/ci.yml/badge.svg)](https://github.com/tharshindrakumar/mufc-predictor/actions)
 
-**Live:** [interactive app](https://tharshindrakumar.github.io/mufc-predictor/), [model spec](https://tharshindrakumar.github.io/mufc-predictor/about.html), [scoring dashboard](https://tharshindrakumar.github.io/mufc-predictor/dashboard.html). Pages rebuild from `docs/` each time the daily run pushes.
+**Live:** [interactive app](https://tharshindrakumar.github.io/mufc-predictor/), [model spec](https://tharshindrakumar.github.io/mufc-predictor/about.html), [scoring dashboard](https://tharshindrakumar.github.io/mufc-predictor/dashboard.html)
 
-An end-to-end forecasting pipeline for every Premier League match, with Manchester United as the flagship case (daily briefing, manager-tenure features, club-specific tests): automated data ingestion, ~110 leakage-controlled
-features, five model families, an ensemble whose weights are learned from walk-forward out-of-sample log loss, and a daily briefing that
-detects the next fixture and attaches fresh news. Unofficial fan project, not betting advice.
+A forecasting pipeline for every Premier League match that freezes its predictions before kickoff and scores them against bookmaker odds. A scheduled GitHub Actions job refreshes the data, logs forecasts, settles results and redeploys the site. Manchester United gets the extra detail. Unofficial fan project, not betting advice, not affiliated with any club or league.
 
-## Results (walk-forward backtest, 1,630 matches, seasons 2022–2026)
+## Does it beat the bookmakers?
+
+**No.** In the backtest the bookmakers are better. The live test is too short to say either way.
+
+**Live forward test**, 50 matches (gameweeks 12 to 16, as of 22 December 2026; current numbers in [`tracking/summary.md`](tracking/summary.md)):
+
+| | This model | Bookmakers |
+|---|---|---|
+| Log loss (lower is better) | 1.032 | 1.043 |
+| Right outcome picked | 44% | 46% |
+
+The paired log loss difference is 0.011 in the model's favour with a standard error of 0.023, so it is noise. The live model uses no odds.
+
+## Backtest (walk-forward, 1,630 matches, seasons 2022–2026)
 
 Every model is trained only on matches before the season it predicts (Dixon-Coles refit monthly). Lower log loss is better.
 
@@ -24,77 +35,59 @@ Every model is trained only on matches before the season it predicts (Dixon-Cole
 | Ensemble + odds | 0.970 | 53.9% |
 
 **Findings**
-- Bookmaker odds are the strongest single predictor; stacking got a learned weight of 1.0 on them and added nothing. The ensemble without odds
-  beats every single non-market model, but only slightly (0.986 vs 0.988 for ratings alone, within noise).
-- Permutation importance on a held-out period: 56 of 108 features are noise. Elo difference alone carries ~20x the signal of the next feature.
-- Predicted probabilities are well calibrated (e.g. matches predicted 57% home-win were won 58% of the time).
-- Niche-variable tests (`analysis.py`): ~20 hypotheses tested on all 6,190 league matches and again on Man United alone, *relative to bookmaker
-  expectation*: a "blockbuster game release distracts players" window (GTA V, RDR2, EA FC, GTA VI), weather, kickoff time, rest, travel, derbies,
-  Christmas, referee, manager tenure. None survives Bonferroni correction (strongest: home teams underperform the market over Christmas, raw p=0.005,
-  corrected p=0.10). The GTA VI effect itself is untestable (no post-release outcomes yet).
+- Bookmaker odds are the strongest single predictor. Stacking gave them a weight of 1.0, so adding the models to the odds gained nothing.
+- The ensemble without odds beats every single non-market model, but only just (0.986 v 0.988 for ratings alone, within noise).
+- 56 of 108 features are noise on permutation importance. Elo difference carries far more signal than anything else.
+- Probabilities are well calibrated: matches predicted at 57% for a home win were won 58% of the time.
 
-Full tables: [`reports/backtest.txt`](reports/backtest.txt), [`reports/niche_variable_tests.txt`](reports/niche_variable_tests.txt).
+## Testing the odd ideas
+Manager changes, European congestion, travel, weather, referees, kit clashes, altitude, full moons and video game releases were all built as variables and tested against what the bookmakers expected.
 
-## Dashboard
-`python dashboard.py` writes a self-contained `docs/index.html` (no JS libraries; light/dark; mobile-friendly; table view under every chart) from the repo's result files;
-`run.py` refreshes it daily. Publish `docs/` with GitHub Pages and put the URL at the top of this README.
+- **76 league-wide tests, none survives correction for multiple testing** (`analysis.py`).
+- Adding the factor groups did not improve forecasts (`ablate.py`), so the live model ignores them. The app shows them as context only.
+- Missing usual starters do matter: about 0.08 goals of goal difference each over 1,675 matches. A player "impact" weighting did no better than a plain count, and the count adds nothing once bookmaker odds are included (`impact.py`).
 
-## Quant app (React + Tailwind)
-`web/` is a Vite + React + Tailwind v4 single-page app. It opens on a league overview (club picker, every match by gameweek, season record, power ratings, a what-if sandbox for any fixture). Picking a club re-colours the page and points the sandbox at that club's next game; Man United, the favourite, also gets the full tactical board (click the pitch for top-down formations).
-Club palettes come from each club's 2026/27 home kit (the hero is the shirt colour, the trim is the kit's secondary colour; `src` in `config.py` marks which clubs' colours are stated in kit coverage and which are assumed from traditional kits). Colours are nudged only as far as needed for readable text and tested for contrast. `cd web && npm install && npm run build` writes `docs/quant/`; `python export_web.py` (run daily by `run.py`) refreshes `docs/quant/data.json` without a rebuild. Share a club with `?club=Arsenal`.
-Seasons roll over on 1 July: the tracker keeps logging the current season live and earlier seasons stay as history (model v bookmaker) in `tracking/summary.md` and the app.
-Formations come from `tracking/formations.json` (set with `set_formation.py`, labelled by source).
+## What else is here
+- **App** (`web/`, React, Vite, Tailwind): league and club views, a what-if sandbox, a match simulator, results against forecasts, and a note on each feature saying what it cannot do.
+- **Match simulator:** scorelines come from the Dixon-Coles grid; scorers, assists and cards from public FPL season rates and an assumed lineup. The simulated "average game" is also frozen before kickoff and scored against what happened (`simtrack.py`).
+- **[United diagnosis](diagnosis/README.md):** why the 2026/27 season went wrong, with hypotheses and pass rules written first.
+- **[Season simulator](diagnosis/season/README.md):** relegation odds from 20,000 simulated seasons, backtested on 2013 to 2025.
+- **Video tracking** (`diagnosis/video/`, experimental): detects and tracks players in a clip and maps them to pitch coordinates. Unit tested; no accuracy figures yet. Needs its own `requirements.txt`, and depends on Ultralytics, which is AGPL-licensed.
 
 ## Pipeline
 
 ```
-fetch.py      football-data.co.uk results + odds (2010→), Open-Meteo stadium weather
-features.py   Elo, pi-ratings, rolling form (3/5/10 + EWM), venue splits, H2H, rest/congestion, xG proxy, finishing luck,
-              2nd-half goals, referee, travel/derby, Shin de-vigged market + O/U + Asian handicap, manager tenure, game-release windows
-dc.py         Dixon-Coles attack/defence model with exponential time decay and low-score correction
-predict.py    walk-forward backtest -> learned ensemble weights (leave-one-season-out) -> calibrated W/D/L, xG, scoreline, O2.5, BTTS
-analysis.py   hypothesis tests of niche variables against bookmaker-adjusted results (league-wide + Man United)
-nextgame.py   next-fixture detection (all competitions) + Google News headlines tagged for injury/suspension/manager/transfer
-dashboard.py  static recruiter-facing dashboard (docs/index.html)
-run.py        one command: refresh -> next game -> prediction -> news briefing (reports/latest.md); cron-friendly
+run.py          daily job: fetch -> features -> forecasts -> settle -> app data -> commit
+fetch.py        results and odds (football-data.co.uk, 2010 on), stadium weather (Open-Meteo)
+features.py     Elo, pi-ratings, form, venue, head-to-head, rest, travel and the context variables
+dc.py           Dixon-Coles attack/defence model with time decay
+predict.py      walk-forward backtest, learned ensemble weights, win/draw/loss and scoreline
+track.py        forward test: log before kickoff, score against de-vigged odds
+export_web.py   data for the app
 ```
+
+The daily job is [`.github/workflows/daily.yml`](.github/workflows/daily.yml). It fails loudly if a step breaks.
 
 ## Quickstart
 ```bash
-pip install -r requirements.txt
-python fetch.py                       # first run downloads weather for ~40 grounds (rate-limited, resumable)
-python run.py --no-weather            # daily briefing for the next league game
-python predict.py --opp Arsenal --venue away --date 2026-12-20 [--odds H D A] [--backtest]   # Man United fixture
-python predict.py --home Arsenal --away "Man City" --date 2026-11-29 --team Arsenal              # any league fixture
-pip install -r requirements-dev.txt && pytest
+pip install -r requirements.txt -r requirements-dev.txt
+python fetch.py                        # first run downloads the data (rate-limited, resumable)
+python predict.py --backtest --home Arsenal --away "Man City" --date 2026-12-26 --team Arsenal
+python run.py                          # the full daily job; note it commits and pushes at the end
+pytest
+cd web && npm install && npm test && npm run build
 ```
 
-## Engineering notes
-- **Leakage control:** every rolling feature is `shift(1)`-ed; a unit test rewrites a match result and asserts that no feature of that match
-  (or earlier ones) changes, while later ones do.
-- **Honest evaluation:** time-ordered splits only; ensemble weights are scored leave-one-season-out so the reported ensemble number isn't fit on itself.
-- **Multiple testing:** niche-variable p-values are Bonferroni-corrected.
-- Hand-maintained context (managers, game releases, stadium coordinates, prior assumptions) lives in `config.py`.
+All core data is free and needs no key. Two optional keys, each in an environment variable or a gitignored file in `data/`: `ODDS_API_KEY` (upcoming odds) and `APIFOOTBALL_KEY` (goal and card minutes).
 
-## Context factors, tested (evidence first)
-Manager tenure and bounce (Wikidata), Europe-aware congestion and rotation proxies (fixturedownload European feeds), card accumulation (FPL), bogey teams, revenge games, streaks, referee history with a club, shirt-colour clashes, stadium altitude and fun calendar factors (full moon, Friday 13th, clock changes) are built as variables and tested against the bookmakers in `analysis.py` (76 league-wide tests, none survive the multiple-testing correction).
-`ablate.py` then tests whether adding each group improves the forecasts: it does not, so the live model stays v1 and the factors are shown as context. Result: `reports/ablation.json`.
-
-## Tactical styles and the match simulator
-- **Tactical tags:** every team carries any number of 14 style tags (deep block, dominates shots, counter-attacking, set-piece heavy, physical, leaky, tight, open or cagey games, fast starters, late finishers...) derived from its last 10 matches' shots, goals, corners, fouls and cards (football-data has no possession or passing data). Each club's record against every style is compared with what the bookmakers expected; no style stands out.
-- **Match simulator:** the scoreline comes from the Dixon-Coles grid (and follows the sandbox sliders); scorers, assists and cards are allocated from each player's season rates in the public FPL data and an assumed lineup. It is a simulation, not a prediction. `player_backtest.py` backtests the player layer on this season's finished gameweeks (`reports/player_backtest.json`): scorer probabilities beat an even split across the lineup; card rates use position averages because individual card history did not beat them.
-
-## Optional free data sources
-- **Weather forecast** (Open-Meteo, no key), **ground altitude** (Open-Meteo elevation), **managers** (Wikidata), **European fixtures** (fixturedownload.com), **FPL feed** (injuries, cards, xG, XIs and player rates): all keyless.
-- **The Odds API** (free key you create yourself): put it in `ODDS_API_KEY` or `data/odds_api.key`; upcoming odds then show as a thin bookmaker bar in the app. Skipped cleanly without a key.
-- **API-Football** (free key you create yourself): put it in `APIFOOTBALL_KEY` or `data/apifootball.key`. `minutes.py` pools real goal and card minutes (one request per match, about 90 a run, cached; a few days to build up) into one league-wide distribution that places events in the simulated games. Skipped cleanly without a key.
-- **FPL history** (public dataset, vaastav/Fantasy-Premier-League, 2020/21 onwards, downloaded into `data/fpl_hist/`, not committed): `impact.py` tests whether missing usual starters, weighted by a player "impact" score, explain goal difference beyond team strength. Result in `reports/impact_test.json`: a simple count of missing starters matters (about 0.08 goals each), the impact weighting did not beat the count, and nothing is left over once bookmaker odds are included.
-- **Average game v real life** (just for fun): `simtrack.py` freezes the app's average game (score, scorers, assisters, yellows) for each upcoming fixture before kickoff in `tracking/sim_predictions.jsonl`, then scores it against the public FPL per-match stats once the match is played: scoreline, goals, assists, yellow and red cards. It uses the app's own JavaScript (`web/scripts/freeze.mjs`), so it needs Node on the machine.
+## How the evaluation stays honest
+- Rolling features use only earlier matches. A unit test rewrites a result and checks that no feature of that match or an earlier one changes.
+- Splits are by time only, and ensemble weights are scored leave-one-season-out.
+- Forecasts are logged before kickoff, and the model is not changed mid-season.
+- **A known gap:** from 3 to 22 December 2026 a bug froze blank scores for the simulated average game, so gameweeks 15 and 16 are missing from that side tracker. Win/draw/loss forecasts were not affected.
 
 ## Limitations
-- No lineups, injuries, player-level data, squad age or per-match xG (Understat/FBref block automated access); xG is a shot-based proxy.
-- Premier League opponents only; European/cup opponents are not rated (the briefing flags this and predicts the next league game).
-- Upcoming-match odds are only available when football-data.co.uk has published them or you pass `--odds`; without odds, expect roughly
-  ratings-level accuracy, not market-level.
-- News is surfaced as tagged headlines for a human; it does not feed the model (no way to validate it historically with free data).
-- Manager dates in `config.py` were compiled from news searches; verify before relying on them.
+- The forecast model has no lineup, injury or player input. Those appear only in the simulator and the what-if sandbox.
+- The expected-goals input to the model is a shot-based proxy.
+- Only Premier League teams are rated; European and cup opponents are not.
+- Lineups and formations in the app are assumed, not confirmed.
