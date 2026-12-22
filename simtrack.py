@@ -15,7 +15,7 @@ def freeze(today=None):
     if not n or not data.exists(): return 0
     out = subprocess.run([n, "scripts/freeze.mjs", str(data), today], cwd=ROOT / "web", capture_output=True, text=True, timeout=120)
     if out.returncode: return 0
-    seen = {(r["gw"], r["home"], r["away"]) for r in read_log()}; new = []
+    seen = {(r["gw"], r["home"], r["away"]) for r in read_log() if valid(r)}; new = []
     for line in out.stdout.splitlines():
         r = json.loads(line)
         if (r["gw"], r["home"], r["away"]) not in seen: new.append(dict(r, logged_at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")))
@@ -25,6 +25,9 @@ def freeze(today=None):
 
 def read_log():
     return [json.loads(x) for x in LOG.read_text().splitlines() if x.strip()] if LOG.exists() else []
+
+def valid(r):
+    return None not in r["goals"]   # 3 to 22 Dec 2026 a bug froze blank scores: those lines stay in the log but count for nothing
 
 def counts(cell):
     out = {}
@@ -53,7 +56,7 @@ def settle():
     xg = pd.read_csv(XG)
     if "home_scorers" not in xg.columns: return None
     rows = []
-    for p in read_log():
+    for p in filter(valid, read_log()):
         m = xg[(xg.gw == p["gw"]) & (xg.home == p["home"]) & (xg.away == p["away"])]
         if len(m) == 1 and pd.notna(m.iloc[0].home_xg): rows.append(dict(home=p["home"], away=p["away"], gw=p["gw"], **compare(p, m.iloc[0])))   # blank xG marks double gameweeks, not separable
     return rows
@@ -66,7 +69,7 @@ def summarise(rows, pending):
     return out
 
 def main():
-    n = freeze(); rows = settle(); log = read_log()
+    n = freeze(); rows = settle(); log = [r for r in read_log() if valid(r)]
     if rows is None: return f"simtrack: froze {n}, nothing to settle yet"
     OUT.write_text(json.dumps(summarise(rows, len(log) - len(rows)), indent=1)); return f"simtrack: froze {n} new, {len(rows)} settled"
 

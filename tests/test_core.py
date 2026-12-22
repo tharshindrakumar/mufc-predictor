@@ -87,3 +87,11 @@ def test_simtrack_goal_difference_is_right_without_an_exact_score():
     r = simtrack.compare(dict(goals=[2, 0], events=[]), row)
     assert r["gd"] and not r["exact"] and r["result"]
     assert not simtrack.compare(dict(goals=[1, 0], events=[]), row)["gd"]
+
+
+def test_simtrack_ignores_blank_frozen_scores(tmp_path, monkeypatch):
+    import simtrack
+    log = tmp_path / "sim.jsonl"; log.write_text('{"gw":1,"home":"A","away":"B","goals":[null,null],"events":[]}\n')
+    xg = tmp_path / "xg.csv"; xg.write_text("gw,home,away,home_xg,home_scorers\n1,A,B,1.0,\n")
+    monkeypatch.setattr(simtrack, "LOG", log); monkeypatch.setattr(simtrack, "XG", xg)
+    assert simtrack.settle() == []

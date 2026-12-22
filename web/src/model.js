@@ -18,7 +18,7 @@ export function wdl(G) {
 // Scenario = user assumptions applied on top of the fitted lambdas. The fitted model has no injury input; the missing-starter effect is the one measured in impact.py
 // (about 0.08 goals of goal difference per missing usual starter over 1,675 matches), split evenly between the side's scoring and its opponent's.
 export const PER_STARTER = 0.04;
-export function scenario(base, { adv, def, own, opp: oppMissing }) {
+export function scenario(base, { adv = 0, def = 0, own = 0, opp: oppMissing = 0 } = {}) {
   const venue = [1 + adv, 1 - adv / 2];                       // + favours the home side
   const shift = PER_STARTER * (oppMissing - own);              // goals moved from the opponent to the focus side
   const me = Math.max(0.05, (base.muHome ? base.lambdaHome * venue[0] : base.lambdaAway * venue[1]) * Math.exp(-0.3 * def) + shift);
