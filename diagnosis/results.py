@@ -24,14 +24,29 @@ def team_games(x, team=TEAM):
         pts = 3 * (gf > ga) + (gf == ga)
         e = 3 * pw + pd_
         rows.append(dict(gw=r.gw, opp=r.away if r.home == team else r.home, gf=gf, ga=ga, pts=pts, xpts=e,
-                         var=9 * pw + pd_ - e ** 2))
+                         var=9 * pw + pd_ - e ** 2, pw=pw, pd=pd_, pl=pl))
     return pd.DataFrame(rows)
 
+def points_distribution(g):
+    """Exact probability of each season points total if every result were drawn from its xG win/draw/loss chances.
+    Index = total points. Built by convolving the games one at a time, so no normal approximation is needed."""
+    dist = np.array([1.0])
+    for r in g.itertuples():
+        step = np.zeros(4); step[0], step[1], step[3] = r.pl, r.pd, r.pw
+        dist = np.convolve(dist, step)
+    return dist
+
 def summary(g):
-    """Actual vs expected points, and how many sd apart (the sd is the luck you'd expect from xG alone)."""
+    """Actual vs expected points. sd and z are the normal-approximation view (sd = the luck you'd expect from xG alone).
+    p_low is the exact one-sided p-value: the chance, under the xG model, of a total this low or lower.
+    p_two is the two-sided version (double the smaller tail, capped at 1). 'significant' uses the usual 5% two-sided level."""
     sd = g["var"].sum() ** 0.5
-    return dict(games=len(g), pts=int(g.pts.sum()), xpts=round(g.xpts.sum(), 1), sd=round(sd, 1),
-                z=round((g.pts.sum() - g.xpts.sum()) / sd, 2))
+    dist, pts = points_distribution(g), int(g.pts.sum())
+    p_low, p_high = dist[:pts + 1].sum(), dist[pts:].sum()
+    p_two = min(1.0, 2 * min(p_low, p_high))
+    return dict(games=len(g), pts=pts, xpts=round(float(g.xpts.sum()), 1), sd=round(float(sd), 1),
+                z=round(float((pts - g.xpts.sum()) / sd), 2), p_low=round(float(p_low), 3), p_two=round(float(p_two), 3),
+                significant=bool(p_two < 0.05))
 
 if __name__ == "__main__":
     g = team_games(pd.read_csv(ROOT / "tracking" / "fpl_xg.csv"))

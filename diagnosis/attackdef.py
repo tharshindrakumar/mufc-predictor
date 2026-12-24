@@ -1,4 +1,4 @@
-"""H2: is the decline attack or defence? Team xG for/against per game, United vs the league, current season vs 2022-25."""
+"""H2: is the decline attack or defence? Team xG for/against per game, United vs the league, current season vs 2022-26 (the four seasons 2022-23 to 2025-26)."""
 import sys
 from pathlib import Path
 import pandas as pd
@@ -7,6 +7,7 @@ from config import DATA, ROOT
 
 HIST = ["2022-23", "2023-24", "2024-25", "2025-26"]   # FPL history has team xG from 2022-23 only
 UNITED = {"hist": "Man Utd", "now": "Man United"}      # the two feeds spell the club differently
+NOISE_SE = 2   # the xGA rise must be at least this many standard errors of this season's mean xGA (about a 95% bar)
 
 def long_hist(d):
     """FPL player rows -> one row per team per fixture: xg (sum of player xG), goals for/against, xga (the opponent's xg)."""
@@ -25,16 +26,26 @@ def long_now(x):
     return pd.concat([h[cols], a[cols]])
 
 def season_table(t, club):
-    """Per-game means for every team, with league rank (1 = best) for attack and defence, then the club's row."""
-    g = t.groupby("team").agg(games=("xg", "size"), xg=("xg", "mean"), xga=("xga", "mean"), gf=("gf", "mean"), ga=("ga", "mean"))
-    g["att_rank"] = g.xg.rank(ascending=False).astype(int); g["def_rank"] = g.xga.rank().astype(int)
+    """Per-game means for every team, with league rank (1 = best) for attack and defence, then the club's row.
+    xga_sd is the game-to-game sd of xG against, used to judge whether a change is bigger than noise.
+    Ties share the better rank (1, 2, 2, 4), rather than an average like 2.5 that would then be cut down to 2."""
+    g = t.groupby("team").agg(games=("xg", "size"), xg=("xg", "mean"), xga=("xga", "mean"), xga_sd=("xga", "std"),
+                              gf=("gf", "mean"), ga=("ga", "mean"))
+    g["att_rank"] = g.xg.rank(ascending=False, method="min").astype(int); g["def_rank"] = g.xga.rank(method="min").astype(int)
     return g.loc[club].round(2)
 
 def h2(rows):
-    """rows: {season: club row}. Compare the latest season with the mean of the earlier ones."""
+    """rows: {season: club row}. Compare the latest season with the mean of the earlier ones.
+    Mainly defensive needs both:
+      1. the xGA rise is more than twice any xG fall (the pre-written rule in HYPOTHESES.md), and
+      2. the xGA rise is real: at least NOISE_SE standard errors of this season's mean xGA (xga_sd / sqrt(games)).
+    Without 2, any tiny xGA rise would count whenever attack held up, since twice a zero fall is zero.
+    The baseline's own error is left out: it averages four full seasons, so it is much smaller than this season's."""
     seasons = list(rows); now = rows[seasons[-1]]; prev = pd.DataFrame([rows[s] for s in seasons[:-1]]).mean()
     d_att, d_def = now.xg - prev.xg, now.xga - prev.xga     # d_att < 0 = attack worse; d_def > 0 = defence worse
-    return dict(xg_change=round(d_att, 2), xga_change=round(d_def, 2), mainly_defensive=bool(d_def > 2 * max(-d_att, 0)))
+    se = now.xga_sd / now.games ** 0.5
+    return dict(xg_change=round(float(d_att), 2), xga_change=round(float(d_def), 2), xga_se=round(float(se), 2),
+                mainly_defensive=bool(d_def > 2 * max(-d_att, 0) and d_def >= NOISE_SE * se))
 
 if __name__ == "__main__":
     rows = {s: season_table(long_hist(pd.read_csv(DATA / "fpl_hist" / f"{s}.csv")), UNITED["hist"]) for s in HIST}

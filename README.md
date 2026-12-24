@@ -53,6 +53,7 @@ Manager changes, European congestion, travel, weather, referees, kit clashes, al
 - **[United diagnosis](diagnosis/README.md):** why the 2026/27 season went wrong, with hypotheses and pass rules written first.
 - **[Season simulator](diagnosis/season/README.md):** relegation odds from 20,000 simulated seasons, backtested on 2013 to 2025.
 - **Video tracking** (`diagnosis/video/`, experimental): detects and tracks players in a clip and maps them to pitch coordinates. Unit tested; no accuracy figures yet. Needs its own `requirements.txt`, and depends on Ultralytics, which is AGPL-licensed.
+- **SoccerNet data** (gated, non-commercial research only): used only by the video track. No footage or match-level coordinate files are committed; see [diagnosis/README.md](diagnosis/README.md#video-track-data-use-and-credits) for the terms and citations.
 
 ## Pipeline
 
