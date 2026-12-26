@@ -1,6 +1,27 @@
 {
  "results": [
   {
+   "gw": 17,
+   "date": "2026-12-26",
+   "home": "Aston Villa",
+   "away": "Leeds",
+   "score": [
+    2,
+    0
+   ],
+   "actual": 0,
+   "p": [
+    0.4778,
+    0.2723,
+    0.2499
+   ],
+   "pick": 0,
+   "avg": [
+    1,
+    0
+   ]
+  },
+  {
    "gw": 16,
    "date": "2026-12-21",
    "home": "Chelsea",
@@ -398,30 +419,9 @@
     null,
     null
    ]
-  },
-  {
-   "gw": 15,
-   "date": "2026-12-12",
-   "home": "Liverpool",
-   "away": "Leeds",
-   "score": [
-    0,
-    0
-   ],
-   "actual": 1,
-   "p": [
-    0.6181,
-    0.213,
-    0.1689
-   ],
-   "pick": 0,
-   "avg": [
-    null,
-    null
-   ]
   }
  ],
- "travelAvg": 425,
+ "travelAvg": 438,
  "simTrack": {
   "n": 29,
   "pending": 30,
@@ -932,7 +932,7 @@
    }
   ]
  },
- "generated": "2026-12-26T12:27",
+ "generated": "2026-12-26T16:48",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -2603,54 +2603,7 @@
      "trip": 62
     }
    },
-   "ctx": {
-    "home": {
-     "mgr_days": 1277.0,
-     "mgr_n": 56.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": 0.073,
-     "unbeaten": 3.0,
-     "winless": 0.0,
-     "h2h_last_gd": 0.0,
-     "bogey": -0.04
-    },
-    "away": {
-     "mgr_days": 720.0,
-     "mgr_n": 75.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": -0.01,
-     "unbeaten": 0.0,
-     "winless": 6.0,
-     "h2h_last_gd": 0.0,
-     "bogey": 0.04
-    },
-    "tags": {
-     "home": [
-      "dominant",
-      "shot_heavy",
-      "tight",
-      "cagey",
-      "late_finisher"
-     ],
-     "away": [
-      "deep_block",
-      "open_games",
-      "card_prone"
-     ]
-    }
-   },
+   "ctx": null,
    "home": "Leeds",
    "away": "Everton",
    "date": "2027-01-01",
@@ -2682,57 +2635,7 @@
      "trip": 64
     }
    },
-   "ctx": {
-    "home": {
-     "mgr_days": 2570.0,
-     "mgr_n": 200.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": 0.099,
-     "unbeaten": 11.0,
-     "winless": 0.0,
-     "h2h_last_gd": 4.0,
-     "bogey": null
-    },
-    "away": {
-     "mgr_days": 193.0,
-     "mgr_n": 18.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": -0.071,
-     "unbeaten": 0.0,
-     "winless": 10.0,
-     "h2h_last_gd": -4.0,
-     "bogey": null
-    },
-    "tags": {
-     "home": [
-      "clinical",
-      "tight",
-      "open_games",
-      "fast_starter",
-      "late_finisher",
-      "card_prone"
-     ],
-     "away": [
-      "deep_block",
-      "physical",
-      "leaky",
-      "open_games",
-      "card_prone"
-     ]
-    }
-   },
+   "ctx": null,
    "home": "Arsenal",
    "away": "Ipswich",
    "date": "2027-01-02",
@@ -2764,61 +2667,7 @@
      "trip": 123
     }
    },
-   "ctx": {
-    "home": {
-     "mgr_days": 213.0,
-     "mgr_n": 18.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": -0.012,
-     "unbeaten": 1.0,
-     "winless": 4.0,
-     "h2h_last_gd": 0.0,
-     "bogey": 0.001
-    },
-    "away": {
-     "mgr_days": 1523.0,
-     "mgr_n": 157.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": 0.011,
-     "unbeaten": 12.0,
-     "winless": 0.0,
-     "h2h_last_gd": 0.0,
-     "bogey": -0.001
-    },
-    "tags": {
-     "home": [
-      "dominant",
-      "shot_heavy",
-      "physical",
-      "set_pieces",
-      "tight",
-      "cagey",
-      "fast_starter"
-     ],
-     "away": [
-      "shot_heavy",
-      "clinical",
-      "physical",
-      "set_pieces",
-      "open_games",
-      "fast_starter",
-      "late_finisher",
-      "card_prone"
-     ]
-    }
-   },
+   "ctx": null,
    "home": "Bournemouth",
    "away": "Aston Villa",
    "date": "2027-01-02",
@@ -2850,57 +2699,7 @@
      "trip": 11
     }
    },
-   "ctx": {
-    "home": {
-     "mgr_days": 554.0,
-     "mgr_n": 56.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": 0.063,
-     "unbeaten": 0.0,
-     "winless": 1.0,
-     "h2h_last_gd": 0.0,
-     "bogey": -0.011
-    },
-    "away": {
-     "mgr_days": 47.0,
-     "mgr_n": 8.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": 0.018,
-     "unbeaten": 3.0,
-     "winless": 1.0,
-     "h2h_last_gd": 0.0,
-     "bogey": 0.011
-    },
-    "tags": {
-     "home": [
-      "deep_block",
-      "clinical",
-      "leaky",
-      "fast_starter"
-     ],
-     "away": [
-      "deep_block",
-      "clinical",
-      "counter",
-      "leaky",
-      "open_games",
-      "fast_starter",
-      "card_prone"
-     ]
-    }
-   },
+   "ctx": null,
    "home": "Brentford",
    "away": "Crystal Palace",
    "date": "2027-01-02",
@@ -2932,60 +2731,7 @@
      "trip": 203
     }
    },
-   "ctx": {
-    "home": {
-     "mgr_days": 915.0,
-     "mgr_n": 94.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 4.0,
-     "post_break": 0.0,
-     "park_gap": 0.018,
-     "unbeaten": 4.0,
-     "winless": 0.0,
-     "h2h_last_gd": -3.0,
-     "bogey": 0.078
-    },
-    "away": {
-     "mgr_days": 45.0,
-     "mgr_n": 8.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": -0.016,
-     "unbeaten": 0.0,
-     "winless": 2.0,
-     "h2h_last_gd": 3.0,
-     "bogey": -0.078
-    },
-    "tags": {
-     "home": [
-      "dominant",
-      "shot_heavy",
-      "physical",
-      "tight",
-      "cagey",
-      "card_prone"
-     ],
-     "away": [
-      "dominant",
-      "shot_heavy",
-      "physical",
-      "set_pieces",
-      "leaky",
-      "open_games",
-      "fast_starter",
-      "card_prone"
-     ]
-    }
-   },
+   "ctx": null,
    "home": "Brighton",
    "away": "Man United",
    "date": "2027-01-02",
@@ -3017,56 +2763,7 @@
      "trip": 91
     }
    },
-   "ctx": {
-    "home": {
-     "mgr_days": 212.0,
-     "mgr_n": 18.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": -0.015,
-     "unbeaten": 2.0,
-     "winless": 0.0,
-     "h2h_last_gd": null,
-     "bogey": null
-    },
-    "away": {
-     "mgr_days": 765.0,
-     "mgr_n": 18.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": 0.298,
-     "unbeaten": 1.0,
-     "winless": 3.0,
-     "h2h_last_gd": null,
-     "bogey": null
-    },
-    "tags": {
-     "home": [
-      "dominant",
-      "shot_heavy",
-      "physical",
-      "set_pieces",
-      "cagey",
-      "fast_starter",
-      "card_prone"
-     ],
-     "away": [
-      "deep_block",
-      "leaky",
-      "open_games"
-     ]
-    }
-   },
+   "ctx": null,
    "home": "Liverpool",
    "away": "Coventry",
    "date": "2027-01-02",
@@ -3098,51 +2795,7 @@
      "trip": 108
     }
    },
-   "ctx": {
-    "home": {
-     "mgr_days": 180.0,
-     "mgr_n": 18.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": 0.048,
-     "unbeaten": 5.0,
-     "winless": 0.0,
-     "h2h_last_gd": 0.0,
-     "bogey": -0.292
-    },
-    "away": {
-     "mgr_days": 178.0,
-     "mgr_n": 18.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": 0.117,
-     "unbeaten": 0.0,
-     "winless": 8.0,
-     "h2h_last_gd": 0.0,
-     "bogey": 0.292
-    },
-    "tags": {
-     "home": [
-      "shot_heavy",
-      "physical",
-      "fast_starter"
-     ],
-     "away": [
-      "cagey",
-      "card_prone"
-     ]
-    }
-   },
+   "ctx": null,
    "home": "Nott'm Forest",
    "away": "Fulham",
    "date": "2027-01-02",
@@ -3255,57 +2908,7 @@
      "trip": 249
     }
    },
-   "ctx": {
-    "home": {
-     "mgr_days": 186.0,
-     "mgr_n": 18.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 4.0,
-     "post_break": 0.0,
-     "park_gap": 0.079,
-     "unbeaten": 0.0,
-     "winless": 2.0,
-     "h2h_last_gd": -1.0,
-     "bogey": -0.067
-    },
-    "away": {
-     "mgr_days": 151.0,
-     "mgr_n": 18.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 4.0,
-     "post_break": 0.0,
-     "park_gap": -0.052,
-     "unbeaten": 2.0,
-     "winless": 0.0,
-     "h2h_last_gd": 1.0,
-     "bogey": 0.067
-    },
-    "tags": {
-     "home": [
-      "dominant",
-      "shot_heavy",
-      "set_pieces",
-      "open_games",
-      "late_finisher",
-      "card_prone"
-     ],
-     "away": [
-      "physical",
-      "set_pieces",
-      "cagey",
-      "fast_starter",
-      "card_prone"
-     ]
-    }
-   },
+   "ctx": null,
    "home": "Chelsea",
    "away": "Newcastle",
    "date": "2027-01-03",
@@ -3337,57 +2940,7 @@
      "trip": 158
     }
    },
-   "ctx": {
-    "home": {
-     "mgr_days": 188.0,
-     "mgr_n": 18.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 5.0,
-     "post_break": 0.0,
-     "park_gap": 0.038,
-     "unbeaten": 6.0,
-     "winless": 0.0,
-     "h2h_last_gd": 0.0,
-     "bogey": -0.068
-    },
-    "away": {
-     "mgr_days": 278.0,
-     "mgr_n": 25.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 5.0,
-     "post_break": 0.0,
-     "park_gap": 0.064,
-     "unbeaten": 0.0,
-     "winless": 4.0,
-     "h2h_last_gd": 0.0,
-     "bogey": 0.068
-    },
-    "tags": {
-     "home": [
-      "dominant",
-      "shot_heavy",
-      "set_pieces",
-      "open_games"
-     ],
-     "away": [
-      "dominant",
-      "shot_heavy",
-      "physical",
-      "set_pieces",
-      "tight",
-      "cagey",
-      "card_prone"
-     ]
-    }
-   },
+   "ctx": null,
    "home": "Man City",
    "away": "Tottenham",
    "date": "2027-01-03",
@@ -3930,6 +3483,12 @@
    "elo": 1554.6065661058126,
    "availability": [
     {
+     "player": "Truffert",
+     "status": "s",
+     "chance": 0,
+     "news": "Suspended until 2 Jan"
+    },
+    {
      "player": "Sanchez",
      "status": "i",
      "chance": 0,
@@ -3943,11 +3502,6 @@
     }
    ],
    "cards": [
-    {
-     "player": "Truffert",
-     "yellows": 4,
-     "banAt": 5
-    },
     {
      "player": "Smith",
      "yellows": 4,
@@ -4022,16 +3576,6 @@
      "role": "start",
      "w": 0.00065,
      "a": 0.00077,
-     "y": 0.00189,
-     "r": 9.1e-05
-    },
-    {
-     "id": 61,
-     "name": "Truffert",
-     "pos": "DEF",
-     "role": "start",
-     "w": 0.00023,
-     "a": 0.00084,
      "y": 0.00189,
      "r": 9.1e-05
     },
@@ -4116,6 +3660,16 @@
      "r": 9.1e-05
     },
     {
+     "id": 62,
+     "name": "Diakit\u00e9",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00054,
+     "a": 0.0005,
+     "y": 0.00189,
+     "r": 9.1e-05
+    },
+    {
      "id": 67,
      "name": "Rayan",
      "pos": "MID",
@@ -4168,15 +3722,10 @@
    ],
    "yellowsPerMatch": 2.1189473684210527,
    "redsPerMatch": 0.08736842105263158,
-   "missingStarters": 0,
+   "missingStarters": 1,
    "travel": {
-    "total": 419,
+    "total": 532,
     "trips": [
-     {
-      "opp": "Tottenham",
-      "date": "2026-12-26",
-      "mi": 97
-     },
      {
       "opp": "Crystal Palace",
       "date": "2026-12-30",
@@ -4191,6 +3740,11 @@
       "opp": "Nott'm Forest",
       "date": "2027-01-24",
       "mi": 155
+     },
+     {
+      "opp": "Leeds",
+      "date": "2027-02-05",
+      "mi": 211
      }
     ]
    }
@@ -4454,13 +4008,8 @@
    "redsPerMatch": 0.1473684210526316,
    "missingStarters": 1,
    "travel": {
-    "total": 341,
+    "total": 374,
     "trips": [
-     {
-      "opp": "Ipswich",
-      "date": "2026-12-26",
-      "mi": 73
-     },
      {
       "opp": "Coventry",
       "date": "2026-12-30",
@@ -4475,6 +4024,11 @@
       "opp": "Everton",
       "date": "2027-01-24",
       "mi": 176
+     },
+     {
+      "opp": "Nott'm Forest",
+      "date": "2027-02-06",
+      "mi": 106
      }
     ]
    }
@@ -4732,13 +4286,8 @@
    "redsPerMatch": 0.08736842105263158,
    "missingStarters": 0,
    "travel": {
-    "total": 430,
+    "total": 590,
     "trips": [
-     {
-      "opp": "Fulham",
-      "date": "2026-12-26",
-      "mi": 43
-     },
      {
       "opp": "Tottenham",
       "date": "2026-12-29",
@@ -4753,6 +4302,11 @@
       "opp": "Newcastle",
       "date": "2027-01-30",
       "mi": 291
+     },
+     {
+      "opp": "Man United",
+      "date": "2027-02-09",
+      "mi": 203
      }
     ]
    }
@@ -5611,6 +5165,11 @@
    "cards": [
     {
      "player": "Mykolenko",
+     "yellows": 4,
+     "banAt": 5
+    },
+    {
+     "player": "Grealish",
      "yellows": 4,
      "banAt": 5
     },
@@ -6676,12 +6235,6 @@
    "elo": 1549.5196573062885,
    "availability": [
     {
-     "player": "Ampadu",
-     "status": "s",
-     "chance": 0,
-     "news": "Suspended until 29 Dec"
-    },
-    {
      "player": "Gudmundsson",
      "status": "d",
      "chance": 50,
@@ -6795,6 +6348,16 @@
      "r": 9.1e-05
     },
     {
+     "id": 338,
+     "name": "Ampadu",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00058,
+     "a": 0.00085,
+     "y": 0.00212,
+     "r": 8.3e-05
+    },
+    {
      "id": 339,
      "name": "Longstaff",
      "pos": "MID",
@@ -6848,11 +6411,11 @@
      "id": 335,
      "name": "Stach",
      "pos": "MID",
-     "role": "start",
-     "w": 0.00178,
-     "a": 0.00093,
-     "y": 0.00212,
-     "r": 8.3e-05
+     "role": "sub",
+     "w": 0.00049,
+     "a": 0.00026,
+     "y": 0.00059,
+     "r": 2.3e-05
     },
     {
      "id": 336,
@@ -6893,29 +6456,14 @@
      "a": 0.00012,
      "y": 0.00053,
      "r": 2.5e-05
-    },
-    {
-     "id": 343,
-     "name": "James",
-     "pos": "MID",
-     "role": "sub",
-     "w": 0.00081,
-     "a": 0.00054,
-     "y": 0.00059,
-     "r": 2.3e-05
     }
    ],
    "yellowsPerMatch": 1.9089473684210527,
    "redsPerMatch": 0.027368421052631584,
-   "missingStarters": 1,
+   "missingStarters": 0,
    "travel": {
-    "total": 393,
+    "total": 366,
     "trips": [
-     {
-      "opp": "Aston Villa",
-      "date": "2026-12-26",
-      "mi": 89
-     },
      {
       "opp": "Hull",
       "date": "2026-12-29",
@@ -6930,6 +6478,11 @@
       "opp": "Coventry",
       "date": "2027-01-31",
       "mi": 92
+     },
+     {
+      "opp": "Everton",
+      "date": "2027-02-10",
+      "mi": 62
      }
     ]
    }
@@ -6971,12 +6524,6 @@
      "status": "i",
      "chance": 0,
      "news": "Knee injury - Unknown return date"
-    },
-    {
-     "player": "Leoni",
-     "status": "d",
-     "chance": 50,
-     "news": "Knee injury - 50% chance of playing"
     },
     {
      "player": "Endo",
@@ -8287,6 +7834,12 @@
      "news": "Knee injury - 50% chance of playing"
     },
     {
+     "player": "N.Angulo",
+     "status": "s",
+     "chance": 0,
+     "news": "Suspended until 2 Jan"
+    },
+    {
      "player": "Xhaka",
      "status": "i",
      "chance": 0,
@@ -8297,12 +7850,6 @@
      "status": "i",
      "chance": 0,
      "news": "Unspecified injury - Unknown return date"
-    },
-    {
-     "player": "Isidor",
-     "status": "d",
-     "chance": 75,
-     "news": "Hamstring injury - 75% chance of playing"
     },
     {
      "player": "Rigg",
@@ -8317,21 +7864,21 @@
      "news": "Hamstring injury - Expected back 16 Jan"
     },
     {
-     "player": "Ballard",
-     "status": "i",
-     "chance": 0,
-     "news": "Hamstring injury - Expected back 2 Jan"
-    },
-    {
      "player": "Alderete",
      "status": "d",
      "chance": 75,
      "news": "Illness - 75% chance of playing"
+    },
+    {
+     "player": "Mundle",
+     "status": "i",
+     "chance": 0,
+     "news": "Knee injury - Expected back 2 Jan"
     }
    ],
    "cards": [
     {
-     "player": "N.Angulo",
+     "player": "Hume",
      "yellows": 4,
      "banAt": 5
     }
@@ -8448,16 +7995,6 @@
      "r": 8.3e-05
     },
     {
-     "id": 551,
-     "name": "N.Angulo",
-     "pos": "MID",
-     "role": "start",
-     "w": 0.00116,
-     "a": 0.00066,
-     "y": 0.00212,
-     "r": 8.3e-05
-    },
-    {
      "id": 613,
      "name": "Ahoka",
      "pos": "MID",
@@ -8481,11 +8018,11 @@
      "id": 545,
      "name": "Sadiki",
      "pos": "MID",
-     "role": "sub",
-     "w": 0.00019,
-     "a": 0.00016,
-     "y": 0.00059,
-     "r": 2.3e-05
+     "role": "start",
+     "w": 0.00068,
+     "a": 0.00057,
+     "y": 0.00212,
+     "r": 8.3e-05
     },
     {
      "id": 542,
@@ -8518,6 +8055,16 @@
      "r": 2.3e-05
     },
     {
+     "id": 532,
+     "name": "Ballard",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00018,
+     "a": 0.00012,
+     "y": 0.00053,
+     "r": 2.5e-05
+    },
+    {
      "id": 535,
      "name": "Alderete",
      "pos": "DEF",
@@ -8530,15 +8077,10 @@
    ],
    "yellowsPerMatch": 2.0289473684210524,
    "redsPerMatch": 0.17736842105263156,
-   "missingStarters": 0,
+   "missingStarters": 1,
    "travel": {
-    "total": 704,
+    "total": 675,
     "trips": [
-     {
-      "opp": "Everton",
-      "date": "2026-12-26",
-      "mi": 120
-     },
      {
       "opp": "Man United",
       "date": "2026-12-30",
@@ -8553,6 +8095,11 @@
       "opp": "Tottenham",
       "date": "2027-01-31",
       "mi": 235
+     },
+     {
+      "opp": "Hull",
+      "date": "2027-02-09",
+      "mi": 91
      }
     ]
    }
@@ -10008,11 +9555,7 @@
       0.2499
      ],
      "score": null,
-     "market": [
-      0.4492547559118677,
-      0.2773714786012907,
-      0.2733737654868416
-     ]
+     "market": null
     },
     {
      "home": "Everton",
@@ -10025,9 +9568,9 @@
      ],
      "score": null,
      "market": [
-      0.504921287640921,
-      0.2808691531450893,
-      0.21420955921398976
+      0.006298743010253947,
+      0.056690193323848566,
+      0.9370110636658975
      ]
     },
     {
@@ -10041,9 +9584,9 @@
      ],
      "score": null,
      "market": [
-      0.21320256865680437,
-      0.2534695124250367,
-      0.533327918918159
+      0.004661160095037168,
+      0.004719277196137761,
+      0.9906195627088251
      ]
     },
     {
@@ -10057,9 +9600,9 @@
      ],
      "score": null,
      "market": [
-      0.14556583108656196,
-      0.19111414843568267,
-      0.6633200204777554
+      0.1764392849123246,
+      0.21819913538113897,
+      0.6053615797065365
      ]
     },
     {
@@ -10073,9 +9616,9 @@
      ],
      "score": null,
      "market": [
-      0.20371325759237846,
-      0.2272663536182436,
-      0.569020388789378
+      0.1526898994494954,
+      0.6082464147045744,
+      0.2390636858459301
      ]
     },
     {
@@ -10089,9 +9632,9 @@
      ],
      "score": null,
      "market": [
-      0.27076446246819347,
-      0.24810845304605028,
-      0.48112708448575625
+      0.2517479597382938,
+      0.24582612598396467,
+      0.5024259142777416
      ]
     },
     {
@@ -10105,9 +9648,9 @@
      ],
      "score": null,
      "market": [
-      0.4356023716379819,
-      0.27384215550780616,
-      0.2905554728542119
+      0.7862805032299058,
+      0.1879433509330669,
+      0.02577614583702723
      ]
     },
     {
@@ -10121,9 +9664,9 @@
      ],
      "score": null,
      "market": [
-      0.2006057477266176,
-      0.21720809986219902,
-      0.5821861524111834
+      0.20137938588299353,
+      0.21716045601948245,
+      0.581460158097524
      ]
     },
     {
@@ -10137,9 +9680,9 @@
      ],
      "score": null,
      "market": [
-      0.1167632669287939,
-      0.1848792070902699,
-      0.6983575259809361
+      0.11628433581999062,
+      0.1846330275765075,
+      0.6990826366035019
      ]
     },
     {
@@ -10153,9 +9696,9 @@
      ],
      "score": null,
      "market": [
-      0.4605684658025389,
-      0.2585020783322369,
-      0.28092945586522416
+      0.4559765795193722,
+      0.25903020909526714,
+      0.2849932113853606
      ]
     }
    ]
@@ -10174,9 +9717,9 @@
      ],
      "score": null,
      "market": [
-      0.2029891550579717,
-      0.22530764924084443,
-      0.5717031957011839
+      0.19655635349843537,
+      0.2253795184605683,
+      0.5780641280409963
      ]
     },
     {
@@ -10190,9 +9733,9 @@
      ],
      "score": null,
      "market": [
-      0.1852715082414509,
-      0.25377821578906556,
-      0.5609502759694837
+      0.19477318086397377,
+      0.26004562981406865,
+      0.5451811893219576
      ]
     },
     {
@@ -10206,9 +9749,9 @@
      ],
      "score": null,
      "market": [
-      0.3734926950265956,
-      0.27289190788026974,
-      0.3536153970931347
+      0.3466296451194032,
+      0.2741788036868205,
+      0.3791915511937762
      ]
     },
     {
@@ -10222,9 +9765,9 @@
      ],
      "score": null,
      "market": [
-      0.3542436385859971,
-      0.24229344589493293,
-      0.40346291551907004
+      0.36868339317029086,
+      0.24262028161237645,
+      0.3886963252173326
      ]
     },
     {
@@ -10270,9 +9813,9 @@
      ],
      "score": null,
      "market": [
-      0.16367573407985322,
-      0.22136636890783173,
-      0.614957897012315
+      0.14334109071735215,
+      0.20806524244688904,
+      0.6485936668357588
      ]
     },
     {
@@ -10423,9 +9966,9 @@
      ],
      "score": null,
      "market": [
-      0.47170226732398374,
-      0.28576437391976256,
-      0.2425333587562538
+      0.47644084368102246,
+      0.27600648315581666,
+      0.24755267316316085
      ]
     },
     {
