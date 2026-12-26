@@ -1,4 +1,4 @@
-# 2026/27 (current season, live): 50 settled, 20 pending
+# 2026/27 (current season, live): 50 settled, 30 pending
 Log loss (lower = better): model 1.032 vs bookmakers 1.043; accuracy 44.0% vs 46.0%; model closer on 21/50 matches.
 Paired difference (model - bookmakers): -0.011 +/- 0.023 (negative = model better; ignore until n > ~100).
 Man United only: 5 matches, model 0.777 vs bookmakers 0.815
