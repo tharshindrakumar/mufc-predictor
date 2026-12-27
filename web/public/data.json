@@ -3,6 +3,132 @@
   {
    "gw": 17,
    "date": "2026-12-26",
+   "home": "Newcastle",
+   "away": "Man City",
+   "score": [
+    1,
+    2
+   ],
+   "actual": 2,
+   "p": [
+    0.2323,
+    0.2139,
+    0.5538
+   ],
+   "pick": 2,
+   "avg": [
+    1,
+    2
+   ]
+  },
+  {
+   "gw": 17,
+   "date": "2026-12-26",
+   "home": "Hull",
+   "away": "Liverpool",
+   "score": [
+    1,
+    1
+   ],
+   "actual": 1,
+   "p": [
+    0.277,
+    0.2734,
+    0.4496
+   ],
+   "pick": 2,
+   "avg": [
+    1,
+    0
+   ]
+  },
+  {
+   "gw": 17,
+   "date": "2026-12-26",
+   "home": "Everton",
+   "away": "Sunderland",
+   "score": [
+    0,
+    2
+   ],
+   "actual": 2,
+   "p": [
+    0.4996,
+    0.2807,
+    0.2197
+   ],
+   "pick": 0,
+   "avg": [
+    1,
+    0
+   ]
+  },
+  {
+   "gw": 17,
+   "date": "2026-12-26",
+   "home": "Fulham",
+   "away": "Brighton",
+   "score": [
+    0,
+    4
+   ],
+   "actual": 2,
+   "p": [
+    0.2898,
+    0.2838,
+    0.4263
+   ],
+   "pick": 2,
+   "avg": [
+    0,
+    1
+   ]
+  },
+  {
+   "gw": 17,
+   "date": "2026-12-26",
+   "home": "Ipswich",
+   "away": "Brentford",
+   "score": [
+    0,
+    0
+   ],
+   "actual": 1,
+   "p": [
+    0.1854,
+    0.2115,
+    0.6031
+   ],
+   "pick": 2,
+   "avg": [
+    1,
+    2
+   ]
+  },
+  {
+   "gw": 17,
+   "date": "2026-12-26",
+   "home": "Tottenham",
+   "away": "Bournemouth",
+   "score": [
+    1,
+    0
+   ],
+   "actual": 0,
+   "p": [
+    0.3508,
+    0.2753,
+    0.3739
+   ],
+   "pick": 2,
+   "avg": [
+    1,
+    1
+   ]
+  },
+  {
+   "gw": 17,
+   "date": "2026-12-26",
    "home": "Aston Villa",
    "away": "Leeds",
    "score": [
@@ -293,135 +419,9 @@
     null,
     null
    ]
-  },
-  {
-   "gw": 15,
-   "date": "2026-12-13",
-   "home": "Arsenal",
-   "away": "Bournemouth",
-   "score": [
-    4,
-    1
-   ],
-   "actual": 0,
-   "p": [
-    0.6687,
-    0.1993,
-    0.1319
-   ],
-   "pick": 0,
-   "avg": [
-    null,
-    null
-   ]
-  },
-  {
-   "gw": 15,
-   "date": "2026-12-13",
-   "home": "Brighton",
-   "away": "Everton",
-   "score": [
-    2,
-    1
-   ],
-   "actual": 0,
-   "p": [
-    0.604,
-    0.2328,
-    0.1632
-   ],
-   "pick": 0,
-   "avg": [
-    null,
-    null
-   ]
-  },
-  {
-   "gw": 15,
-   "date": "2026-12-13",
-   "home": "Sunderland",
-   "away": "Nott'm Forest",
-   "score": [
-    2,
-    2
-   ],
-   "actual": 1,
-   "p": [
-    0.3392,
-    0.306,
-    0.3548
-   ],
-   "pick": 2,
-   "avg": [
-    null,
-    null
-   ]
-  },
-  {
-   "gw": 15,
-   "date": "2026-12-12",
-   "home": "Man City",
-   "away": "Chelsea",
-   "score": [
-    3,
-    3
-   ],
-   "actual": 1,
-   "p": [
-    0.6686,
-    0.1814,
-    0.15
-   ],
-   "pick": 0,
-   "avg": [
-    null,
-    null
-   ]
-  },
-  {
-   "gw": 15,
-   "date": "2026-12-12",
-   "home": "Fulham",
-   "away": "Brentford",
-   "score": [
-    0,
-    2
-   ],
-   "actual": 2,
-   "p": [
-    0.3876,
-    0.2603,
-    0.3521
-   ],
-   "pick": 0,
-   "avg": [
-    null,
-    null
-   ]
-  },
-  {
-   "gw": 15,
-   "date": "2026-12-12",
-   "home": "Ipswich",
-   "away": "Newcastle",
-   "score": [
-    0,
-    3
-   ],
-   "actual": 2,
-   "p": [
-    0.2666,
-    0.2578,
-    0.4756
-   ],
-   "pick": 2,
-   "avg": [
-    null,
-    null
-   ]
   }
  ],
- "travelAvg": 438,
+ "travelAvg": 444,
  "simTrack": {
   "n": 29,
   "pending": 30,
@@ -932,7 +932,7 @@
    }
   ]
  },
- "generated": "2026-12-26T16:48",
+ "generated": "2026-12-27T11:58",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -949,586 +949,8 @@
   "Sunderland",
   "Tottenham"
  ],
- "snapshotDate": "2026-12-26",
+ "snapshotDate": "2026-12-27",
  "fixtures": [
-  {
-   "edge": {
-    "home": {
-     "rest": 4.0,
-     "load": 2,
-     "miles14": 118,
-     "trip": 0
-    },
-    "away": {
-     "rest": 6.0,
-     "load": 2,
-     "miles14": 62,
-     "trip": 89
-    }
-   },
-   "ctx": {
-    "home": {
-     "mgr_days": 1516.0,
-     "mgr_n": 155.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 5.0,
-     "post_break": 0.0,
-     "park_gap": 0.011,
-     "unbeaten": 12.0,
-     "winless": 0.0,
-     "h2h_last_gd": 0.0,
-     "bogey": 0.104
-    },
-    "away": {
-     "mgr_days": 1271.0,
-     "mgr_n": 54.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": 0.073,
-     "unbeaten": 3.0,
-     "winless": 0.0,
-     "h2h_last_gd": 0.0,
-     "bogey": -0.104
-    },
-    "tags": {
-     "home": [
-      "shot_heavy",
-      "clinical",
-      "physical",
-      "set_pieces",
-      "tight",
-      "open_games",
-      "fast_starter",
-      "late_finisher",
-      "card_prone"
-     ],
-     "away": [
-      "dominant",
-      "shot_heavy",
-      "tight",
-      "cagey",
-      "late_finisher"
-     ]
-    }
-   },
-   "home": "Aston Villa",
-   "away": "Leeds",
-   "date": "2026-12-26",
-   "gw": 17,
-   "p": [
-    0.4778,
-    0.2723,
-    0.2499
-   ],
-   "lambdaHome": 1.5193373819640836,
-   "lambdaAway": 1.1703293026920396,
-   "elo": [
-    1580.8401833929834,
-    1549.5196573062885
-   ]
-  },
-  {
-   "edge": {
-    "home": {
-     "rest": 6.0,
-     "load": 2,
-     "miles14": 299,
-     "trip": 0
-    },
-    "away": {
-     "rest": 6.0,
-     "load": 2,
-     "miles14": 0,
-     "trip": 120
-    }
-   },
-   "ctx": {
-    "home": {
-     "mgr_days": 714.0,
-     "mgr_n": 73.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 6.0,
-     "post_break": 0.0,
-     "park_gap": -0.01,
-     "unbeaten": 0.0,
-     "winless": 6.0,
-     "h2h_last_gd": -2.0,
-     "bogey": -0.07
-    },
-    "away": {
-     "mgr_days": 908.0,
-     "mgr_n": 54.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 6.0,
-     "post_break": 0.0,
-     "park_gap": 0.05,
-     "unbeaten": 3.0,
-     "winless": 2.0,
-     "h2h_last_gd": 2.0,
-     "bogey": 0.07
-    },
-    "tags": {
-     "home": [
-      "deep_block",
-      "card_prone"
-     ],
-     "away": [
-      "deep_block",
-      "physical",
-      "cagey",
-      "card_prone"
-     ]
-    }
-   },
-   "home": "Everton",
-   "away": "Sunderland",
-   "date": "2026-12-26",
-   "gw": 17,
-   "p": [
-    0.4996,
-    0.2807,
-    0.2197
-   ],
-   "lambdaHome": 1.1870703765006478,
-   "lambdaAway": 0.8797347372938588,
-   "elo": [
-    1479.443400195363,
-    1435.9023254227454
-   ]
-  },
-  {
-   "edge": {
-    "home": {
-     "rest": 7.0,
-     "load": 2,
-     "miles14": 169,
-     "trip": 0
-    },
-    "away": {
-     "rest": 6.0,
-     "load": 2,
-     "miles14": 0,
-     "trip": 43
-    }
-   },
-   "ctx": {
-    "home": {
-     "mgr_days": 171.0,
-     "mgr_n": 16.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": 0.117,
-     "unbeaten": 0.0,
-     "winless": 8.0,
-     "h2h_last_gd": 1.0,
-     "bogey": 0.318
-    },
-    "away": {
-     "mgr_days": 908.0,
-     "mgr_n": 92.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 6.0,
-     "post_break": 0.0,
-     "park_gap": 0.018,
-     "unbeaten": 4.0,
-     "winless": 0.0,
-     "h2h_last_gd": -1.0,
-     "bogey": -0.318
-    },
-    "tags": {
-     "home": [
-      "physical",
-      "cagey",
-      "card_prone"
-     ],
-     "away": [
-      "dominant",
-      "shot_heavy",
-      "physical",
-      "tight",
-      "cagey",
-      "fast_starter",
-      "card_prone"
-     ]
-    }
-   },
-   "home": "Fulham",
-   "away": "Brighton",
-   "date": "2026-12-26",
-   "gw": 17,
-   "p": [
-    0.2898,
-    0.2838,
-    0.4263
-   ],
-   "lambdaHome": 1.0826305440384862,
-   "lambdaAway": 1.4223367676044307,
-   "elo": [
-    1464.9853722910311,
-    1591.379090498483
-   ]
-  },
-  {
-   "edge": {
-    "home": {
-     "rest": 7.0,
-     "load": 2,
-     "miles14": 77,
-     "trip": 0
-    },
-    "away": {
-     "rest": 7.0,
-     "load": 1,
-     "miles14": 0,
-     "trip": 109
-    }
-   },
-   "ctx": {
-    "home": {
-     "mgr_days": 573.0,
-     "mgr_n": 16.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": -0.07,
-     "unbeaten": 0.0,
-     "winless": 1.0,
-     "h2h_last_gd": 2.0,
-     "bogey": 0.328
-    },
-    "away": {
-     "mgr_days": 205.0,
-     "mgr_n": 16.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": -0.015,
-     "unbeaten": 2.0,
-     "winless": 0.0,
-     "h2h_last_gd": -2.0,
-     "bogey": -0.328
-    },
-    "tags": {
-     "home": [
-      "deep_block",
-      "clinical",
-      "counter",
-      "leaky",
-      "cagey",
-      "card_prone"
-     ],
-     "away": [
-      "dominant",
-      "shot_heavy",
-      "physical",
-      "set_pieces",
-      "tight",
-      "cagey",
-      "fast_starter",
-      "card_prone"
-     ]
-    }
-   },
-   "home": "Hull",
-   "away": "Liverpool",
-   "date": "2026-12-26",
-   "gw": 17,
-   "p": [
-    0.277,
-    0.2734,
-    0.4496
-   ],
-   "lambdaHome": 1.2669634155624168,
-   "lambdaAway": 1.1120342838186001,
-   "elo": [
-    1481.89844235982,
-    1600.0409974830966
-   ]
-  },
-  {
-   "edge": {
-    "home": {
-     "rest": 6.0,
-     "load": 2,
-     "miles14": 98,
-     "trip": 0
-    },
-    "away": {
-     "rest": 7.0,
-     "load": 2,
-     "miles14": 3,
-     "trip": 73
-    }
-   },
-   "ctx": {
-    "home": {
-     "mgr_days": 186.0,
-     "mgr_n": 16.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 6.0,
-     "post_break": 0.0,
-     "park_gap": -0.071,
-     "unbeaten": 0.0,
-     "winless": 10.0,
-     "h2h_last_gd": -1.0,
-     "bogey": null
-    },
-    "away": {
-     "mgr_days": 547.0,
-     "mgr_n": 54.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": 0.063,
-     "unbeaten": 0.0,
-     "winless": 1.0,
-     "h2h_last_gd": 1.0,
-     "bogey": null
-    },
-    "tags": {
-     "home": [
-      "deep_block",
-      "physical",
-      "leaky",
-      "open_games",
-      "card_prone"
-     ],
-     "away": [
-      "deep_block",
-      "clinical",
-      "leaky",
-      "fast_starter"
-     ]
-    }
-   },
-   "home": "Ipswich",
-   "away": "Brentford",
-   "date": "2026-12-26",
-   "gw": 17,
-   "p": [
-    0.1854,
-    0.2115,
-    0.6031
-   ],
-   "lambdaHome": 1.0631601098622896,
-   "lambdaAway": 2.2766837772966357,
-   "elo": [
-    1335.8628228539944,
-    1567.4412371743438
-   ]
-  },
-  {
-   "edge": {
-    "home": {
-     "rest": 7.0,
-     "load": 1,
-     "miles14": 247,
-     "trip": 0
-    },
-    "away": {
-     "rest": 7.0,
-     "load": 1,
-     "miles14": 0,
-     "trip": 106
-    }
-   },
-   "ctx": {
-    "home": {
-     "mgr_days": 143.0,
-     "mgr_n": 16.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": -0.052,
-     "unbeaten": 2.0,
-     "winless": 0.0,
-     "h2h_last_gd": -1.0,
-     "bogey": -0.103
-    },
-    "away": {
-     "mgr_days": 180.0,
-     "mgr_n": 16.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": 0.038,
-     "unbeaten": 6.0,
-     "winless": 0.0,
-     "h2h_last_gd": 1.0,
-     "bogey": 0.103
-    },
-    "tags": {
-     "home": [
-      "physical",
-      "set_pieces",
-      "tight",
-      "cagey",
-      "late_finisher",
-      "card_prone"
-     ],
-     "away": [
-      "dominant",
-      "shot_heavy",
-      "set_pieces",
-      "open_games",
-      "fast_starter",
-      "late_finisher"
-     ]
-    }
-   },
-   "home": "Newcastle",
-   "away": "Man City",
-   "date": "2026-12-26",
-   "gw": 17,
-   "p": [
-    0.2323,
-    0.2139,
-    0.5538
-   ],
-   "lambdaHome": 1.3239782825202575,
-   "lambdaAway": 1.7733144709788071,
-   "elo": [
-    1546.5947348083982,
-    1669.8071991476438
-   ]
-  },
-  {
-   "edge": {
-    "home": {
-     "rest": 6.0,
-     "load": 2,
-     "miles14": 324,
-     "trip": 0
-    },
-    "away": {
-     "rest": 7.0,
-     "load": 2,
-     "miles14": 94,
-     "trip": 97
-    }
-   },
-   "ctx": {
-    "home": {
-     "mgr_days": 270.0,
-     "mgr_n": 23.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": 0.064,
-     "unbeaten": 0.0,
-     "winless": 4.0,
-     "h2h_last_gd": -1.0,
-     "bogey": -0.049
-    },
-    "away": {
-     "mgr_days": 206.0,
-     "mgr_n": 16.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 7.0,
-     "post_break": 0.0,
-     "park_gap": -0.012,
-     "unbeaten": 1.0,
-     "winless": 4.0,
-     "h2h_last_gd": 1.0,
-     "bogey": 0.049
-    },
-    "tags": {
-     "home": [
-      "dominant",
-      "shot_heavy",
-      "physical",
-      "set_pieces",
-      "tight",
-      "cagey",
-      "late_finisher",
-      "card_prone"
-     ],
-     "away": [
-      "dominant",
-      "shot_heavy",
-      "physical",
-      "set_pieces",
-      "tight",
-      "cagey",
-      "fast_starter",
-      "card_prone"
-     ]
-    }
-   },
-   "home": "Tottenham",
-   "away": "Bournemouth",
-   "date": "2026-12-26",
-   "gw": 17,
-   "p": [
-    0.3508,
-    0.2753,
-    0.3739
-   ],
-   "lambdaHome": 1.450265719681377,
-   "lambdaAway": 1.3443330478135465,
-   "elo": [
-    1476.527198241577,
-    1554.6065661058126
-   ]
-  },
   {
    "edge": {
     "home": {
@@ -1602,8 +1024,8 @@
     0.2231,
     0.5958
    ],
-   "lambdaHome": 1.2503110251526628,
-   "lambdaAway": 2.278803652951026,
+   "lambdaHome": 1.2503225986001179,
+   "lambdaAway": 2.2790309210046407,
    "elo": [
     1411.7014103979554,
     1515.3523152081852
@@ -1687,8 +1109,8 @@
     0.1985,
     0.6795
    ],
-   "lambdaHome": 0.8167118489266805,
-   "lambdaAway": 1.9746144880817524,
+   "lambdaHome": 0.8166686496201325,
+   "lambdaAway": 1.9746221847871719,
    "elo": [
     1423.0493979423597,
     1714.0747557189375
@@ -1769,8 +1191,8 @@
     0.2927,
     0.2668
    ],
-   "lambdaHome": 1.5632187092730385,
-   "lambdaAway": 1.281314844146385,
+   "lambdaHome": 1.5634693800016362,
+   "lambdaAway": 1.2816844811624721,
    "elo": [
     1487.0786283034718,
     1504.1424139566113
@@ -1794,13 +1216,13 @@
    "ctx": {
     "home": {
      "mgr_days": 717.0,
-     "mgr_n": 74.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
+     "mgr_n": 73.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 3.0,
+     "rest_all": 9.0,
      "post_break": 0.0,
      "park_gap": -0.01,
      "unbeaten": 0.0,
@@ -1810,13 +1232,13 @@
     },
     "away": {
      "mgr_days": 183.0,
-     "mgr_n": 17.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
+     "mgr_n": 16.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 3.0,
+     "rest_all": 10.0,
      "post_break": 0.0,
      "park_gap": 0.038,
      "unbeaten": 6.0,
@@ -1833,7 +1255,9 @@
       "dominant",
       "shot_heavy",
       "set_pieces",
-      "open_games"
+      "open_games",
+      "fast_starter",
+      "late_finisher"
      ]
     }
    },
@@ -1846,8 +1270,8 @@
     0.2521,
     0.5678
    ],
-   "lambdaHome": 0.9410334283726418,
-   "lambdaAway": 1.7061745331589033,
+   "lambdaHome": 0.9410367397268956,
+   "lambdaAway": 1.7062632805820526,
    "elo": [
     1479.443400195363,
     1669.8071991476438
@@ -1871,13 +1295,13 @@
    "ctx": {
     "home": {
      "mgr_days": 576.0,
-     "mgr_n": 17.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
+     "mgr_n": 16.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 3.0,
+     "rest_all": 10.0,
      "post_break": 0.0,
      "park_gap": -0.07,
      "unbeaten": 0.0,
@@ -1887,13 +1311,13 @@
     },
     "away": {
      "mgr_days": 1274.0,
-     "mgr_n": 55.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
+     "mgr_n": 54.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 3.0,
+     "rest_all": 10.0,
      "post_break": 0.0,
      "park_gap": 0.073,
      "unbeaten": 3.0,
@@ -1907,6 +1331,7 @@
       "clinical",
       "counter",
       "leaky",
+      "cagey",
       "card_prone"
      ],
      "away": [
@@ -1927,8 +1352,8 @@
     0.31,
     0.3652
    ],
-   "lambdaHome": 1.2723756104636803,
-   "lambdaAway": 0.829942129470563,
+   "lambdaHome": 1.2723070414221493,
+   "lambdaAway": 0.8301000282226028,
    "elo": [
     1481.89844235982,
     1549.5196573062885
@@ -1952,13 +1377,13 @@
    "ctx": {
     "home": {
      "mgr_days": 273.0,
-     "mgr_n": 24.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
+     "mgr_n": 23.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 3.0,
+     "rest_all": 10.0,
      "post_break": 0.0,
      "park_gap": 0.064,
      "unbeaten": 0.0,
@@ -1968,13 +1393,13 @@
     },
     "away": {
      "mgr_days": 911.0,
-     "mgr_n": 93.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 3.0,
+     "mgr_n": 92.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 2.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 3.0,
+     "rest_all": 9.0,
      "post_break": 0.0,
      "park_gap": 0.018,
      "unbeaten": 4.0,
@@ -1990,6 +1415,7 @@
       "set_pieces",
       "tight",
       "cagey",
+      "late_finisher",
       "card_prone"
      ],
      "away": [
@@ -1998,6 +1424,7 @@
       "physical",
       "tight",
       "cagey",
+      "fast_starter",
       "card_prone"
      ]
     }
@@ -2011,8 +1438,8 @@
     0.2894,
     0.424
    ],
-   "lambdaHome": 1.2248806220515922,
-   "lambdaAway": 1.4935440541226892,
+   "lambdaHome": 1.2247963506424002,
+   "lambdaAway": 1.4935386729144073,
    "elo": [
     1476.527198241577,
     1591.379090498483
@@ -2036,13 +1463,13 @@
    "ctx": {
     "home": {
      "mgr_days": 1520.0,
-     "mgr_n": 156.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
+     "mgr_n": 155.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 4.0,
+     "rest_all": 9.0,
      "post_break": 0.0,
      "park_gap": 0.011,
      "unbeaten": 12.0,
@@ -2052,13 +1479,13 @@
     },
     "away": {
      "mgr_days": 209.0,
-     "mgr_n": 17.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
+     "mgr_n": 16.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 4.0,
+     "rest_all": 11.0,
      "post_break": 0.0,
      "park_gap": -0.015,
      "unbeaten": 2.0,
@@ -2072,6 +1499,7 @@
       "clinical",
       "physical",
       "set_pieces",
+      "tight",
       "open_games",
       "fast_starter",
       "late_finisher",
@@ -2082,6 +1510,7 @@
       "shot_heavy",
       "physical",
       "set_pieces",
+      "tight",
       "cagey",
       "fast_starter",
       "card_prone"
@@ -2097,8 +1526,8 @@
     0.2661,
     0.358
    ],
-   "lambdaHome": 1.5128747069769637,
-   "lambdaAway": 1.5681169345882982,
+   "lambdaHome": 1.5128538561042908,
+   "lambdaAway": 1.568092965973053,
    "elo": [
     1580.8401833929834,
     1600.0409974830966
@@ -2138,13 +1567,13 @@
     },
     "away": {
      "mgr_days": 551.0,
-     "mgr_n": 55.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
+     "mgr_n": 54.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 4.0,
+     "rest_all": 11.0,
      "post_break": 0.0,
      "park_gap": 0.063,
      "unbeaten": 0.0,
@@ -2175,8 +1604,8 @@
     0.2436,
     0.5327
    ],
-   "lambdaHome": 1.1219379239210105,
-   "lambdaAway": 2.2227065846826233,
+   "lambdaHome": 1.1218752073754668,
+   "lambdaAway": 2.2228551685338815,
    "elo": [
     1411.7014103979554,
     1567.4412371743438
@@ -2216,13 +1645,13 @@
     },
     "away": {
      "mgr_days": 210.0,
-     "mgr_n": 17.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
+     "mgr_n": 16.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 4.0,
+     "rest_all": 11.0,
      "post_break": 0.0,
      "park_gap": -0.012,
      "unbeaten": 1.0,
@@ -2244,10 +1673,12 @@
      "away": [
       "dominant",
       "shot_heavy",
+      "physical",
       "set_pieces",
       "tight",
       "cagey",
-      "fast_starter"
+      "fast_starter",
+      "card_prone"
      ]
     }
    },
@@ -2260,8 +1691,8 @@
     0.2966,
     0.4488
    ],
-   "lambdaHome": 1.3813535823856196,
-   "lambdaAway": 1.5289509734119282,
+   "lambdaHome": 1.3810827768605636,
+   "lambdaAway": 1.5288376281548626,
    "elo": [
     1423.0493979423597,
     1554.6065661058126
@@ -2285,13 +1716,13 @@
    "ctx": {
     "home": {
      "mgr_days": 175.0,
-     "mgr_n": 17.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
+     "mgr_n": 16.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 4.0,
+     "rest_all": 11.0,
      "post_break": 0.0,
      "park_gap": 0.117,
      "unbeaten": 0.0,
@@ -2317,6 +1748,7 @@
     },
     "tags": {
      "home": [
+      "physical",
       "cagey",
       "card_prone"
      ],
@@ -2339,8 +1771,8 @@
     0.2377,
     0.5939
    ],
-   "lambdaHome": 0.7578758899222605,
-   "lambdaAway": 1.6534079975638567,
+   "lambdaHome": 0.7579195393476795,
+   "lambdaAway": 1.6534386031663302,
    "elo": [
     1464.9853722910311,
     1714.0747557189375
@@ -2364,13 +1796,13 @@
    "ctx": {
     "home": {
      "mgr_days": 190.0,
-     "mgr_n": 17.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
+     "mgr_n": 16.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 4.0,
+     "rest_all": 10.0,
      "post_break": 0.0,
      "park_gap": -0.071,
      "unbeaten": 0.0,
@@ -2420,8 +1852,8 @@
     0.2211,
     0.6112
    ],
-   "lambdaHome": 1.18480780310705,
-   "lambdaAway": 2.334143131653482,
+   "lambdaHome": 1.18469386939033,
+   "lambdaAway": 2.3339602538339776,
    "elo": [
     1335.8628228539944,
     1515.3523152081852
@@ -2461,13 +1893,13 @@
     },
     "away": {
      "mgr_days": 912.0,
-     "mgr_n": 55.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
+     "mgr_n": 54.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 4.0,
+     "rest_all": 10.0,
      "post_break": 0.0,
      "park_gap": 0.05,
      "unbeaten": 3.0,
@@ -2502,8 +1934,8 @@
     0.2692,
     0.1963
    ],
-   "lambdaHome": 1.5650100578115074,
-   "lambdaAway": 1.044035714345141,
+   "lambdaHome": 1.5652569821432367,
+   "lambdaAway": 1.0444182608114392,
    "elo": [
     1487.0786283034718,
     1435.9023254227454
@@ -2527,13 +1959,13 @@
    "ctx": {
     "home": {
      "mgr_days": 147.0,
-     "mgr_n": 17.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 2.0,
+     "mgr_n": 16.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 1.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 4.0,
+     "rest_all": 11.0,
      "post_break": 0.0,
      "park_gap": -0.052,
      "unbeaten": 2.0,
@@ -2559,9 +1991,9 @@
     },
     "tags": {
      "home": [
-      "clinical",
       "physical",
       "set_pieces",
+      "tight",
       "cagey",
       "late_finisher",
       "card_prone"
@@ -2581,8 +2013,8 @@
     0.2838,
     0.2616
    ],
-   "lambdaHome": 1.6682260119793346,
-   "lambdaAway": 1.1221593850995368,
+   "lambdaHome": 1.6688387564348035,
+   "lambdaAway": 1.1221915997176641,
    "elo": [
     1546.5947348083982,
     1504.1424139566113
@@ -2613,8 +2045,8 @@
     0.2497,
     0.2293
    ],
-   "lambdaHome": 1.3446517830738611,
-   "lambdaAway": 0.8879415839881875,
+   "lambdaHome": 1.3447185799185701,
+   "lambdaAway": 0.8879449307101357,
    "elo": [
     1549.5196573062885,
     1479.443400195363
@@ -2645,8 +2077,8 @@
     0.1115,
     0.0501
    ],
-   "lambdaHome": 3.1231406241545883,
-   "lambdaAway": 0.553016041544197,
+   "lambdaHome": 3.1229335993526024,
+   "lambdaAway": 0.5529833994384648,
    "elo": [
     1714.0747557189375,
     1335.8628228539944
@@ -2677,8 +2109,8 @@
     0.318,
     0.2537
    ],
-   "lambdaHome": 1.5231438006299265,
-   "lambdaAway": 1.462306817096569,
+   "lambdaHome": 1.5230173211378624,
+   "lambdaAway": 1.462198666465723,
    "elo": [
     1554.6065661058126,
     1580.8401833929834
@@ -2709,8 +2141,8 @@
     0.2272,
     0.1919
    ],
-   "lambdaHome": 2.0659648998800657,
-   "lambdaAway": 1.0939572593051436,
+   "lambdaHome": 2.065964937713439,
+   "lambdaAway": 1.0937425840116375,
    "elo": [
     1567.4412371743438,
     1423.0493979423597
@@ -2741,8 +2173,8 @@
     0.2322,
     0.1972
    ],
-   "lambdaHome": 1.9259841723333813,
-   "lambdaAway": 1.140040415423457,
+   "lambdaHome": 1.9268093506728268,
+   "lambdaAway": 1.140203952653705,
    "elo": [
     1591.379090498483,
     1487.0786283034718
@@ -2773,8 +2205,8 @@
     0.1626,
     0.1069
    ],
-   "lambdaHome": 2.9119536897380303,
-   "lambdaAway": 0.8524003525772911,
+   "lambdaHome": 2.9123090981590636,
+   "lambdaAway": 0.8523516616372178,
    "elo": [
     1600.0409974830966,
     1411.7014103979554
@@ -2805,8 +2237,8 @@
     0.2623,
     0.2777
    ],
-   "lambdaHome": 1.3581102485778982,
-   "lambdaAway": 1.034309053298648,
+   "lambdaHome": 1.3580285331834299,
+   "lambdaAway": 1.0342636855758758,
    "elo": [
     1504.1424139566113,
     1464.9853722910311
@@ -2830,9 +2262,9 @@
    "ctx": {
     "home": {
      "mgr_days": 915.0,
-     "mgr_n": 56.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
+     "mgr_n": 55.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 2.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
@@ -2846,9 +2278,9 @@
     },
     "away": {
      "mgr_days": 580.0,
-     "mgr_n": 18.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
+     "mgr_n": 17.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 2.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
@@ -2872,7 +2304,6 @@
       "clinical",
       "counter",
       "leaky",
-      "late_finisher",
       "card_prone"
      ]
     }
@@ -2886,8 +2317,8 @@
     0.2794,
     0.3397
    ],
-   "lambdaHome": 0.7793260002165531,
-   "lambdaAway": 1.1851626644318607,
+   "lambdaHome": 0.7794771062966833,
+   "lambdaAway": 1.1850152166075083,
    "elo": [
     1435.9023254227454,
     1481.89844235982
@@ -2918,8 +2349,8 @@
     0.2468,
     0.2866
    ],
-   "lambdaHome": 1.7556165527193472,
-   "lambdaAway": 1.5230657826743308,
+   "lambdaHome": 1.755892066733325,
+   "lambdaAway": 1.5236293566213115,
    "elo": [
     1515.3523152081852,
     1546.5947348083982
@@ -2950,8 +2381,8 @@
     0.1634,
     0.1166
    ],
-   "lambdaHome": 2.2536259721765224,
-   "lambdaAway": 0.9287306687985376,
+   "lambdaHome": 2.2536602596519955,
+   "lambdaAway": 0.9286690731682775,
    "elo": [
     1669.8071991476438,
     1476.527198241577
@@ -2959,8 +2390,8 @@
   }
  ],
  "dc": {
-  "rho": -0.09066054723012273,
-  "homeAdv": 0.1806717015251392,
+  "rho": -0.09055633230856366,
+  "homeAdv": 0.18069223322762015,
   "xi": 0.0019,
   "years": 5
  },
@@ -3758,12 +3189,6 @@
    "elo": 1567.4412371743438,
    "availability": [
     {
-     "player": "Kelleher",
-     "status": "s",
-     "chance": 0,
-     "news": "Suspended until 30 Dec"
-    },
-    {
      "player": "Hickey",
      "status": "i",
      "chance": 0,
@@ -3843,6 +3268,16 @@
     ]
    },
    "squad": [
+    {
+     "id": 82,
+     "name": "Kelleher",
+     "pos": "GK",
+     "role": "start",
+     "w": 2e-05,
+     "a": 3e-05,
+     "y": 0.00052,
+     "r": 3.2e-05
+    },
     {
      "id": 85,
      "name": "Van den Berg",
@@ -3944,16 +3379,6 @@
      "r": 8.3e-05
     },
     {
-     "id": 83,
-     "name": "Valdimarsson",
-     "pos": "GK",
-     "role": "start",
-     "w": 2e-05,
-     "a": 2e-05,
-     "y": 0.00052,
-     "r": 3.2e-05
-    },
-    {
      "id": 94,
      "name": "Schade",
      "pos": "MID",
@@ -3994,19 +3419,19 @@
      "r": 2.5e-05
     },
     {
-     "id": 100,
-     "name": "Carvalho",
-     "pos": "MID",
+     "id": 83,
+     "name": "Valdimarsson",
+     "pos": "GK",
      "role": "sub",
-     "w": 0.00141,
-     "a": 0.00085,
-     "y": 0.00059,
-     "r": 2.3e-05
+     "w": 1e-05,
+     "a": 1e-05,
+     "y": 0.00014,
+     "r": 9e-06
     }
    ],
    "yellowsPerMatch": 1.8489473684210527,
    "redsPerMatch": 0.1473684210526316,
-   "missingStarters": 1,
+   "missingStarters": 0,
    "travel": {
     "total": 374,
     "trips": [
@@ -5150,12 +4575,6 @@
    "elo": 1479.443400195363,
    "availability": [
     {
-     "player": "Garner",
-     "status": "s",
-     "chance": 0,
-     "news": "Suspended until 29 Dec"
-    },
-    {
      "player": "N\u00f8rgaard",
      "status": "i",
      "chance": 0,
@@ -5165,11 +4584,6 @@
    "cards": [
     {
      "player": "Mykolenko",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Grealish",
      "yellows": 4,
      "banAt": 5
     },
@@ -5261,6 +4675,16 @@
      "r": 8.3e-05
     },
     {
+     "id": 239,
+     "name": "Garner",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00079,
+     "a": 0.0013,
+     "y": 0.00212,
+     "r": 8.3e-05
+    },
+    {
      "id": 242,
      "name": "George",
      "pos": "MID",
@@ -5314,19 +4738,9 @@
      "id": 244,
      "name": "Armstrong",
      "pos": "MID",
-     "role": "start",
-     "w": 0.00122,
-     "a": 0.00084,
-     "y": 0.00212,
-     "r": 8.3e-05
-    },
-    {
-     "id": 238,
-     "name": "Grealish",
-     "pos": "MID",
      "role": "sub",
-     "w": 0.00019,
-     "a": 0.00058,
+     "w": 0.00034,
+     "a": 0.00023,
      "y": 0.00059,
      "r": 2.3e-05
     },
@@ -5373,7 +4787,7 @@
    ],
    "yellowsPerMatch": 2.0889473684210524,
    "redsPerMatch": 0.08736842105263158,
-   "missingStarters": 1,
+   "missingStarters": 0,
    "travel": {
     "total": 274,
     "trips": [
@@ -5408,18 +4822,6 @@
    },
    "elo": 1464.9853722910311,
    "availability": [
-    {
-     "player": "Charles",
-     "status": "s",
-     "chance": 0,
-     "news": "Suspended until 30 Dec"
-    },
-    {
-     "player": "Robinson",
-     "status": "s",
-     "chance": 0,
-     "news": "Suspended until 30 Dec"
-    },
     {
      "player": "King",
      "status": "i",
@@ -5486,6 +4888,16 @@
      "a": 2e-05,
      "y": 0.00052,
      "r": 3.2e-05
+    },
+    {
+     "id": 254,
+     "name": "Robinson",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00042,
+     "a": 0.0007,
+     "y": 0.00189,
+     "r": 9.1e-05
     },
     {
      "id": 256,
@@ -5558,6 +4970,16 @@
      "r": 0.00011
     },
     {
+     "id": 580,
+     "name": "Charles",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.00079,
+     "a": 0.00121,
+     "y": 0.00212,
+     "r": 8.3e-05
+    },
+    {
      "id": 650,
      "name": "Affengruber",
      "pos": "DEF",
@@ -5568,26 +4990,6 @@
      "r": 9.1e-05
     },
     {
-     "id": 253,
-     "name": "Andersen",
-     "pos": "DEF",
-     "role": "start",
-     "w": 0.00044,
-     "a": 0.00049,
-     "y": 0.00189,
-     "r": 9.1e-05
-    },
-    {
-     "id": 570,
-     "name": "Palacios",
-     "pos": "MID",
-     "role": "start",
-     "w": 0.00232,
-     "a": 0.00071,
-     "y": 0.00212,
-     "r": 8.3e-05
-    },
-    {
      "id": 569,
      "name": "Gonzalo",
      "pos": "FWD",
@@ -5596,6 +4998,26 @@
      "a": 0.00019,
      "y": 0.00043,
      "r": 3.1e-05
+    },
+    {
+     "id": 570,
+     "name": "Palacios",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00064,
+     "a": 0.0002,
+     "y": 0.00059,
+     "r": 2.3e-05
+    },
+    {
+     "id": 253,
+     "name": "Andersen",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00012,
+     "a": 0.00014,
+     "y": 0.00053,
+     "r": 2.5e-05
     },
     {
      "id": 263,
@@ -5616,31 +5038,11 @@
      "a": 0.00038,
      "y": 0.00059,
      "r": 2.3e-05
-    },
-    {
-     "id": 255,
-     "name": "J.Cuenca",
-     "pos": "DEF",
-     "role": "sub",
-     "w": 0.00011,
-     "a": 0.00012,
-     "y": 0.00053,
-     "r": 2.5e-05
-    },
-    {
-     "id": 636,
-     "name": "\u00c1ngel",
-     "pos": "MID",
-     "role": "sub",
-     "w": 0.00038,
-     "a": 0.00033,
-     "y": 0.00059,
-     "r": 2.3e-05
     }
    ],
    "yellowsPerMatch": 2.0289473684210524,
    "redsPerMatch": 0.11736842105263158,
-   "missingStarters": 2,
+   "missingStarters": 0,
    "travel": {
     "total": 451,
     "trips": [
@@ -5682,6 +5084,12 @@
      "news": "Thigh injury - Unknown return date"
     },
     {
+     "player": "Mendy",
+     "status": "d",
+     "chance": 75,
+     "news": "Thigh injury - 75% chance of playing"
+    },
+    {
      "player": "Coyle",
      "status": "i",
      "chance": 0,
@@ -5694,34 +5102,28 @@
      "news": "Calf injury - 50% chance of playing"
     },
     {
+     "player": "Gourna-Douath",
+     "status": "s",
+     "chance": 0,
+     "news": "Suspended until 2 Jan"
+    },
+    {
      "player": "Stroud",
      "status": "i",
      "chance": 0,
      "news": "Calf injury - Unknown return date"
     },
     {
+     "player": "Norton-Cuffy",
+     "status": "s",
+     "chance": 0,
+     "news": "Suspended until 2 Jan"
+    },
+    {
      "player": "Iroegbunam",
      "status": "i",
      "chance": 0,
      "news": "Hamstring injury - Unknown return date"
-    },
-    {
-     "player": "Morita",
-     "status": "i",
-     "chance": 0,
-     "news": "Groin injury - Unknown return date"
-    },
-    {
-     "player": "Targett",
-     "status": "i",
-     "chance": 0,
-     "news": "Ankle injury - Unknown return date"
-    },
-    {
-     "player": "Matazo",
-     "status": "i",
-     "chance": 0,
-     "news": "Knee injury - Unknown return date"
     }
    ],
    "cards": [
@@ -5732,16 +5134,6 @@
     },
     {
      "player": "Mendy",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Gourna-Douath",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Norton-Cuffy",
      "yellows": 4,
      "banAt": 5
     }
@@ -5848,26 +5240,6 @@
      "r": 9.1e-05
     },
     {
-     "id": 589,
-     "name": "Gourna-Douath",
-     "pos": "MID",
-     "role": "start",
-     "w": 0.0007,
-     "a": 0.00073,
-     "y": 0.00212,
-     "r": 8.3e-05
-    },
-    {
-     "id": 638,
-     "name": "Norton-Cuffy",
-     "pos": "DEF",
-     "role": "start",
-     "w": 0.00037,
-     "a": 0.00025,
-     "y": 0.00189,
-     "r": 9.1e-05
-    },
-    {
      "id": 642,
      "name": "Thomas",
      "pos": "MID",
@@ -5891,21 +5263,21 @@
      "id": 585,
      "name": "Herrington",
      "pos": "DEF",
-     "role": "sub",
-     "w": 7e-05,
-     "a": 8e-05,
-     "y": 0.00053,
-     "r": 2.5e-05
+     "role": "start",
+     "w": 0.00025,
+     "a": 0.00027,
+     "y": 0.00189,
+     "r": 9.1e-05
     },
     {
      "id": 617,
      "name": "Cho",
      "pos": "MID",
-     "role": "sub",
-     "w": 0.00067,
-     "a": 0.00055,
-     "y": 0.00059,
-     "r": 2.3e-05
+     "role": "start",
+     "w": 0.0024,
+     "a": 0.00198,
+     "y": 0.00212,
+     "r": 8.3e-05
     },
     {
      "id": 340,
@@ -5936,11 +5308,31 @@
      "a": 0.0003,
      "y": 0.00059,
      "r": 2.3e-05
+    },
+    {
+     "id": 637,
+     "name": "Vaz",
+     "pos": "FWD",
+     "role": "sub",
+     "w": 0.0011,
+     "a": 0.00013,
+     "y": 0.00043,
+     "r": 3.1e-05
+    },
+    {
+     "id": 285,
+     "name": "McNair",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00016,
+     "a": 0.00019,
+     "y": 0.00053,
+     "r": 2.5e-05
     }
    ],
    "yellowsPerMatch": 2.508947368421053,
    "redsPerMatch": 0.027368421052631584,
-   "missingStarters": 1,
+   "missingStarters": 3,
    "travel": {
     "total": 487,
     "trips": [
@@ -5975,6 +5367,12 @@
    },
    "elo": 1335.8628228539944,
    "availability": [
+    {
+     "player": "Emersonn",
+     "status": "d",
+     "chance": 75,
+     "news": "Unspecified injury - 75% chance of playing"
+    },
     {
      "player": "Palacios",
      "status": "i",
@@ -6496,16 +5894,28 @@
    "elo": 1600.0409974830966,
    "availability": [
     {
+     "player": "Kerkez",
+     "status": "s",
+     "chance": 0,
+     "news": "Suspended until 2 Jan"
+    },
+    {
      "player": "Virgil",
      "status": "d",
      "chance": 25,
      "news": "Knee injury - 25% chance of playing"
     },
     {
-     "player": "Araujo",
-     "status": "s",
-     "chance": 0,
-     "news": "Suspended until 30 Dec"
+     "player": "Barcola",
+     "status": "d",
+     "chance": 75,
+     "news": "Unspecified injury - 75% chance of playing"
+    },
+    {
+     "player": "Gakpo",
+     "status": "d",
+     "chance": 75,
+     "news": "Unspecified injury - 75% chance of playing"
     },
     {
      "player": "Gravenberch",
@@ -6530,20 +5940,9 @@
      "status": "i",
      "chance": 0,
      "news": "Muscular injury - Expected back 30 Jan"
-    },
-    {
-     "player": "Ekitik\u00e9",
-     "status": "i",
-     "chance": 0,
-     "news": "Achilles injury - Unknown return date"
     }
    ],
    "cards": [
-    {
-     "player": "Kerkez",
-     "yellows": 4,
-     "banAt": 5
-    },
     {
      "player": "Barcola",
      "yellows": 4,
@@ -6590,16 +5989,6 @@
      "a": 2e-05,
      "y": 0.00052,
      "r": 3.2e-05
-    },
-    {
-     "id": 358,
-     "name": "Kerkez",
-     "pos": "DEF",
-     "role": "start",
-     "w": 0.00027,
-     "a": 0.00044,
-     "y": 0.00189,
-     "r": 9.1e-05
     },
     {
      "id": 362,
@@ -6670,6 +6059,16 @@
      "a": 0.00049,
      "y": 0.00154,
      "r": 0.00011
+    },
+    {
+     "id": 579,
+     "name": "Araujo",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00099,
+     "a": 0.0004,
+     "y": 0.00189,
+     "r": 9.1e-05
     },
     {
      "id": 627,
@@ -6746,13 +6145,8 @@
    "redsPerMatch": 0.08736842105263158,
    "missingStarters": 1,
    "travel": {
-    "total": 335,
+    "total": 403,
     "trips": [
-     {
-      "opp": "Hull",
-      "date": "2026-12-26",
-      "mi": 109
-     },
      {
       "opp": "Aston Villa",
       "date": "2026-12-30",
@@ -6767,6 +6161,11 @@
       "opp": "Man United",
       "date": "2027-01-24",
       "mi": 28
+     },
+     {
+      "opp": "Arsenal",
+      "date": "2027-02-07",
+      "mi": 177
      }
     ]
    }
@@ -6983,13 +6382,8 @@
    "redsPerMatch": 0.05736842105263158,
    "missingStarters": 0,
    "travel": {
-    "total": 372,
+    "total": 428,
     "trips": [
-     {
-      "opp": "Newcastle",
-      "date": "2026-12-26",
-      "mi": 106
-     },
      {
       "opp": "Everton",
       "date": "2026-12-29",
@@ -7004,6 +6398,11 @@
       "opp": "Brighton",
       "date": "2027-01-23",
       "mi": 202
+     },
+     {
+      "opp": "Fulham",
+      "date": "2027-02-07",
+      "mi": 162
      }
     ]
    }
@@ -7031,8 +6430,8 @@
     {
      "player": "De Ligt",
      "status": "d",
-     "chance": 75,
-     "news": "Unspecified injury - 75% chance of playing"
+     "chance": 25,
+     "news": "Unspecified injury - 25% chance of playing"
     },
     {
      "player": "Baleba",
@@ -7290,22 +6689,10 @@
    "elo": 1546.5947348083982,
    "availability": [
     {
-     "player": "Dedi\u0107",
+     "player": "Thiaw",
      "status": "d",
      "chance": 75,
-     "news": "Hamstring injury - 75% chance of playing"
-    },
-    {
-     "player": "Burn",
-     "status": "d",
-     "chance": 50,
-     "news": "Ankle injury - 50% chance of playing"
-    },
-    {
-     "player": "Wissa",
-     "status": "s",
-     "chance": 0,
-     "news": "Suspended until 30 Dec"
+     "news": "Head injury - 75% chance of playing"
     },
     {
      "player": "Livramento",
@@ -7499,6 +6886,16 @@
      "r": 2.5e-05
     },
     {
+     "id": 464,
+     "name": "Wissa",
+     "pos": "FWD",
+     "role": "sub",
+     "w": 0.00118,
+     "a": 8e-05,
+     "y": 0.00043,
+     "r": 3.1e-05
+    },
+    {
      "id": 465,
      "name": "Osula",
      "pos": "FWD",
@@ -7517,16 +6914,6 @@
      "a": 0.00011,
      "y": 0.00053,
      "r": 2.5e-05
-    },
-    {
-     "id": 454,
-     "name": "Elanga",
-     "pos": "MID",
-     "role": "sub",
-     "w": 0.00047,
-     "a": 0.00035,
-     "y": 0.00059,
-     "r": 2.3e-05
     }
    ],
    "yellowsPerMatch": 2.4789473684210526,
@@ -7846,6 +7233,12 @@
      "news": "Calf injury - Unknown return date"
     },
     {
+     "player": "Meunier",
+     "status": "d",
+     "chance": 25,
+     "news": "Muscular injury - 25% chance of playing"
+    },
+    {
      "player": "Brobbey",
      "status": "i",
      "chance": 0,
@@ -7868,12 +7261,6 @@
      "status": "d",
      "chance": 75,
      "news": "Illness - 75% chance of playing"
-    },
-    {
-     "player": "Mundle",
-     "status": "i",
-     "chance": 0,
-     "news": "Knee injury - Expected back 2 Jan"
     }
    ],
    "cards": [
@@ -9567,11 +8954,7 @@
       0.2197
      ],
      "score": null,
-     "market": [
-      0.006298743010253947,
-      0.056690193323848566,
-      0.9370110636658975
-     ]
+     "market": null
     },
     {
      "home": "Fulham",
@@ -9583,11 +8966,7 @@
       0.4263
      ],
      "score": null,
-     "market": [
-      0.004661160095037168,
-      0.004719277196137761,
-      0.9906195627088251
-     ]
+     "market": null
     },
     {
      "home": "Hull",
@@ -9599,11 +8978,7 @@
       0.4496
      ],
      "score": null,
-     "market": [
-      0.1764392849123246,
-      0.21819913538113897,
-      0.6053615797065365
-     ]
+     "market": null
     },
     {
      "home": "Ipswich",
@@ -9615,11 +8990,7 @@
       0.6031
      ],
      "score": null,
-     "market": [
-      0.1526898994494954,
-      0.6082464147045744,
-      0.2390636858459301
-     ]
+     "market": null
     },
     {
      "home": "Newcastle",
@@ -9631,11 +9002,7 @@
       0.5538
      ],
      "score": null,
-     "market": [
-      0.2517479597382938,
-      0.24582612598396467,
-      0.5024259142777416
-     ]
+     "market": null
     },
     {
      "home": "Tottenham",
@@ -9647,11 +9014,7 @@
       0.3739
      ],
      "score": null,
-     "market": [
-      0.7862805032299058,
-      0.1879433509330669,
-      0.02577614583702723
-     ]
+     "market": null
     },
     {
      "home": "Coventry",
@@ -9664,9 +9027,9 @@
      ],
      "score": null,
      "market": [
-      0.20137938588299353,
-      0.21716045601948245,
-      0.581460158097524
+      0.1847085653117103,
+      0.2286514622555937,
+      0.586639972432696
      ]
     },
     {
@@ -9680,9 +9043,9 @@
      ],
      "score": null,
      "market": [
-      0.11628433581999062,
-      0.1846330275765075,
-      0.6990826366035019
+      0.10791881000319027,
+      0.19128450695379542,
+      0.7007966830430143
      ]
     },
     {
@@ -9696,9 +9059,9 @@
      ],
      "score": null,
      "market": [
-      0.4559765795193722,
-      0.25903020909526714,
-      0.2849932113853606
+      0.46048473471418094,
+      0.2624880305288091,
+      0.2770272347570101
      ]
     }
    ]
@@ -9717,9 +9080,9 @@
      ],
      "score": null,
      "market": [
-      0.19655635349843537,
-      0.2253795184605683,
-      0.5780641280409963
+      0.19234373548456007,
+      0.2228029781695276,
+      0.5848532863459123
      ]
     },
     {
@@ -9733,9 +9096,9 @@
      ],
      "score": null,
      "market": [
-      0.19477318086397377,
-      0.26004562981406865,
-      0.5451811893219576
+      0.19416443322813567,
+      0.26031991943775473,
+      0.5455156473341095
      ]
     },
     {
@@ -9749,9 +9112,9 @@
      ],
      "score": null,
      "market": [
-      0.3466296451194032,
-      0.2741788036868205,
-      0.3791915511937762
+      0.3469080605985435,
+      0.2855949404556883,
+      0.36749699894576826
      ]
     },
     {
@@ -9765,9 +9128,9 @@
      ],
      "score": null,
      "market": [
-      0.36868339317029086,
-      0.24262028161237645,
-      0.3886963252173326
+      0.3600763074539497,
+      0.2412933072860421,
+      0.39863038526000827
      ]
     },
     {
@@ -9797,9 +9160,9 @@
      ],
      "score": null,
      "market": [
-      0.25705677456737525,
-      0.2458166836410894,
-      0.49712654179153537
+      0.25694132269589776,
+      0.24430394253363613,
+      0.49875473477046606
      ]
     },
     {
@@ -9813,9 +9176,9 @@
      ],
      "score": null,
      "market": [
-      0.14334109071735215,
-      0.20806524244688904,
-      0.6485936668357588
+      0.1432306554186676,
+      0.2072605585667041,
+      0.6495087860146284
      ]
     },
     {
@@ -9829,9 +9192,9 @@
      ],
      "score": null,
      "market": [
-      0.20666537319976414,
-      0.21419295050127907,
-      0.5791416762989567
+      0.20507139104560196,
+      0.21304216692806763,
+      0.5818864420263304
      ]
     },
     {
@@ -9845,9 +9208,9 @@
      ],
      "score": null,
      "market": [
-      0.5970092348487148,
-      0.22306319798824104,
-      0.1799275671630442
+      0.6075727968975269,
+      0.21578308201407925,
+      0.1766441210883938
      ]
     },
     {
@@ -9881,7 +9244,11 @@
       0.2293
      ],
      "score": null,
-     "market": null
+     "market": [
+      0.5096899958896437,
+      0.27016104902631666,
+      0.22014895508403964
+     ]
     },
     {
      "home": "Arsenal",
@@ -9893,7 +9260,11 @@
       0.0501
      ],
      "score": null,
-     "market": null
+     "market": [
+      0.8150252789424836,
+      0.11757643533782351,
+      0.06739828571969289
+     ]
     },
     {
      "home": "Bournemouth",
@@ -9905,7 +9276,11 @@
       0.2537
      ],
      "score": null,
-     "market": null
+     "market": [
+      0.4370476324206402,
+      0.25213203993554006,
+      0.3108203276438198
+     ]
     },
     {
      "home": "Brentford",
@@ -9917,7 +9292,11 @@
       0.1919
      ],
      "score": null,
-     "market": null
+     "market": [
+      0.6004120341246971,
+      0.21255444022814374,
+      0.18703352564715908
+     ]
     },
     {
      "home": "Brighton",
@@ -9929,7 +9308,11 @@
       0.1972
      ],
      "score": null,
-     "market": null
+     "market": [
+      0.596563263812799,
+      0.21563632856742898,
+      0.18780040761977196
+     ]
     },
     {
      "home": "Liverpool",
@@ -9941,7 +9324,11 @@
       0.1069
      ],
      "score": null,
-     "market": null
+     "market": [
+      0.7668058619918962,
+      0.1377268194813446,
+      0.09546731852675926
+     ]
     },
     {
      "home": "Nott'm Forest",
@@ -9953,7 +9340,11 @@
       0.2777
      ],
      "score": null,
-     "market": null
+     "market": [
+      0.5030283013331363,
+      0.26823141001530776,
+      0.2287402886515561
+     ]
     },
     {
      "home": "Sunderland",
@@ -9966,9 +9357,9 @@
      ],
      "score": null,
      "market": [
-      0.47644084368102246,
-      0.27600648315581666,
-      0.24755267316316085
+      0.4750089208807197,
+      0.2840538490027481,
+      0.24093723011653218
      ]
     },
     {
@@ -9981,7 +9372,11 @@
       0.2866
      ],
      "score": null,
-     "market": null
+     "market": [
+      0.5282406506426662,
+      0.2346388614988061,
+      0.23712048785852768
+     ]
     },
     {
      "home": "Man City",
@@ -9993,7 +9388,11 @@
       0.1166
      ],
      "score": null,
-     "market": null
+     "market": [
+      0.5970546397192543,
+      0.20494718415048796,
+      0.1979981761302577
+     ]
     }
    ]
   }
@@ -10463,12 +9862,12 @@
    {
     "tag": "clinical",
     "label": "Clinical finishing",
-    "n": 199,
-    "w": 0.4623115577889447,
-    "d": 0.24120603015075376,
-    "l": 0.2964824120603015,
-    "pts": 1.6281407035175879,
-    "exp": 1.6042779526932225
+    "n": 196,
+    "w": 0.4642857142857143,
+    "d": 0.23469387755102042,
+    "l": 0.3010204081632653,
+    "pts": 1.6275510204081634,
+    "exp": 1.605810073089726
    },
    {
     "tag": "counter",
