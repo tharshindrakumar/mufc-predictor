@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Ablation, Gameweeks, Matchups, Edges, Limits, MatchSim, OddFactors, Results, SimTrack, Sandbox, Validation, WDLBar, pct, useScenario } from "./Panels";
+import { Ablation, Gameweeks, Matchups, Edges, Limits, MatchSim, OddFactors, Recap, Results, SimTrack, Sandbox, Validation, WDLBar, pct, useScenario } from "./Panels";
 import { IsoPitch } from "./Visuals";
 import { palette } from "./color";
 
@@ -144,6 +144,7 @@ function Main({ data }) {
           <MatchSim sc={sc} cls="border border-[var(--ink)]" />
         </div>
         <div id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden={tab !== "results"} className="space-y-8">
+          <Recap data={data} cls="border border-[var(--ink)]" />
           <Results data={data} focus={league ? null : club} cls="border border-[var(--ink)]" />
           <Gameweeks data={data} focus={league ? null : club} cls="border border-[var(--ink)]" />
           <SimTrack data={data} cls="border border-[var(--ink)]" />

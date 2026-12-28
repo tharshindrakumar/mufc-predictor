@@ -18,18 +18,15 @@ def travel(clubs, n=4):
     full = [v["total"] for v in out.values() if len(v["trips"]) == n]
     return out, (round(float(np.mean(full))) if full else None)
 
-def recent_results(n=20):
+def recent_results(n=380):
     """Finished matches (FPL provisional results, same day) next to our frozen forecast and the average game. Empty if the feed is unreachable."""
     try:
         import fpl_xg; from nextgame import RENAME
         b = fpl_xg.get("bootstrap-static/"); t = {x["id"]: RENAME.get(x["name"], x["name"]) for x in b["teams"]}; fxs = fpl_xg.get("fixtures/")
     except Exception: return []
     lg = track.read_log(); P = {(r.home, r.away): (r.p_h, r.p_d, r.p_a) for r in lg.itertuples()}
-    sp = {}
-    sf = ROOT / "tracking/sim_predictions.jsonl"
-    if sf.exists():
-        for line in sf.read_text().splitlines():
-            if line.strip(): r = json.loads(line); sp[(r["home"], r["away"])] = r["goals"]
+    import simtrack
+    sp = {(r["home"], r["away"]): r["goals"] for r in simtrack.read_log() if simtrack.valid(r)}   # blank frozen scores count for nothing
     out = []
     for f in sorted((f for f in fxs if (f.get("finished") or f.get("finished_provisional")) and f["team_h_score"] is not None), key=lambda f: f["kickoff_time"], reverse=True)[:n]:
         h, a = t[f["team_h"]], t[f["team_a"]]; hg, ag = f["team_h_score"], f["team_a_score"]; res = 0 if hg > ag else 1 if hg == ag else 2; p = P.get((h, a))

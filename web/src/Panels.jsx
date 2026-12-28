@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { edges } from "./edges";
+import { recaps } from "./recap";
 import { averageScore, mulberry32, scenario, simulate, summary, topScores, wdl } from "./model";
 import { simulateGame, exactAverage, typicalGame, gameChance } from "./sim";
 
@@ -495,6 +496,22 @@ export function Results({ data, focus = null, cls = "" }) {
           <td className="pr-3">{r.p ? r.p.map(p).join(" / ") : "n/a"}</td><td className="pr-3">{r.p ? `${L[r.pick]}: ${r.pick === r.actual ? "right" : "wrong"}` : "n/a"}</td>
           <td>{r.avg ? `${r.avg[0]}-${r.avg[1]}: ${r.avg[0] === r.score[0] && r.avg[1] === r.score[1] ? "exact" : r.avg[0] - r.avg[1] === r.score[0] - r.score[1] ? "goal difference right" : sign(r.avg[0], r.avg[1]) === sign(r.score[0], r.score[1]) ? "result right" : "wrong"}` : "n/a"}</td></tr>)}</tbody></table></div>
       <Limits items={["Not live: scores arrive when the daily job runs, so a match can be missing for hours after full time. A provisional result can still change (for example a goal reassigned) before the official record.", "Only matches with a forecast frozen before kickoff show one; older matches show n/a. One match says little about the model: see the forward test for the record against the bookmakers."]} />
+    </section>
+  );
+}
+
+/* Gameweek by gameweek: our frozen forecasts against what happened, and against the bookmakers (src/recap.js). Updates as matches finish. */
+export function Recap({ data, cls = "" }) {
+  const R = recaps(data); if (!R.length) return null; const last = R[0], done = last.played === last.total;
+  const f = (v) => (v == null ? "n/a" : v.toFixed(2)), of = (a, b) => (b ? `${a} of ${b}` : "n/a");
+  return (
+    <section id="recap" aria-labelledby="recap-h" className={`bg-[var(--s-bg)] text-[var(--s-fg)] p-5 md:p-8 ${cls}`}>
+      <h2 id="recap-h" className="f-d text-2xl md:text-3xl">Gameweek {last.gw} {done ? "recap" : `so far (${last.played} of ${last.total} played)`}</h2>
+      <p className="text-base mt-2">We backed the right outcome in <b>{of(last.right, last.played)}</b> matches.{last.odds.n > 0 && ` On the ${last.odds.n} with bookmaker odds: us ${last.odds.ours}, bookmakers ${last.odds.books}.`}{last.avg.n > 0 && ` Average game: ${last.avg.exact} exact, ${last.avg.gd} right goal difference and ${last.avg.result} right result out of ${last.avg.n}.`}</p>
+      <div className="overflow-x-auto mt-3"><table className="f-n text-sm w-full max-w-3xl" aria-label="Every gameweek so far">
+        <thead><tr style={{ color: mixFg(75) }}><th scope="col" className="text-left font-normal py-1">Gameweek</th><th scope="col" className="text-right font-normal">Right outcome</th><th scope="col" className="text-right font-normal">Us v bookmakers</th><th scope="col" className="text-right font-normal">Log loss, us v books</th><th scope="col" className="text-right font-normal">Right goal difference</th></tr></thead>
+        <tbody>{R.map((r) => <tr key={r.gw} style={{ borderTop: `1px solid ${mixFg(25)}` }}><th scope="row" className="text-left font-normal py-1.5">GW{r.gw}{r.played < r.total ? " (so far)" : ""}</th><td className="text-right">{of(r.right, r.played)}</td><td className="text-right">{r.odds.n ? `${r.odds.ours} v ${r.odds.books}` : "n/a"}</td><td className="text-right">{f(r.odds.llOurs)} v {f(r.odds.llBooks)}</td><td className="text-right">{of(r.avg.gd, r.avg.n)}</td></tr>)}</tbody></table></div>
+      <Limits items={["One gameweek is about ten matches, so a good or bad week is mostly luck. The season total in the table below is the better guide.", "Lower log loss is better. Bookmaker columns cover only matches whose odds have reached the free results file, which can lag a few days.", "Goal difference is from the simulated average game. Gameweeks 15 and 16 have none, because a bug froze blank scores."]} />
     </section>
   );
 }
