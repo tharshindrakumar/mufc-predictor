@@ -3249,7 +3249,7 @@
    }
   ]
  },
- "generated": "2026-12-29T13:49",
+ "generated": "2026-12-29T18:39",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -5151,9 +5151,9 @@
    "availability": [
     {
      "player": "Lindel\u00f6f",
-     "status": "i",
-     "chance": 0,
-     "news": "Hamstring injury - Expected back 2 Jan"
+     "status": "d",
+     "chance": 50,
+     "news": "Hamstring injury - 50% chance of playing"
     },
     {
      "player": "Gomes",
@@ -5334,6 +5334,16 @@
      "r": 8.5e-05
     },
     {
+     "id": 37,
+     "name": "Lindel\u00f6f",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00013,
+     "a": 7e-05,
+     "y": 0.00053,
+     "r": 2.4e-05
+    },
+    {
      "id": 34,
      "name": "Pau",
      "pos": "DEF",
@@ -5370,16 +5380,6 @@
      "role": "sub",
      "w": 0.00046,
      "a": 0.00048,
-     "y": 0.00058,
-     "r": 2.1e-05
-    },
-    {
-     "id": 51,
-     "name": "George Hemmings",
-     "pos": "MID",
-     "role": "sub",
-     "w": 0.00024,
-     "a": 0.00025,
      "y": 0.00058,
      "r": 2.1e-05
     }
@@ -5697,6 +5697,12 @@
    "elo": 1562.9831971676667,
    "availability": [
     {
+     "player": "Jensen",
+     "status": "i",
+     "chance": 0,
+     "news": "Knock - Unknown return date"
+    },
+    {
      "player": "Hickey",
      "status": "i",
      "chance": 0,
@@ -5917,16 +5923,6 @@
      "r": 2.1e-05
     },
     {
-     "id": 97,
-     "name": "Jensen",
-     "pos": "MID",
-     "role": "sub",
-     "w": 0.00024,
-     "a": 0.00047,
-     "y": 0.00058,
-     "r": 2.1e-05
-    },
-    {
      "id": 620,
      "name": "Diouf",
      "pos": "DEF",
@@ -5935,6 +5931,16 @@
      "a": 0.00019,
      "y": 0.00053,
      "r": 2.4e-05
+    },
+    {
+     "id": 83,
+     "name": "Valdimarsson",
+     "pos": "GK",
+     "role": "sub",
+     "w": 1e-05,
+     "a": 1e-05,
+     "y": 0.00014,
+     "r": 8e-06
     }
    ],
    "yellowsPerMatch": 1.8142105263157895,
@@ -6263,6 +6269,12 @@
      "status": "i",
      "chance": 0,
      "news": "Back injury - Unknown return date"
+    },
+    {
+     "player": "Palestra",
+     "status": "i",
+     "chance": 0,
+     "news": "Unspecified injury - Unknown return date"
     },
     {
      "player": "James",
@@ -6794,9 +6806,9 @@
     },
     {
      "player": "Chilwell",
-     "status": "i",
-     "chance": 0,
-     "news": "Calf injury - Unknown return date"
+     "status": "d",
+     "chance": 50,
+     "news": "Calf injury - 50% chance of playing"
     },
     {
      "player": "Ahanor",
@@ -7581,9 +7593,9 @@
     },
     {
      "player": "Coyle",
-     "status": "d",
-     "chance": 25,
-     "news": "Concussion - 25% chance of playing"
+     "status": "i",
+     "chance": 0,
+     "news": "Concussion - Expected back 2 Jan"
     },
     {
      "player": "Giles",
@@ -7750,12 +7762,12 @@
      "r": 7.5e-05
     },
     {
-     "id": 280,
-     "name": "Coyle",
+     "id": 282,
+     "name": "Giles",
      "pos": "DEF",
      "role": "start",
-     "w": 0.00036,
-     "a": 0.00023,
+     "w": 0.00016,
+     "a": 0.00075,
      "y": 0.00192,
      "r": 8.5e-05
     },
@@ -7768,16 +7780,6 @@
      "a": 0.00192,
      "y": 0.00211,
      "r": 7.5e-05
-    },
-    {
-     "id": 282,
-     "name": "Giles",
-     "pos": "DEF",
-     "role": "sub",
-     "w": 4e-05,
-     "a": 0.00021,
-     "y": 0.00053,
-     "r": 2.4e-05
     },
     {
      "id": 585,
@@ -7818,6 +7820,16 @@
      "a": 0.00017,
      "y": 0.00053,
      "r": 2.4e-05
+    },
+    {
+     "id": 637,
+     "name": "Vaz",
+     "pos": "FWD",
+     "role": "sub",
+     "w": 0.0011,
+     "a": 0.00013,
+     "y": 0.00044,
+     "r": 2.8e-05
     }
    ],
    "yellowsPerMatch": 2.5042105263157897,
@@ -7857,12 +7869,6 @@
    },
    "elo": 1340.3208628606715,
    "availability": [
-    {
-     "player": "Emersonn",
-     "status": "d",
-     "chance": 75,
-     "news": "Unspecified injury - 75% chance of playing"
-    },
     {
      "player": "Palacios",
      "status": "i",
@@ -8392,8 +8398,8 @@
     {
      "player": "Virgil",
      "status": "d",
-     "chance": 25,
-     "news": "Knee injury - 25% chance of playing"
+     "chance": 50,
+     "news": "Knee injury - 50% chance of playing"
     },
     {
      "player": "Barcola",
@@ -8908,14 +8914,14 @@
     {
      "player": "Cunha",
      "status": "d",
-     "chance": 75,
-     "news": "Unspecified injury - 75% chance of playing"
+     "chance": 50,
+     "news": "Unspecified injury - 50% chance of playing"
     },
     {
      "player": "Martinez",
      "status": "d",
-     "chance": 50,
-     "news": "Unspecified injury - 50% chance of playing"
+     "chance": 75,
+     "news": "Unspecified injury - 75% chance of playing"
     },
     {
      "player": "Yoro",
@@ -8930,6 +8936,18 @@
      "news": "Knock - 75% chance of playing"
     },
     {
+     "player": "Mount",
+     "status": "d",
+     "chance": 75,
+     "news": "Unspecified injury - 75% chance of playing"
+    },
+    {
+     "player": "Zirkzee",
+     "status": "d",
+     "chance": 75,
+     "news": "Illness - 75% chance of playing"
+    },
+    {
      "player": "De Ligt",
      "status": "d",
      "chance": 25,
@@ -8940,18 +8958,6 @@
      "status": "i",
      "chance": 0,
      "news": "Hamstring injury - Expected back 1 Feb"
-    },
-    {
-     "player": "\u0160e\u0161ko",
-     "status": "i",
-     "chance": 0,
-     "news": "Shin injury - Unknown return date"
-    },
-    {
-     "player": "Ugarte",
-     "status": "i",
-     "chance": 0,
-     "news": "Knee injury - Unknown return date"
     }
    ],
    "cards": [
@@ -10034,6 +10040,12 @@
      "status": "i",
      "chance": 0,
      "news": "Ankle injury - Unknown return date"
+    },
+    {
+     "player": "Austin",
+     "status": "i",
+     "chance": 0,
+     "news": "Calf injury - Unknown return date"
     },
     {
      "player": "Dubravka",
@@ -11662,9 +11674,9 @@
      ],
      "score": null,
      "market": [
-      0.1896392932129253,
-      0.22678899758681959,
-      0.5835717092002551
+      0.16454296503257493,
+      0.22300616340465906,
+      0.612450871562766
      ]
     },
     {
@@ -11678,9 +11690,9 @@
      ],
      "score": null,
      "market": [
-      0.193909857470361,
-      0.2730260649958216,
-      0.5330640775338173
+      0.1823008208438068,
+      0.26442582527210234,
+      0.5532733538840909
      ]
     },
     {
@@ -11694,9 +11706,9 @@
      ],
      "score": null,
      "market": [
-      0.29948477340869073,
-      0.27845935085277707,
-      0.4220558757385322
+      0.2757993685158782,
+      0.2790434499208603,
+      0.4451571815632614
      ]
     },
     {
@@ -11710,9 +11722,9 @@
      ],
      "score": null,
      "market": [
-      0.3739667057799935,
-      0.2461028116986833,
-      0.3799304825213232
+      0.376941398341653,
+      0.24611720331669396,
+      0.376941398341653
      ]
     },
     {
@@ -11726,9 +11738,9 @@
      ],
      "score": null,
      "market": [
-      0.2256420626967217,
-      0.22785954733615635,
-      0.546498389967122
+      0.21347883278061752,
+      0.22495828468760432,
+      0.5615628825317781
      ]
     },
     {
@@ -11742,9 +11754,9 @@
      ],
      "score": null,
      "market": [
-      0.2606662193760391,
-      0.25152029382724184,
-      0.48781348679671915
+      0.24852002284324887,
+      0.250522523609134,
+      0.5009574535476172
      ]
     },
     {
@@ -11758,9 +11770,9 @@
      ],
      "score": null,
      "market": [
-      0.13859784213680093,
-      0.21298248355162494,
-      0.6484196743115742
+      0.1434141248992894,
+      0.21660701249499503,
+      0.6399788626057157
      ]
     },
     {
@@ -11774,9 +11786,9 @@
      ],
      "score": null,
      "market": [
-      0.1938633584977903,
-      0.21675681699521093,
-      0.5893798245069988
+      0.1959293198700741,
+      0.21828524463248863,
+      0.5857854354974372
      ]
     },
     {
@@ -11806,9 +11818,9 @@
      ],
      "score": null,
      "market": [
-      0.4512535455056729,
-      0.2675454980347967,
-      0.28120095645953025
+      0.46057795727727513,
+      0.2658389842611583,
+      0.27358305846156666
      ]
     }
    ]
@@ -11971,9 +11983,9 @@
      ],
      "score": null,
      "market": [
-      0.5955387370329345,
-      0.206704787723793,
-      0.19775647524327256
+      0.5957336411316816,
+      0.20636301391928677,
+      0.19790334494903153
      ]
     }
    ]
@@ -12669,7 +12681,7 @@
  },
  "bansRule": {
   "target": 5,
-  "nextGw": 18
+  "nextGw": 19
  },
  "odd": {
   "n": 6190,
