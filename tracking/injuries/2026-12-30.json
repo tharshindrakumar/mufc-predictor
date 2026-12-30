@@ -313,19 +313,6 @@
 },
 {
 "team": "Brighton",
-"player": "Boscagli",
-"status": "d",
-"chance": 75,
-"news": "Unspecified injury - 75% chance of playing",
-"minutes": 1125,
-"selected_pct": 0.7,
-"yellows": 5,
-"risk": false,
-"ban_at": 5,
-"next_gw": 19
-},
-{
-"team": "Brighton",
 "player": "De Cuyper",
 "status": "a",
 "chance": null,
