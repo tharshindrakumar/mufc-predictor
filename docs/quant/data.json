@@ -2,6 +2,132 @@
  "results": [
   {
    "gw": 19,
+   "date": "2027-01-02",
+   "home": "Arsenal",
+   "away": "Ipswich",
+   "score": [
+    2,
+    0
+   ],
+   "actual": 0,
+   "p": [
+    0.8384,
+    0.1115,
+    0.0501
+   ],
+   "pick": 0,
+   "avg": [
+    3,
+    0
+   ]
+  },
+  {
+   "gw": 19,
+   "date": "2027-01-02",
+   "home": "Brentford",
+   "away": "Crystal Palace",
+   "score": [
+    4,
+    4
+   ],
+   "actual": 1,
+   "p": [
+    0.5809,
+    0.2272,
+    0.1919
+   ],
+   "pick": 0,
+   "avg": [
+    2,
+    1
+   ]
+  },
+  {
+   "gw": 19,
+   "date": "2027-01-02",
+   "home": "Liverpool",
+   "away": "Coventry",
+   "score": [
+    2,
+    1
+   ],
+   "actual": 0,
+   "p": [
+    0.7304,
+    0.1626,
+    0.1069
+   ],
+   "pick": 0,
+   "avg": [
+    2,
+    0
+   ]
+  },
+  {
+   "gw": 19,
+   "date": "2027-01-02",
+   "home": "Nott'm Forest",
+   "away": "Fulham",
+   "score": [
+    1,
+    0
+   ],
+   "actual": 0,
+   "p": [
+    0.46,
+    0.2623,
+    0.2777
+   ],
+   "pick": 0,
+   "avg": [
+    1,
+    0
+   ]
+  },
+  {
+   "gw": 19,
+   "date": "2027-01-02",
+   "home": "Sunderland",
+   "away": "Hull",
+   "score": [
+    0,
+    1
+   ],
+   "actual": 2,
+   "p": [
+    0.3809,
+    0.2794,
+    0.3397
+   ],
+   "pick": 0,
+   "avg": [
+    0,
+    1
+   ]
+  },
+  {
+   "gw": 19,
+   "date": "2027-01-02",
+   "home": "Brighton",
+   "away": "Man United",
+   "score": [
+    4,
+    2
+   ],
+   "actual": 0,
+   "p": [
+    0.5706,
+    0.2322,
+    0.1972
+   ],
+   "pick": 0,
+   "avg": [
+    2,
+    1
+   ]
+  },
+  {
+   "gw": 19,
    "date": "2027-01-01",
    "home": "Leeds",
    "away": "Everton",
@@ -2969,7 +3095,7 @@
    "avg": null
   }
  ],
- "travelAvg": 480,
+ "travelAvg": 478,
  "simTrack": {
   "n": 49,
   "pending": 20,
@@ -3480,7 +3606,7 @@
    }
   ]
  },
- "generated": "2027-01-02T12:30",
+ "generated": "2027-01-02T17:18",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -5059,10 +5185,16 @@
    "elo": 1713.2900387382604,
    "availability": [
     {
-     "player": "Saka",
+     "player": "Lewis-Skelly",
      "status": "d",
-     "chance": 50,
-     "news": "Thigh injury - 50% chance of playing"
+     "chance": 75,
+     "news": "Unspecified injury - 75% chance of playing"
+    },
+    {
+     "player": "Hincapie",
+     "status": "d",
+     "chance": 75,
+     "news": "Foot injury - 75% chance of playing"
     }
    ],
    "cards": [],
@@ -5295,12 +5427,6 @@
    },
    "elo": 1571.3776628815963,
    "availability": [
-    {
-     "player": "Lindel\u00f6f",
-     "status": "d",
-     "chance": 50,
-     "news": "Hamstring injury - 50% chance of playing"
-    },
     {
      "player": "Mings",
      "status": "s",
@@ -5551,22 +5677,10 @@
    "elo": 1557.066925639402,
    "availability": [
     {
-     "player": "Hill",
-     "status": "d",
-     "chance": 75,
-     "news": "Head injury - 75% chance of playing"
-    },
-    {
      "player": "Christie",
      "status": "s",
      "chance": 0,
      "news": "Suspended until 5 Jan"
-    },
-    {
-     "player": "Adli",
-     "status": "d",
-     "chance": 75,
-     "news": "Illness - 75% chance of playing"
     },
     {
      "player": "Gannon-Doak",
@@ -6619,12 +6733,6 @@
    "elo": 1387.5500788315858,
    "availability": [
     {
-     "player": "Onyeka",
-     "status": "s",
-     "chance": 0,
-     "news": "Suspended until 6 Jan"
-    },
-    {
      "player": "Awoniyi",
      "status": "i",
      "chance": 0,
@@ -6641,12 +6749,6 @@
      "status": "i",
      "chance": 0,
      "news": "Ankle injury - Unknown return date"
-    },
-    {
-     "player": "Wright",
-     "status": "i",
-     "chance": 0,
-     "news": "Lack of match fitness - Unknown return date"
     }
    ],
    "cards": [],
@@ -6690,6 +6792,16 @@
      "a": 0.00028,
      "y": 0.00195,
      "r": 9.4e-05
+    },
+    {
+     "id": 104,
+     "name": "Onyeka",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0007,
+     "a": 0.00068,
+     "y": 0.00212,
+     "r": 7.7e-05
     },
     {
      "id": 110,
@@ -6782,16 +6894,6 @@
      "r": 9.4e-05
     },
     {
-     "id": 575,
-     "name": "Yirenkyi",
-     "pos": "MID",
-     "role": "start",
-     "w": 0.00058,
-     "a": 0.00054,
-     "y": 0.00212,
-     "r": 7.7e-05
-    },
-    {
      "id": 176,
      "name": "Dasilva",
      "pos": "DEF",
@@ -6800,6 +6902,16 @@
      "a": 0.00018,
      "y": 0.00054,
      "r": 2.6e-05
+    },
+    {
+     "id": 575,
+     "name": "Yirenkyi",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00016,
+     "a": 0.00015,
+     "y": 0.00059,
+     "r": 2.1e-05
     },
     {
      "id": 188,
@@ -6830,29 +6942,14 @@
      "a": 7e-05,
      "y": 0.00044,
      "r": 2.6e-05
-    },
-    {
-     "id": 584,
-     "name": "Hamer",
-     "pos": "MID",
-     "role": "sub",
-     "w": 0.00024,
-     "a": 0.00049,
-     "y": 0.00059,
-     "r": 2.1e-05
     }
    ],
    "yellowsPerMatch": 1.5650877192982455,
    "redsPerMatch": 0.09456140350877193,
-   "missingStarters": 1,
+   "missingStarters": 0,
    "travel": {
-    "total": 471,
+    "total": 463,
     "trips": [
-     {
-      "opp": "Liverpool",
-      "date": "2027-01-02",
-      "mi": 91
-     },
      {
       "opp": "Ipswich",
       "date": "2027-01-06",
@@ -6867,6 +6964,11 @@
       "opp": "Crystal Palace",
       "date": "2027-02-06",
       "mi": 94
+     },
+     {
+      "opp": "Brentford",
+      "date": "2027-02-20",
+      "mi": 84
      }
     ]
    }
@@ -7128,11 +7230,6 @@
     "total": 448,
     "trips": [
      {
-      "opp": "Brentford",
-      "date": "2027-01-02",
-      "mi": 11
-     },
-     {
       "opp": "Liverpool",
       "date": "2027-01-16",
       "mi": 185
@@ -7146,6 +7243,11 @@
       "opp": "Bournemouth",
       "date": "2027-02-20",
       "mi": 89
+     },
+     {
+      "opp": "Arsenal",
+      "date": "2027-03-03",
+      "mi": 11
      }
     ]
    }
@@ -7641,13 +7743,8 @@
    "redsPerMatch": 0.08789473684210526,
    "missingStarters": 0,
    "travel": {
-    "total": 451,
+    "total": 386,
     "trips": [
-     {
-      "opp": "Nott'm Forest",
-      "date": "2027-01-02",
-      "mi": 108
-     },
      {
       "opp": "Newcastle",
       "date": "2027-01-16",
@@ -7662,6 +7759,11 @@
       "opp": "Arsenal",
       "date": "2027-02-20",
       "mi": 7
+     },
+     {
+      "opp": "Brighton",
+      "date": "2027-03-03",
+      "mi": 43
      }
     ]
    }
@@ -7715,12 +7817,6 @@
      "status": "i",
      "chance": 0,
      "news": "Knee injury - Unknown return date"
-    },
-    {
-     "player": "Gyabi",
-     "status": "d",
-     "chance": 75,
-     "news": "Thigh injury - 75% chance of playing"
     }
    ],
    "cards": [
@@ -7926,13 +8022,8 @@
    "redsPerMatch": 0.027894736842105264,
    "missingStarters": 0,
    "travel": {
-    "total": 487,
+    "total": 505,
     "trips": [
-     {
-      "opp": "Sunderland",
-      "date": "2027-01-02",
-      "mi": 91
-     },
      {
       "opp": "Nott'm Forest",
       "date": "2027-01-05",
@@ -7947,6 +8038,11 @@
       "opp": "Brighton",
       "date": "2027-02-06",
       "mi": 200
+     },
+     {
+      "opp": "Liverpool",
+      "date": "2027-02-21",
+      "mi": 109
      }
     ]
    }
@@ -8175,13 +8271,8 @@
    "redsPerMatch": 0.05789473684210526,
    "missingStarters": 0,
    "travel": {
-    "total": 423,
+    "total": 432,
     "trips": [
-     {
-      "opp": "Arsenal",
-      "date": "2027-01-02",
-      "mi": 64
-     },
      {
       "opp": "Bournemouth",
       "date": "2027-01-17",
@@ -8196,6 +8287,11 @@
       "opp": "Chelsea",
       "date": "2027-02-20",
       "mi": 70
+     },
+     {
+      "opp": "Brentford",
+      "date": "2027-03-03",
+      "mi": 73
      }
     ]
    }
@@ -8452,28 +8548,10 @@
    "elo": 1618.9306400402704,
    "availability": [
     {
-     "player": "Kerkez",
-     "status": "d",
-     "chance": 75,
-     "news": "Illness - 75% chance of playing"
-    },
-    {
      "player": "Virgil",
      "status": "d",
      "chance": 25,
      "news": "Knee injury - 25% chance of playing"
-    },
-    {
-     "player": "Barcola",
-     "status": "d",
-     "chance": 75,
-     "news": "Leg injury - 75% chance of playing"
-    },
-    {
-     "player": "Munoz",
-     "status": "d",
-     "chance": 75,
-     "news": "Illness - 75% chance of playing"
     },
     {
      "player": "Gakpo",
@@ -8498,6 +8576,18 @@
      "status": "i",
      "chance": 0,
      "news": "Knee injury - Unknown return date"
+    },
+    {
+     "player": "Endo",
+     "status": "i",
+     "chance": 0,
+     "news": "Muscular injury - Expected back 30 Jan"
+    },
+    {
+     "player": "Ekitik\u00e9",
+     "status": "i",
+     "chance": 0,
+     "news": "Achilles injury - Unknown return date"
     }
    ],
    "cards": [],
@@ -8968,6 +9058,12 @@
    "elo": 1510.4419943639807,
    "availability": [
     {
+     "player": "Tielemans",
+     "status": "d",
+     "chance": 75,
+     "news": "Knee injury - 75% chance of playing"
+    },
+    {
      "player": "Shaw",
      "status": "d",
      "chance": 75,
@@ -8978,12 +9074,6 @@
      "status": "d",
      "chance": 50,
      "news": "Unspecified injury - 50% chance of playing"
-    },
-    {
-     "player": "Andrey Santos",
-     "status": "s",
-     "chance": 0,
-     "news": "Suspended until 7 Jan"
     },
     {
      "player": "Yoro",
@@ -9055,6 +9145,16 @@
      "role": "start",
      "w": 0.00105,
      "a": 0.00109,
+     "y": 0.00212,
+     "r": 7.7e-05
+    },
+    {
+     "id": 162,
+     "name": "Andrey Santos",
+     "pos": "MID",
+     "role": "start",
+     "w": 0.0007,
+     "a": 0.00078,
      "y": 0.00212,
      "r": 7.7e-05
     },
@@ -9149,16 +9249,6 @@
      "r": 7.7e-05
     },
     {
-     "id": 428,
-     "name": "Cunha",
-     "pos": "MID",
-     "role": "start",
-     "w": 0.0023,
-     "a": 0.00153,
-     "y": 0.00212,
-     "r": 7.7e-05
-    },
-    {
      "id": 417,
      "name": "Dalot",
      "pos": "DEF",
@@ -9167,6 +9257,16 @@
      "a": 0.00026,
      "y": 0.00054,
      "r": 2.6e-05
+    },
+    {
+     "id": 428,
+     "name": "Cunha",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00064,
+     "a": 0.00042,
+     "y": 0.00059,
+     "r": 2.1e-05
     },
     {
      "id": 419,
@@ -9197,21 +9297,11 @@
      "a": 9e-05,
      "y": 0.00054,
      "r": 2.6e-05
-    },
-    {
-     "id": 440,
-     "name": "Zirkzee",
-     "pos": "FWD",
-     "role": "sub",
-     "w": 0.00111,
-     "a": 0.00033,
-     "y": 0.00044,
-     "r": 2.6e-05
     }
    ],
    "yellowsPerMatch": 2.148421052631579,
    "redsPerMatch": 0.08789473684210526,
-   "missingStarters": 1,
+   "missingStarters": 0,
    "travel": {
     "total": 395,
     "trips": [
@@ -9496,10 +9586,10 @@
    "elo": 1494.3168129359615,
    "availability": [
     {
-     "player": "Mu\u00f1oz",
-     "status": "d",
-     "chance": 75,
-     "news": "Knee injury - 75% chance of playing"
+     "player": "Delap",
+     "status": "s",
+     "chance": 0,
+     "news": "Suspended until 16 Jan"
     },
     {
      "player": "Ndoye",
@@ -9512,12 +9602,6 @@
      "status": "d",
      "chance": 75,
      "news": "Ankle injury - 75% chance of playing"
-    },
-    {
-     "player": "Diomande",
-     "status": "d",
-     "chance": 75,
-     "news": "Illness - 75% chance of playing"
     },
     {
      "player": "Savona",
@@ -9558,16 +9642,6 @@
     ]
    },
    "squad": [
-    {
-     "id": 167,
-     "name": "Delap",
-     "pos": "FWD",
-     "role": "start",
-     "w": 0.00402,
-     "a": 0.00066,
-     "y": 0.00158,
-     "r": 9.5e-05
-    },
     {
      "id": 467,
      "name": "Sels",
@@ -9669,6 +9743,16 @@
      "r": 7.7e-05
     },
     {
+     "id": 491,
+     "name": "Igor Jesus",
+     "pos": "FWD",
+     "role": "start",
+     "w": 0.00368,
+     "a": 0.00034,
+     "y": 0.00158,
+     "r": 9.5e-05
+    },
+    {
      "id": 558,
      "name": "Schlager",
      "pos": "MID",
@@ -9699,16 +9783,6 @@
      "r": 2.6e-05
     },
     {
-     "id": 491,
-     "name": "Igor Jesus",
-     "pos": "FWD",
-     "role": "sub",
-     "w": 0.00102,
-     "a": 9e-05,
-     "y": 0.00044,
-     "r": 2.6e-05
-    },
-    {
      "id": 473,
      "name": "Aina",
      "pos": "DEF",
@@ -9717,11 +9791,21 @@
      "a": 0.00025,
      "y": 0.00054,
      "r": 2.6e-05
+    },
+    {
+     "id": 489,
+     "name": "Yates",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00057,
+     "a": 0.00017,
+     "y": 0.00059,
+     "r": 2.1e-05
     }
    ],
    "yellowsPerMatch": 1.9384210526315788,
    "redsPerMatch": 0.027894736842105264,
-   "missingStarters": 0,
+   "missingStarters": 1,
    "travel": {
     "total": 358,
     "trips": [
@@ -9757,28 +9841,22 @@
    "elo": 1445.0217891688624,
    "availability": [
     {
+     "player": "O'Nien",
+     "status": "s",
+     "chance": 0,
+     "news": "Suspended until 16 Jan"
+    },
+    {
      "player": "Xhaka",
      "status": "i",
      "chance": 0,
      "news": "Calf injury - Unknown return date"
     },
     {
-     "player": "Meunier",
-     "status": "d",
-     "chance": 50,
-     "news": "Muscular injury - 50% chance of playing"
-    },
-    {
      "player": "Brobbey",
      "status": "i",
      "chance": 0,
      "news": "Unspecified injury - Unknown return date"
-    },
-    {
-     "player": "Rigg",
-     "status": "d",
-     "chance": 75,
-     "news": "Unspecified injury - 75% chance of playing"
     },
     {
      "player": "Talbi",
@@ -9803,6 +9881,12 @@
      "status": "d",
      "chance": 50,
      "news": "Unspecified injury - 50% chance of playing"
+    },
+    {
+     "player": "Browne",
+     "status": "i",
+     "chance": 0,
+     "news": "Ankle injury - Unknown return date"
     }
    ],
    "cards": [],
@@ -9888,16 +9972,6 @@
      "r": 9.4e-05
     },
     {
-     "id": 539,
-     "name": "O'Nien",
-     "pos": "DEF",
-     "role": "start",
-     "w": 0.00103,
-     "a": 0.00036,
-     "y": 0.00195,
-     "r": 9.4e-05
-    },
-    {
      "id": 545,
      "name": "Sadiki",
      "pos": "MID",
@@ -9948,6 +10022,16 @@
      "r": 7.7e-05
     },
     {
+     "id": 541,
+     "name": "Meunier",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00063,
+     "a": 0.00076,
+     "y": 0.00195,
+     "r": 9.4e-05
+    },
+    {
      "id": 542,
      "name": "E.Le F\u00e9e",
      "pos": "MID",
@@ -9968,16 +10052,6 @@
      "r": 2.1e-05
     },
     {
-     "id": 541,
-     "name": "Meunier",
-     "pos": "DEF",
-     "role": "sub",
-     "w": 0.00018,
-     "a": 0.00021,
-     "y": 0.00054,
-     "r": 2.6e-05
-    },
-    {
      "id": 548,
      "name": "Rigg",
      "pos": "MID",
@@ -9996,11 +10070,21 @@
      "a": 0.00011,
      "y": 0.00054,
      "r": 2.6e-05
+    },
+    {
+     "id": 535,
+     "name": "Alderete",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00011,
+     "a": 0.0001,
+     "y": 0.00054,
+     "r": 2.6e-05
     }
    ],
    "yellowsPerMatch": 2.028421052631579,
    "redsPerMatch": 0.14789473684210525,
-   "missingStarters": 0,
+   "missingStarters": 1,
    "travel": {
     "total": 817,
     "trips": [
@@ -11887,11 +11971,7 @@
       0.0501
      ],
      "score": null,
-     "market": [
-      0.8533459754543096,
-      0.10835229123214223,
-      0.03830173331354805
-     ]
+     "market": null
     },
     {
      "home": "Bournemouth",
@@ -11904,9 +11984,9 @@
      ],
      "score": null,
      "market": [
-      0.4473680562672994,
-      0.26587720494003786,
-      0.2867547387926627
+      0.4239995781627718,
+      0.2553116993209538,
+      0.3206887225162744
      ]
     },
     {
@@ -11919,11 +11999,7 @@
       0.1919
      ],
      "score": null,
-     "market": [
-      0.6202941372894928,
-      0.2198232476071082,
-      0.15988261510339896
-     ]
+     "market": null
     },
     {
      "home": "Brighton",
@@ -11935,11 +12011,7 @@
       0.1972
      ],
      "score": null,
-     "market": [
-      0.5651814448354833,
-      0.22243008697399305,
-      0.2123884681905237
-     ]
+     "market": null
     },
     {
      "home": "Liverpool",
@@ -11951,11 +12023,7 @@
       0.1069
      ],
      "score": null,
-     "market": [
-      0.7775354031390255,
-      0.1383688041967664,
-      0.08409579266420818
-     ]
+     "market": null
     },
     {
      "home": "Nott'm Forest",
@@ -11967,11 +12035,7 @@
       0.2777
      ],
      "score": null,
-     "market": [
-      0.5151661827055706,
-      0.2746199387156199,
-      0.21021387857880952
-     ]
+     "market": null
     },
     {
      "home": "Sunderland",
@@ -11983,11 +12047,7 @@
       0.3397
      ],
      "score": null,
-     "market": [
-      0.47041452276764195,
-      0.3053440482594939,
-      0.22424142897286412
-     ]
+     "market": null
     },
     {
      "home": "Chelsea",
@@ -12000,9 +12060,9 @@
      ],
      "score": null,
      "market": [
-      0.5401918754039975,
-      0.23702290649588187,
-      0.22278521810012072
+      0.5458736283170116,
+      0.2348662449419718,
+      0.2192601267410166
      ]
     },
     {
@@ -12016,9 +12076,9 @@
      ],
      "score": null,
      "market": [
-      0.568115892041588,
-      0.23109529850253896,
-      0.20078880945587302
+      0.5710785797045765,
+      0.2301958108181226,
+      0.19872560947730078
      ]
     }
    ]
@@ -12085,9 +12145,9 @@
      ],
      "score": null,
      "market": [
-      0.615928832799551,
-      0.22493604749223578,
-      0.15913511970821337
+      0.5782471371139604,
+      0.2395365850178453,
+      0.18221627786819436
      ]
     },
     {
@@ -12165,9 +12225,9 @@
      ],
      "score": null,
      "market": [
-      0.3090140515471657,
-      0.2596650334349115,
-      0.43132091501792286
+      0.31107214945292977,
+      0.2596279241210676,
+      0.4292999264260025
      ]
     },
     {
