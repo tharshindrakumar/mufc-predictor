@@ -1,6 +1,27 @@
 {
  "results": [
   {
+   "gw": 19,
+   "date": "2027-01-01",
+   "home": "Leeds",
+   "away": "Everton",
+   "score": [
+    3,
+    1
+   ],
+   "actual": 0,
+   "p": [
+    0.521,
+    0.2497,
+    0.2293
+   ],
+   "pick": 0,
+   "avg": [
+    1,
+    0
+   ]
+  },
+  {
    "gw": 18,
    "date": "2026-12-30",
    "home": "Aston Villa",
@@ -2948,7 +2969,7 @@
    "avg": null
   }
  ],
- "travelAvg": 487,
+ "travelAvg": 480,
  "simTrack": {
   "n": 49,
   "pending": 20,
@@ -3459,7 +3480,7 @@
    }
   ]
  },
- "generated": "2027-01-01T18:47",
+ "generated": "2027-01-02T12:30",
  "favourite": "Man United",
  "leagueColors": {
   "shirt": "#3F5568",
@@ -3476,86 +3497,8 @@
   "Sunderland",
   "Tottenham"
  ],
- "snapshotDate": "2027-01-01",
+ "snapshotDate": "2027-01-02",
  "fixtures": [
-  {
-   "edge": {
-    "home": {
-     "rest": 3.0,
-     "load": 3,
-     "miles14": 138,
-     "trip": 0
-    },
-    "away": {
-     "rest": 2.0,
-     "load": 3,
-     "miles14": 83,
-     "trip": 62
-    }
-   },
-   "ctx": {
-    "home": {
-     "mgr_days": 1277.0,
-     "mgr_n": 56.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": 0.084,
-     "unbeaten": 1.0,
-     "winless": 0.0,
-     "h2h_last_gd": 0.0,
-     "bogey": -0.04
-    },
-    "away": {
-     "mgr_days": 720.0,
-     "mgr_n": 75.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
-     "eu_next4": 0.0,
-     "eu_last3": 0.0,
-     "eu_away_last3": 0.0,
-     "rest_all": 3.0,
-     "post_break": 0.0,
-     "park_gap": -0.014,
-     "unbeaten": 1.0,
-     "winless": 8.0,
-     "h2h_last_gd": 0.0,
-     "bogey": 0.04
-    },
-    "tags": {
-     "home": [
-      "dominant",
-      "shot_heavy",
-      "clinical",
-      "tight",
-      "fast_starter",
-      "late_finisher"
-     ],
-     "away": [
-      "card_prone"
-     ]
-    }
-   },
-   "home": "Leeds",
-   "away": "Everton",
-   "date": "2027-01-01",
-   "gw": 19,
-   "p": [
-    0.521,
-    0.2497,
-    0.2293
-   ],
-   "lambdaHome": 1.4020834549105583,
-   "lambdaAway": 0.8561537211114929,
-   "elo": [
-    1559.1411526311092,
-    1464.0493348664606
-   ]
-  },
   {
    "edge": {
     "home": {
@@ -3629,8 +3572,8 @@
     0.1115,
     0.0501
    ],
-   "lambdaHome": 3.0613767764503854,
-   "lambdaAway": 0.5155232950681005,
+   "lambdaHome": 3.0614512727081973,
+   "lambdaAway": 0.5155415737715159,
    "elo": [
     1713.2900387382604,
     1327.9623361137096
@@ -3715,8 +3658,8 @@
     0.318,
     0.2537
    ],
-   "lambdaHome": 1.5354979724158015,
-   "lambdaAway": 1.458657519680868,
+   "lambdaHome": 1.5354369059115915,
+   "lambdaAway": 1.4589878440438826,
    "elo": [
     1557.066925639402,
     1571.3776628815963
@@ -3772,6 +3715,7 @@
     },
     "tags": {
      "home": [
+      "deep_block",
       "clinical",
       "leaky",
       "fast_starter"
@@ -3797,8 +3741,8 @@
     0.2272,
     0.1919
    ],
-   "lambdaHome": 2.0072008293740553,
-   "lambdaAway": 1.0691746158583326,
+   "lambdaHome": 2.0070832455479266,
+   "lambdaAway": 1.0694837228552243,
    "elo": [
     1573.796372573119,
     1415.9331847634442
@@ -3882,8 +3826,8 @@
     0.2322,
     0.1972
    ],
-   "lambdaHome": 1.9019009588345754,
-   "lambdaAway": 1.1396367808485148,
+   "lambdaHome": 1.9008169882083346,
+   "lambdaAway": 1.1390932194356425,
    "elo": [
     1605.2814934935889,
     1510.4419943639807
@@ -3963,8 +3907,8 @@
     0.1626,
     0.1069
    ],
-   "lambdaHome": 3.139979452670406,
-   "lambdaAway": 0.8414619535091694,
+   "lambdaHome": 3.1402533632965843,
+   "lambdaAway": 0.8419192864132139,
    "elo": [
     1618.9306400402704,
     1387.5500788315858
@@ -4039,8 +3983,8 @@
     0.2623,
     0.2777
    ],
-   "lambdaHome": 1.3910947370141953,
-   "lambdaAway": 1.0426319148162821,
+   "lambdaHome": 1.39116975572785,
+   "lambdaAway": 1.042712127443738,
    "elo": [
     1494.3168129359615,
     1444.5788314750748
@@ -4120,8 +4064,8 @@
     0.2794,
     0.3397
    ],
-   "lambdaHome": 0.9719352819973205,
-   "lambdaAway": 1.0968861010293085,
+   "lambdaHome": 0.9725206131452562,
+   "lambdaAway": 1.097080123316008,
    "elo": [
     1445.0217891688624,
     1462.8498249892125
@@ -4201,8 +4145,8 @@
     0.2468,
     0.2866
    ],
-   "lambdaHome": 1.8154724348919926,
-   "lambdaAway": 1.5119092026302046,
+   "lambdaHome": 1.8152821736459688,
+   "lambdaAway": 1.511896208582918,
    "elo": [
     1541.0489981160645,
     1535.1368605797338
@@ -4283,8 +4227,8 @@
     0.1634,
     0.1166
    ],
-   "lambdaHome": 2.1458919986596166,
-   "lambdaAway": 0.9078610715270449,
+   "lambdaHome": 2.1460104083383067,
+   "lambdaAway": 0.9079443258138803,
    "elo": [
     1674.0019099192345,
     1488.4719066884309
@@ -4363,8 +4307,8 @@
     0.2052,
     0.1228
    ],
-   "lambdaHome": 1.844842522057651,
-   "lambdaAway": 0.860908516498818,
+   "lambdaHome": 1.8452227162539887,
+   "lambdaAway": 0.8609206432326917,
    "elo": [
     1713.2900387382604,
     1573.796372573119
@@ -4447,8 +4391,8 @@
     0.2325,
     0.204
    ],
-   "lambdaHome": 1.7031341875064072,
-   "lambdaAway": 1.064551129678791,
+   "lambdaHome": 1.7021825568429234,
+   "lambdaAway": 1.0640357893542058,
    "elo": [
     1605.2814934935889,
     1557.066925639402
@@ -4472,13 +4416,13 @@
    "ctx": {
     "home": {
      "mgr_days": 724.0,
-     "mgr_n": 76.0,
-     "games_7d_all": 2.0,
-     "games_14d_all": 3.0,
+     "mgr_n": 75.0,
+     "games_7d_all": 1.0,
+     "games_14d_all": 2.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 4.0,
+     "rest_all": 7.0,
      "post_break": 0.0,
      "park_gap": -0.014,
      "unbeaten": 1.0,
@@ -4503,7 +4447,9 @@
      "bogey": 0.141
     },
     "tags": {
-     "home": [],
+     "home": [
+      "card_prone"
+     ],
      "away": [
       "shot_heavy",
       "clinical",
@@ -4525,8 +4471,8 @@
     0.3189,
     0.3803
    ],
-   "lambdaHome": 1.1959259216717286,
-   "lambdaAway": 1.4004299452286912,
+   "lambdaHome": 1.1951307721815305,
+   "lambdaAway": 1.3996882205464052,
    "elo": [
     1464.0493348664606,
     1571.3776628815963
@@ -4602,8 +4548,8 @@
     0.2554,
     0.2599
    ],
-   "lambdaHome": 1.1800317983184687,
-   "lambdaAway": 1.1271074170911952,
+   "lambdaHome": 1.180704326077119,
+   "lambdaAway": 1.1273142152811002,
    "elo": [
     1494.3168129359615,
     1462.8498249892125
@@ -4685,8 +4631,8 @@
     0.2867,
     0.4809
    ],
-   "lambdaHome": 0.9675301039427012,
-   "lambdaAway": 1.5866941329068593,
+   "lambdaHome": 0.9674272501094054,
+   "lambdaAway": 1.5866781264606178,
    "elo": [
     1445.0217891688624,
     1618.9306400402704
@@ -4770,8 +4716,8 @@
     0.2573,
     0.4657
    ],
-   "lambdaHome": 1.401428242672515,
-   "lambdaAway": 1.8173413881305698,
+   "lambdaHome": 1.401368505498877,
+   "lambdaAway": 1.8171911250028376,
    "elo": [
     1415.9331847634442,
     1541.0489981160645
@@ -4849,8 +4795,8 @@
     0.2845,
     0.3542
    ],
-   "lambdaHome": 1.2738667314353078,
-   "lambdaAway": 1.243146316907824,
+   "lambdaHome": 1.2739042227543513,
+   "lambdaAway": 1.2432638017491737,
    "elo": [
     1444.5788314750748,
     1488.4719066884309
@@ -4926,8 +4872,8 @@
     0.2466,
     0.3683
    ],
-   "lambdaHome": 1.631840957173161,
-   "lambdaAway": 1.5038330542002603,
+   "lambdaHome": 1.6320412080707742,
+   "lambdaAway": 1.5049496180953963,
    "elo": [
     1327.9623361137096,
     1387.5500788315858
@@ -4951,13 +4897,13 @@
    "ctx": {
     "home": {
      "mgr_days": 1282.0,
-     "mgr_n": 57.0,
-     "games_7d_all": 1.0,
-     "games_14d_all": 3.0,
+     "mgr_n": 56.0,
+     "games_7d_all": 0.0,
+     "games_14d_all": 2.0,
      "eu_next4": 0.0,
      "eu_last3": 0.0,
      "eu_away_last3": 0.0,
-     "rest_all": 5.0,
+     "rest_all": 8.0,
      "post_break": 0.0,
      "park_gap": 0.084,
      "unbeaten": 1.0,
@@ -5007,8 +4953,8 @@
     0.2727,
     0.4779
    ],
-   "lambdaHome": 1.1241633409974725,
-   "lambdaAway": 1.5390348960244487,
+   "lambdaHome": 1.1235239293880959,
+   "lambdaAway": 1.538836750006704,
    "elo": [
     1559.1411526311092,
     1674.0019099192345
@@ -5089,8 +5035,8 @@
     0.2539,
     0.2818
    ],
-   "lambdaHome": 1.614084271462898,
-   "lambdaAway": 1.5842669244321523,
+   "lambdaHome": 1.6141873943888356,
+   "lambdaAway": 1.58441211999685,
    "elo": [
     1510.4419943639807,
     1535.1368605797338
@@ -5098,8 +5044,8 @@
   }
  ],
  "dc": {
-  "rho": -0.1070481793707775,
-  "homeAdv": 0.164690331961088,
+  "rho": -0.10705256651025694,
+  "homeAdv": 0.1646454871259367,
   "xi": 0.0019,
   "years": 5
  },
@@ -5114,9 +5060,9 @@
    "availability": [
     {
      "player": "Saka",
-     "status": "i",
-     "chance": 0,
-     "news": "Thigh injury - Expected back 2 Jan"
+     "status": "d",
+     "chance": 50,
+     "news": "Thigh injury - 50% chance of playing"
     }
    ],
    "cards": [],
@@ -5292,22 +5238,22 @@
      "r": 2.6e-05
     },
     {
+     "id": 12,
+     "name": "Saka",
+     "pos": "MID",
+     "role": "sub",
+     "w": 0.00119,
+     "a": 0.00046,
+     "y": 0.00059,
+     "r": 2.1e-05
+    },
+    {
      "id": 14,
      "name": "Eze",
      "pos": "MID",
      "role": "sub",
      "w": 0.00064,
      "a": 0.00032,
-     "y": 0.00059,
-     "r": 2.1e-05
-    },
-    {
-     "id": 7,
-     "name": "Lewis-Skelly",
-     "pos": "MID",
-     "role": "sub",
-     "w": 0.00023,
-     "a": 0.00035,
      "y": 0.00059,
      "r": 2.1e-05
     }
@@ -5374,18 +5320,7 @@
      "news": "Knee injury - Unknown return date"
     }
    ],
-   "cards": [
-    {
-     "player": "McGinn",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Alysson",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 2,
     "lastGw": 18
@@ -5652,28 +5587,7 @@
      "news": "Hamstring injury - Unknown return date"
     }
    ],
-   "cards": [
-    {
-     "player": "Smith",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Tavernier",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Adams",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Silva",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 4,
     "lastGw": 18
@@ -5940,18 +5854,7 @@
      "news": "Hip injury - Unknown return date"
     }
    ],
-   "cards": [
-    {
-     "player": "Janelt",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Thiago",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 2,
     "lastGw": 18
@@ -6207,9 +6110,9 @@
     },
     {
      "player": "Tzimas",
-     "status": "d",
-     "chance": 50,
-     "news": "Lack of match fitness - 50% chance of playing"
+     "status": "i",
+     "chance": 0,
+     "news": "Lack of match fitness - Expected back 5 Jan"
     },
     {
      "player": "Ferguson",
@@ -6218,23 +6121,7 @@
      "news": "Ankle injury - Unknown return date"
     }
    ],
-   "cards": [
-    {
-     "player": "De Cuyper",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Gro\u00df",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Wieffer",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 1,
     "lastGw": 18
@@ -6501,18 +6388,7 @@
      "news": "Thigh injury - Unknown return date"
     }
    ],
-   "cards": [
-    {
-     "player": "Neto",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Caicedo",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 3,
     "lastGw": 18
@@ -7052,18 +6928,7 @@
      "news": "Unspecified injury - 75% chance of playing"
     }
    ],
-   "cards": [
-    {
-     "player": "Richards",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Khalaili",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 2,
     "lastGw": 18
@@ -7294,29 +7159,37 @@
    "elo": 1464.0493348664606,
    "availability": [
     {
+     "player": "Mykolenko",
+     "status": "s",
+     "chance": 0,
+     "news": "Suspended until 16 Jan"
+    },
+    {
+     "player": "Branthwaite",
+     "status": "d",
+     "chance": 75,
+     "news": "Knee injury - 75% chance of playing"
+    },
+    {
+     "player": "Armstrong",
+     "status": "s",
+     "chance": 0,
+     "news": "Suspended until 16 Jan"
+    },
+    {
+     "player": "Hackney",
+     "status": "d",
+     "chance": 75,
+     "news": "Achilles injury - 75% chance of playing"
+    },
+    {
      "player": "N\u00f8rgaard",
      "status": "i",
      "chance": 0,
      "news": "Achilles injury - Unknown return date"
     }
    ],
-   "cards": [
-    {
-     "player": "Mykolenko",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Grealish",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Armstrong",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 5,
     "lastGw": 18
@@ -7399,16 +7272,6 @@
      "r": 9.4e-05
     },
     {
-     "id": 233,
-     "name": "Mykolenko",
-     "pos": "DEF",
-     "role": "start",
-     "w": 0.00029,
-     "a": 0.00065,
-     "y": 0.00195,
-     "r": 9.4e-05
-    },
-    {
      "id": 236,
      "name": "Dewsbury-Hall",
      "pos": "MID",
@@ -7449,12 +7312,22 @@
      "r": 7.7e-05
     },
     {
-     "id": 244,
-     "name": "Armstrong",
+     "id": 649,
+     "name": "Maitland-Niles",
+     "pos": "DEF",
+     "role": "start",
+     "w": 0.00036,
+     "a": 0.00129,
+     "y": 0.00195,
+     "r": 9.4e-05
+    },
+    {
+     "id": 246,
+     "name": "R\u00f6hl",
      "pos": "MID",
      "role": "start",
-     "w": 0.00112,
-     "a": 0.00077,
+     "w": 0.00042,
+     "a": 0.00061,
      "y": 0.00212,
      "r": 7.7e-05
     },
@@ -7467,16 +7340,6 @@
      "a": 0.0001,
      "y": 0.00044,
      "r": 2.6e-05
-    },
-    {
-     "id": 246,
-     "name": "R\u00f6hl",
-     "pos": "MID",
-     "role": "sub",
-     "w": 0.00012,
-     "a": 0.00017,
-     "y": 0.00059,
-     "r": 2.1e-05
     },
     {
      "id": 238,
@@ -7507,19 +7370,24 @@
      "a": 0.00041,
      "y": 0.00059,
      "r": 2.1e-05
+    },
+    {
+     "id": 231,
+     "name": "Keane",
+     "pos": "DEF",
+     "role": "sub",
+     "w": 0.00016,
+     "a": 8e-05,
+     "y": 0.00054,
+     "r": 2.6e-05
     }
    ],
    "yellowsPerMatch": 1.9984210526315789,
    "redsPerMatch": 0.08789473684210526,
-   "missingStarters": 0,
+   "missingStarters": 2,
    "travel": {
-    "total": 274,
+    "total": 244,
     "trips": [
-     {
-      "opp": "Leeds",
-      "date": "2027-01-01",
-      "mi": 62
-     },
      {
       "opp": "Coventry",
       "date": "2027-01-16",
@@ -7534,6 +7402,11 @@
       "opp": "Sunderland",
       "date": "2027-02-20",
       "mi": 120
+     },
+     {
+      "opp": "Man City",
+      "date": "2027-03-03",
+      "mi": 32
      }
     ]
    }
@@ -7852,9 +7725,9 @@
    ],
    "cards": [
     {
-     "player": "Egan",
-     "yellows": 4,
-     "banAt": 5
+     "player": "Crooks",
+     "yellows": 9,
+     "banAt": 10
     }
    ],
    "rotation": {
@@ -8105,28 +7978,7 @@
      "news": "Knee injury - Unknown return date"
     }
    ],
-   "cards": [
-    {
-     "player": "Diop",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Luki\u0107",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Fatawu",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Enciso",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 3,
     "lastGw": 18
@@ -8369,13 +8221,7 @@
      "news": "Knee injury - Unknown return date"
     }
    ],
-   "cards": [
-    {
-     "player": "Longstaff",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 3,
     "lastGw": 18
@@ -8654,13 +8500,7 @@
      "news": "Knee injury - Unknown return date"
     }
    ],
-   "cards": [
-    {
-     "player": "Barcola",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 4,
     "lastGw": 18
@@ -9128,16 +8968,16 @@
    "elo": 1510.4419943639807,
    "availability": [
     {
+     "player": "Shaw",
+     "status": "d",
+     "chance": 75,
+     "news": "Illness - 75% chance of playing"
+    },
+    {
      "player": "Cunha",
      "status": "d",
      "chance": 50,
      "news": "Unspecified injury - 50% chance of playing"
-    },
-    {
-     "player": "Martinez",
-     "status": "d",
-     "chance": 75,
-     "news": "Unspecified injury - 75% chance of playing"
     },
     {
      "player": "Andrey Santos",
@@ -9158,6 +8998,12 @@
      "news": "Unspecified injury - Unknown return date"
     },
     {
+     "player": "Heaven",
+     "status": "d",
+     "chance": 75,
+     "news": "Illness - 75% chance of playing"
+    },
+    {
      "player": "De Ligt",
      "status": "d",
      "chance": 25,
@@ -9168,26 +9014,9 @@
      "status": "i",
      "chance": 0,
      "news": "Hamstring injury - Expected back 1 Feb"
-    },
-    {
-     "player": "\u0160e\u0161ko",
-     "status": "i",
-     "chance": 0,
-     "news": "Shin injury - Unknown return date"
     }
    ],
-   "cards": [
-    {
-     "player": "B.Fernandes",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Mbeumo",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 1,
     "lastGw": 18
@@ -9384,13 +9213,8 @@
    "redsPerMatch": 0.08789473684210526,
    "missingStarters": 1,
    "travel": {
-    "total": 491,
+    "total": 395,
     "trips": [
-     {
-      "opp": "Brighton",
-      "date": "2027-01-02",
-      "mi": 203
-     },
      {
       "opp": "Aston Villa",
       "date": "2027-01-16",
@@ -9405,6 +9229,11 @@
       "opp": "Nott'm Forest",
       "date": "2027-02-21",
       "mi": 60
+     },
+     {
+      "opp": "Sunderland",
+      "date": "2027-03-03",
+      "mi": 107
      }
     ]
    }
@@ -9436,23 +9265,7 @@
      "news": "Hamstring injury - Unknown return date"
     }
    ],
-   "cards": [
-    {
-     "player": "N.Gonzalez",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "J.Ramsey",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Joelinton",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 1,
     "lastGw": 18
@@ -9713,18 +9526,7 @@
      "news": "Knee injury - Unknown return date"
     }
    ],
-   "cards": [
-    {
-     "player": "McAtee",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Diomande",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 3,
     "lastGw": 18
@@ -9986,9 +9788,9 @@
     },
     {
      "player": "Diarra",
-     "status": "d",
-     "chance": 50,
-     "news": "Unspecified injury - 50% chance of playing"
+     "status": "i",
+     "chance": 0,
+     "news": "Unspecified injury - Unknown return date"
     },
     {
      "player": "Alderete",
@@ -10003,18 +9805,7 @@
      "news": "Unspecified injury - 50% chance of playing"
     }
    ],
-   "cards": [
-    {
-     "player": "Hume",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "O'Nien",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 2,
     "lastGw": 18
@@ -10293,28 +10084,7 @@
      "news": "Knee injury - Unknown return date"
     }
    ],
-   "cards": [
-    {
-     "player": "Pedro Porro",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Van de Ven",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Gallagher",
-     "yellows": 4,
-     "banAt": 5
-    },
-    {
-     "player": "Fernandes",
-     "yellows": 4,
-     "banAt": 5
-    }
-   ],
+   "cards": [],
    "rotation": {
     "changes": 6,
     "lastGw": 18
@@ -12105,11 +11875,7 @@
       0.2293
      ],
      "score": null,
-     "market": [
-      0.5223676692234351,
-      0.27768883981604464,
-      0.19994349096052022
-     ]
+     "market": null
     },
     {
      "home": "Arsenal",
@@ -12122,9 +11888,9 @@
      ],
      "score": null,
      "market": [
-      0.8507311284704935,
-      0.10366692340292924,
-      0.04560194812657719
+      0.8533459754543096,
+      0.10835229123214223,
+      0.03830173331354805
      ]
     },
     {
@@ -12138,9 +11904,9 @@
      ],
      "score": null,
      "market": [
-      0.4436808948484536,
-      0.25933754252128477,
-      0.29698156263026154
+      0.4473680562672994,
+      0.26587720494003786,
+      0.2867547387926627
      ]
     },
     {
@@ -12154,9 +11920,9 @@
      ],
      "score": null,
      "market": [
-      0.6262283142640638,
-      0.2116450535355646,
-      0.16212663220037155
+      0.6202941372894928,
+      0.2198232476071082,
+      0.15988261510339896
      ]
     },
     {
@@ -12170,9 +11936,9 @@
      ],
      "score": null,
      "market": [
-      0.5428798825031392,
-      0.22743045945368798,
-      0.2296896580431728
+      0.5651814448354833,
+      0.22243008697399305,
+      0.2123884681905237
      ]
     },
     {
@@ -12186,9 +11952,9 @@
      ],
      "score": null,
      "market": [
-      0.7889498309223218,
-      0.13204210674177294,
-      0.07900806233590518
+      0.7775354031390255,
+      0.1383688041967664,
+      0.08409579266420818
      ]
     },
     {
@@ -12202,9 +11968,9 @@
      ],
      "score": null,
      "market": [
-      0.5166251034272081,
-      0.26964947469968664,
-      0.2137254218731053
+      0.5151661827055706,
+      0.2746199387156199,
+      0.21021387857880952
      ]
     },
     {
@@ -12218,9 +11984,9 @@
      ],
      "score": null,
      "market": [
-      0.47594884898779233,
-      0.2991488617926227,
-      0.22490228921958497
+      0.47041452276764195,
+      0.3053440482594939,
+      0.22424142897286412
      ]
     },
     {
@@ -12234,9 +12000,9 @@
      ],
      "score": null,
      "market": [
-      0.5399588355887017,
-      0.23744130687211057,
-      0.22259985753918773
+      0.5401918754039975,
+      0.23702290649588187,
+      0.22278521810012072
      ]
     },
     {
@@ -12250,9 +12016,9 @@
      ],
      "score": null,
      "market": [
-      0.5751415803126646,
-      0.22563599636348886,
-      0.19922242332384665
+      0.568115892041588,
+      0.23109529850253896,
+      0.20078880945587302
      ]
     }
    ]
@@ -12287,9 +12053,9 @@
      ],
      "score": null,
      "market": [
-      0.5650323280988654,
-      0.2214966541629428,
-      0.21347101773819177
+      0.561720790540256,
+      0.22320931434951394,
+      0.21506989511023
      ]
     },
     {
@@ -12303,9 +12069,9 @@
      ],
      "score": null,
      "market": [
-      0.33527782879590784,
-      0.26611656455915955,
-      0.39860560664493266
+      0.3101543277275793,
+      0.26430525615948713,
+      0.4255404161129337
      ]
     },
     {
@@ -12351,9 +12117,9 @@
      ],
      "score": null,
      "market": [
-      0.21879634372318435,
-      0.24127361391381036,
-      0.5399300423630052
+      0.2184238949719157,
+      0.23969561990073007,
+      0.5418804851273542
      ]
     },
     {
@@ -12383,9 +12149,9 @@
      ],
      "score": null,
      "market": [
-      0.4462057761730237,
-      0.2701731123800044,
-      0.28362111144697194
+      0.4274568379965704,
+      0.2705885078759752,
+      0.3019546541274544
      ]
     },
     {
@@ -12399,9 +12165,9 @@
      ],
      "score": null,
      "market": [
-      0.2936501881876593,
-      0.2601299620612501,
-      0.4462198497510907
+      0.3090140515471657,
+      0.2596650334349115,
+      0.43132091501792286
      ]
     },
     {
@@ -12900,12 +12666,12 @@
    {
     "tag": "clinical",
     "label": "Clinical finishing",
-    "n": 197,
-    "w": 0.4619289340101523,
-    "d": 0.23857868020304568,
-    "l": 0.29949238578680204,
-    "pts": 1.6243654822335025,
-    "exp": 1.601680608674806
+    "n": 196,
+    "w": 0.4642857142857143,
+    "d": 0.23469387755102042,
+    "l": 0.3010204081632653,
+    "pts": 1.6275510204081634,
+    "exp": 1.605810073089726
    },
    {
     "tag": "counter",
@@ -13118,8 +12884,8 @@
   }
  },
  "bansRule": {
-  "target": 5,
-  "nextGw": 19
+  "target": 10,
+  "nextGw": 20
  },
  "odd": {
   "n": 6190,
